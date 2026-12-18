@@ -1,0 +1,1749 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🎵 Lone Wolf - 1,001 PALINDROMES (🧩 Crossword Puzzle #7) V1.0</title>
+<meta name="theme-color" content="#101521">
+<meta name="description" content="Lone Wolf Bible Crossword Puzzle 7. Solve 1,001 palindromes in 10,000 squares, with Bible clues, names and international wordplay.">
+<style>*{box-sizing:border-box}
+body{margin:0;background:#101521;color:#f3f6fa;font-family:Arial,Helvetica,sans-serif}
+header{text-align:center;padding:20px 12px 10px}
+h1{font-size:clamp(22px,3vw,34px);margin:0 0 12px}
+.subtitle{font-size:17px;margin:6px}
+.episode{color:#ff4141;font-weight:900}
+.wrap{max-width:1500px;margin:auto;padding:10px 14px 45px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,390px);gap:20px;align-items:start}
+.grid-wrap{overflow:auto;max-height:78vh;border:2px solid #68788c;border-radius:5px;background:#12151b}
+.grid{display:grid;grid-template-columns:repeat(100,var(--square));grid-template-rows:repeat(100,var(--square));gap:1px;padding:1px;width:max-content;background:#111}
+.cell{position:relative;background:#fff;color:#111}
+.cell.block{background:#12151b}
+.cell input{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;text-align:center;text-transform:uppercase;font-size:18px;font-weight:bold;color:#151a23;outline:0;padding:6px 0 0}
+.cell.active{background:#fce8a5}
+.cell.selected{background:#9cdbff}
+.cell .num{position:absolute;top:0;left:1px;font-size:11px;z-index:2;font-weight:bold;pointer-events:none}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.controls button{background:#26354b;color:white;border:1px solid #60758b;border-radius:7px;padding:10px 13px;cursor:pointer}
+.controls button:hover{background:#355574}
+.status{font-size:14px;color:#a9d8b0;min-height:20px}
+.clues{max-height:78vh;overflow:auto;background:#1a2535;padding:15px;border-radius:10px}
+.clues h2{font-size:18px;margin:7px 0 10px}
+.clues button{display:block;width:100%;text-align:left;border:0;background:transparent;color:#f1f4f9;padding:8px;border-radius:5px;cursor:pointer;line-height:1.35}
+.clues button:hover,.clues button.active{background:#36536e}
+.clues strong{color:#aee4ff}
+.note{color:#c2ccd9;font-size:14px;line-height:1.5}
+.save-notice{color:#ff4141;font-weight:900}
+@media(max-width:850px){.layout{grid-template-columns:1fr}
+.clues{max-height:480px}
+.grid-wrap{max-height:55vh}
+}
+.solution-button{color:#42e57d!important;font-weight:800!important;border-color:#42b76c!important}
+.solution-button:hover{background:#234f3a!important}
+.solution-section{margin-top:38px;padding-top:20px;border-top:2px solid #536479;scroll-margin-top:16px}
+.solution-section[hidden]{display:none}
+.solution-section h2{margin:0 0 10px;font-size:24px}
+.solution-grid-wrap{overflow:auto;max-height:80vh;border:2px solid #68788c;border-radius:5px;background:#12151b;margin:12px 0}
+.solution-grid .cell{display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:bold;padding-top:5px}
+.solution-grid .cell.block{background:#12151b}
+.solution-grid .num{font-size:8px}
+.solution-section>.solution-button{background:#26354b;border:1px solid #42b76c;border-radius:7px;padding:11px 17px;cursor:pointer;margin:8px 0 20px}
+@keyframes revealCrossword{0%{filter:blur(14px)}
+100%{filter:blur(0)}
+}
+.solution-grid.revealing{animation:revealCrossword 10s linear both}
+.progress{font-size:14px;color:#c2ccd9;margin-top:6px}
+.clues button{font-size:13px;padding:7px}
+.cell input:focus{background:#9cdbff}
+ .solution-grid .cell{font-size:22px}
+
+:root{--square:32px;--panel:clamp(345px,calc(100dvh - 275px),75vh)}
+
+body{font-variant-numeric:tabular-nums}
+
+h1{display:flex;align-items:center;justify-content:center;gap:.4em}
+
+.cross{position:relative;flex:none;display:inline-block;width:1.04em;height:1.04em;border-radius:.06em;background:#8964d5;border:1px solid #bba2fc;box-shadow:0 1px 3px #000a}
+
+.cross:after,.cross:before{content:"";display:block;position:absolute;background:#fff}
+
+.cross:before{height:69%;width:9%;left:45.5%;top:15%}
+
+.cross:after{height:9%;width:48%;left:26%;top:33%}
+
+.dot{font-size:.7em;vertical-align:.14em;margin:0 .35em}
+
+.grid-size{display:inline-block}
+
+.instruction{margin:16px 0 12px;line-height:1.45}
+
+.play,.clues{min-width:0}
+
+.grid-wrap,.clues{height:var(--panel);max-height:none}
+
+.grid-wrap,.solution-grid-wrap,.clues{scrollbar-color:#748297 #1a2330;overscroll-behavior-inline:contain;overflow-anchor:none}
+
+.grid-wrap,.solution-grid-wrap{position:relative;isolation:isolate}
+
+.grid{position:relative}
+
+.cell,input,.clues button{-webkit-tap-highlight-color:transparent}
+
+.cell input{border-radius:0;appearance:none;font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:1;padding:9px 0 0;caret-color:#25496a}
+
+.cell .num{font-variant-numeric:tabular-nums;font-size:10px;top:1px;left:2px;line-height:1;letter-spacing:-.2px}
+
+.cell input::selection{color:#151a23;background:transparent}
+
+.cell input:focus{box-shadow:inset 0 0 0 1px #2174a5}
+
+.controls button,.solution-button,.clues button{font:inherit}
+
+.controls button,.solution-button{font-size:14px}
+
+.controls button:focus-visible,.solution-button:focus-visible,.clues button:focus-visible,.solution-grid-wrap:focus-visible{outline:2px solid #aee4ff;outline-offset:1px}
+
+.controls{margin:12px 0}
+
+.status,.progress,.feedback .note{margin:5px 0;min-height:0;line-height:1.4}
+
+.status:empty{display:none}
+
+.status.problem{color:#ffc29d}
+
+.clues{padding:0 14px 12px;position:relative}
+
+.clue-group{position:relative}
+
+.clues h2{position:sticky;top:0;z-index:2;background:#1a2535;display:flex;justify-content:space-between;align-items:center;margin:0;padding:14px 0 9px}
+
+.clues button{font-size:14px;line-height:1.4;padding:8px 7px}
+
+.clues .jump{width:auto;font-size:13px;font-weight:normal;line-height:1.2;color:#aee4ff;padding:6px 8px}
+
+.clues button.active{background:#36536e}
+
+.clues button.active strong{color:#d6efff}
+
+.clues button:hover:not(.active){background:#2b4058}
+
+.clue-list button{scroll-margin:54px 0 5px}
+
+.solution-section h2 .check{color:#42e57d}
+
+.solution-section .note{font-size:15px}
+
+.solution-grid-wrap{height:min(78vh,calc(100dvh - 195px));max-height:none;min-height:260px}
+
+.solution-grid .cell{font-size:20px;padding-top:8px}
+
+.solution-grid .num{font-size:10px}
+
+@media(max-width:1090px) and (min-width:851px){
+ .layout{grid-template-columns:minmax(0,1fr) minmax(300px,34%);gap:14px}
+
+ .controls{gap:6px}
+
+ .controls button{padding:9px 10px;font-size:13px}
+
+}
+
+@media(max-height:800px) and (min-width:851px){
+ header{padding:14px 12px 6px}
+
+ h1{font-size:29px;margin-bottom:8px}
+
+ .instruction{margin:9px 0 5px;font-size:15px}
+
+ :root{--panel:clamp(300px,calc(100dvh - 235px),75vh)}
+
+}
+
+@media(max-width:850px){
+ :root{--square:34px}
+
+ header{padding:14px 10px 4px}
+
+ h1{font-size:clamp(18px,4.4vw,26px);gap:.32em;margin:0 0 8px}
+
+ .instruction{font-size:14px;margin:9px auto 6px}
+
+ .subtitle{font-size:15px;margin:4px;line-height:1.45}
+
+ .wrap{padding:6px 10px 26px}
+
+ .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+
+ .play{display:contents}
+
+ .grid-wrap{height:clamp(205px,40svh,450px);order:1}
+
+ .controls{order:2;display:flex;margin:0;gap:6px}
+
+ .controls button{font-size:13px;flex:1;padding:9px 5px;min-height:40px}
+
+ .clues{height:clamp(160px,27svh,340px);order:3;padding:0 10px 10px}
+
+ .clues h2{font-size:17px;padding:6px 0}
+
+ .feedback{order:4}
+
+ .feedback p{font-size:13px;margin:3px 0}
+
+ .solution-section{margin-top:22px;padding-top:13px}
+
+ .solution-section h2{font-size:20px}
+
+ .solution-grid-wrap{height:clamp(245px,70svh,700px)}
+
+ .solution-section .note{font-size:14px}
+
+}
+
+@media(max-width:570px){
+ .grid-size,.instruction span{display:block}
+
+ .grid-size .dot:first-child{display:none}
+
+ .instruction{font-size:13px;line-height:1.38}
+
+ .controls button{font-size:12px;line-height:1.3;padding:6px 4px;min-height:44px}
+
+ .subtitle{font-size:14px}
+
+ .status,.progress,.feedback .note{text-align:center}
+
+}
+
+@media(max-width:365px){
+ h1{font-size:16px}
+
+ .wrap{padding-inline:6px}
+
+ .controls button{font-size:11px}
+
+}
+
+@media(max-height:500px) and (max-width:850px){
+ .grid-wrap{height:46svh;min-height:140px}
+
+ .clues{height:38svh;min-height:130px}
+
+}
+
+
+</style>
+</head>
+<body>
+<header>
+<h1>
+<span class="cross" aria-hidden="true"></span><span>Lone Wolf - Bible Crossword Puzzle</span>
+</h1>
+<p class="subtitle">
+<span class="episode">Episode # 007</span> <span class="dot">●</span> <b>1,001 PALINDROMES</b><span class="grid-size"><span class="dot">●</span> 100 × 100 grid <span class="dot">●</span> 10,000 squares</span>
+</p>
+<p class="instruction">Tap a clue, then type your answer into the squares. <span>Every answer reads the same both ways.</span>
+</p>
+</header>
+<main class="wrap">
+<div class="layout">
+<section class="play" aria-label="Crossword">
+<div class="grid-wrap" id="playWindow">
+<div class="grid" id="grid" role="group" aria-label="Interactive crossword grid">
+</div>
+</div>
+<div class="controls" role="group" aria-label="Puzzle controls">
+<button id="toggle">Switch Across / Down</button>
+<button id="clear">Clear my answers</button>
+<button id="solutionToggle" class="solution-button" aria-expanded="false" aria-controls="solutionSection">Show solved puzzle</button>
+</div>
+<div class="feedback">
+<p class="progress" id="progress">0 of 4,171 letters entered</p>
+<p class="status" id="status" role="status">
+</p>
+<p class="note" id="saveNotice">
+<span class="save-notice">Your typed letters are saved automatically</span> <strong>on your current device</strong>.</p>
+</div>
+</section>
+<section class="clues" id="cluePane" aria-label="Crossword clues">
+<div class="clue-group">
+<h2 id="acrossTitle">Across <button type="button" class="jump" data-go="down">Down ↓</button>
+</h2>
+<div id="across" class="clue-list">
+</div>
+</div>
+<div class="clue-group">
+<h2 id="downTitle">Down <button type="button" class="jump" data-go="across">Across ↑</button>
+</h2>
+<div id="down" class="clue-list">
+</div>
+</div>
+</section>
+</div>
+<section id="solutionSection" class="solution-section" hidden>
+<h2>
+<span class="check" aria-hidden="true">✔</span> Solved puzzle - Episode # 007</h2>
+<p class="note">1,001 palindromes <span class="dot">●</span> 510 Across <span class="dot">●</span> 491 Down</p>
+<div class="solution-grid-wrap" id="solutionWindow" tabindex="0" role="region" aria-label="Solved crossword">
+<div id="solutionGrid" class="grid solution-grid" aria-label="Completed crossword puzzle">
+</div>
+</div>
+<button id="hideSolution" class="solution-button">Hide solved puzzle</button>
+</section>
+</main>
+<script>
+"use strict";
+const entries = [
+{"number":1,"direction":"across","clue":"What do you call both a type of music and the sound of a bursting balloon?","length":3,"r":0,"c":42},
+{"number":2,"direction":"down","clue":"Spanish - Which egg-shaped ornament puts a V between two Os?","length":3,"r":0,"c":43},
+{"number":3,"direction":"down","clue":"What might you say when you didn't catch what someone said?","length":3,"r":1,"c":47},
+{"number":4,"direction":"across","clue":"Italian - Which old word for a gander changes the A in OCA to O?","length":3,"r":2,"c":41},
+{"number":4,"direction":"down","clue":"Finnish - What question form adds KO to OKA, the word for a thorn?","length":5,"r":2,"c":41},
+{"number":5,"direction":"down","clue":"What old male name is hidden where \"to do\" joins together?","length":3,"r":2,"c":45},
+{"number":6,"direction":"down","clue":"Polish - How do you say \"her\" in three letters, with E in the middle?","length":3,"r":2,"c":51},
+{"number":7,"direction":"down","clue":"German - Which river, also called the Roer, has a U between two Rs?","length":3,"r":3,"c":36},
+{"number":8,"direction":"across","clue":"What do the initials of \"House of Hope\" spell?","length":3,"r":3,"c":47},
+{"number":9,"direction":"down","clue":"What single burst of laughter starts with H and has only one vowel?","length":3,"r":3,"c":49},
+{"number":10,"direction":"down","clue":"What three-letter name for a mother has O in the middle?","length":3,"r":4,"c":34},
+{"number":11,"direction":"across","clue":"Finnish - What do the initials of \"Teach a man a trade\" spell?","length":5,"r":4,"c":38},
+{"number":11,"direction":"down","clue":"Finnish - What five letters do you get by adding a T to the name of the African country whose capital is Lome?","length":5,"r":4,"c":38},
+{"number":12,"direction":"across","clue":"Which three-letter distress signal has three dots, three dashes and three dots in Morse code?","length":3,"r":4,"c":44},
+{"number":12,"direction":"down","clue":"Finnish - Which five-letter command begins with SY and turns at the first letter of Thomas?","length":5,"r":4,"c":44},
+{"number":13,"direction":"across","clue":"What four letters pair the initials of Abraham and Jacob with those same initials reversed?","length":4,"r":4,"c":49},
+{"number":14,"direction":"down","clue":"Italian - What word for a poleaxe has a double Z between two As?","length":4,"r":4,"c":52},
+{"number":15,"direction":"across","clue":"Which Australian farewell has a single R and four Os?","length":5,"r":5,"c":34},
+{"number":16,"direction":"down","clue":"In hockey, what did a forward do when he faked out the goalie with a quick move?","length":5,"r":5,"c":47},
+{"number":17,"direction":"down","clue":"Which language of New Caledonia has two As held between two Cs?","length":4,"r":5,"c":62},
+{"number":18,"direction":"down","clue":"Which three letters follow the first R in RIDING?","length":3,"r":6,"c":18},
+{"number":19,"direction":"down","clue":"Finnish - What word meaning \"therefore\" has an S on either side of two Is?","length":4,"r":6,"c":21},
+{"number":20,"direction":"down","clue":"Which Igbo percussion instrument is shaped like a clay pot and has D between two Us?","length":3,"r":6,"c":23},
+{"number":21,"direction":"down","clue":"Turkish - Which girl's name changes the L in NALAN to Z?","length":5,"r":6,"c":26},
+{"number":22,"direction":"across","clue":"Portuguese - What old spelling of MIM, me, uses the vowel Y?","length":3,"r":6,"c":32},
+{"number":23,"direction":"across","clue":"Which prefecture in Qinghai, China, places an L between GO and OG?","length":5,"r":6,"c":38},
+{"number":24,"direction":"down","clue":"Which Indian district starts with the name Leah gave Zilpah's son and turns back at D? (Genesis 30:10-11, NIV)","length":5,"r":6,"c":42},
+{"number":25,"direction":"across","clue":"Which old spelling for a rounded shape starts with TER and ends ET?","length":5,"r":6,"c":44},
+{"number":26,"direction":"across","clue":"Which ancient Hebrew silver coin has a U between two Zs?","length":3,"r":6,"c":50},
+{"number":27,"direction":"down","clue":"Which Michigan village shares its first five letters with CAPACITY?","length":5,"r":6,"c":54},
+{"number":28,"direction":"down","clue":"Indonesian - Which jumping amphibian has a name with T in the middle of KA and AK?","length":5,"r":6,"c":56},
+{"number":29,"direction":"across","clue":"Finnish - What is the plural of TAKKA, the fireplace that keeps a cabin warm?","length":5,"r":6,"c":61},
+{"number":30,"direction":"down","clue":"Finnish - What five letters remain if you drop the K in the city name Turku and add T?","length":5,"r":6,"c":65},
+{"number":31,"direction":"across","clue":"Which name for a Mongolian cairn puts the first letter of Bethlehem between two Os?","length":3,"r":6,"c":74},
+{"number":32,"direction":"down","clue":"What four-letter nickname do Britons use for the BBC?","length":4,"r":6,"c":75},
+{"number":33,"direction":"across","clue":"Which familiar word for father reads the same either way?","length":3,"r":7,"c":16},
+{"number":33,"direction":"down","clue":"Which informal spelling of \"dead\" drops the A?","length":3,"r":7,"c":16},
+{"number":34,"direction":"across","clue":"Hungarian - What verb for rising or swelling begins DAG, then retraces the first two letters?","length":5,"r":7,"c":23},
+{"number":35,"direction":"down","clue":"Turkish - Which five letters alternate U and N, beginning and ending with the vowel?","length":5,"r":7,"c":49},
+{"number":36,"direction":"across","clue":"Latin - What five letters alternate A and G, beginning with the first letter of Abraham?","length":5,"r":7,"c":52},
+{"number":37,"direction":"down","clue":"Italian - Which feminine form of AEREO means aerial and ends in A?","length":5,"r":7,"c":59},
+{"number":38,"direction":"down","clue":"Tagalog - Which five letters use two Xs, two Es and one R as the turning point?","length":5,"r":7,"c":68},
+{"number":39,"direction":"across","clue":"Which five letters cross the space in \"a sac as small as a seed\", from the S of SAC to the S of AS?","length":5,"r":7,"c":77},
+{"number":40,"direction":"down","clue":"Spanish - What form of the verb ALELAR is left when you drop its final R?","length":5,"r":7,"c":80},
+{"number":41,"direction":"across","clue":"How is the name Hebe spelled in Italian, without the initial H?","length":3,"r":8,"c":14},
+{"number":42,"direction":"across","clue":"Finnish - Which girl's name looks like Emmi with an I at both ends?","length":4,"r":8,"c":18},
+{"number":43,"direction":"down","clue":"What word means both a mother and keeping quiet?","length":3,"r":8,"c":19},
+{"number":44,"direction":"down","clue":"Spanish - How might you write \"wow\" with a U on each side of an A?","length":3,"r":8,"c":28},
+{"number":45,"direction":"across","clue":"Tagalog - What do the initials of Titus, Abraham, Ruth, Aaron and Thomas spell?","length":5,"r":8,"c":34},
+{"number":46,"direction":"down","clue":"Dutch - What informal name for The Hague puts two Gs between two As?","length":4,"r":8,"c":35},
+{"number":47,"direction":"across","clue":"Latin - Which adjective for dry begins SUD and ends US?","length":5,"r":8,"c":40},
+{"number":48,"direction":"across","clue":"German - Which verb means to call someone by name and has four Ns?","length":6,"r":8,"c":46},
+{"number":49,"direction":"across","clue":"Finnish - What five letters add T to the first four letters of TELEPHONE?","length":5,"r":8,"c":56},
+{"number":50,"direction":"across","clue":"Portuguese - Which verb for retaining something has T between RE and ER?","length":5,"r":8,"c":65},
+{"number":51,"direction":"across","clue":"Turkish - Which outer layer of grain is called bran in English? Start with KEP.","length":5,"r":8,"c":72},
+{"number":52,"direction":"down","clue":"Which ketone has a nearby double bond and the word ONE after EN?","length":5,"r":8,"c":73},
+{"number":53,"direction":"down","clue":"Turkish - Which word for large or big has R between two Is?","length":3,"r":8,"c":85},
+{"number":54,"direction":"down","clue":"Which five letters appear at the start of \"Mara made bread\" if the space is removed?","length":5,"r":8,"c":88},
+{"number":55,"direction":"across","clue":"Turkish - What word means \"on the island\" when you add DA to ADA?","length":5,"r":9,"c":26},
+{"number":56,"direction":"down","clue":"Indonesian - What tropical fruit name alternates A and C, starting with A?","length":5,"r":9,"c":30},
+{"number":57,"direction":"down","clue":"How does British composer Vyvyan Hope-Scott shorten his first name to three letters?","length":3,"r":9,"c":32},
+{"number":58,"direction":"across","clue":"Italian - Which three-letter word for muggy weather has F in the middle?","length":3,"r":9,"c":54},
+{"number":59,"direction":"across","clue":"Which letters remain if you keep only the first three letters of UHURU?","length":3,"r":9,"c":63},
+{"number":60,"direction":"down","clue":"Swedish - How do you show that something belongs to someone named Sebbe? Add one letter.","length":6,"r":9,"c":70},
+{"number":61,"direction":"across","clue":"What was the surname of German composer Max, with a G in the centre?","length":5,"r":9,"c":77},
+{"number":62,"direction":"down","clue":"Italian - Which feminine plural form of ESOSO has the distress signal SOS between two Es?","length":5,"r":9,"c":78},
+{"number":63,"direction":"across","clue":"Spanish - Which infinitive meaning to split or tear starts with RA and has J at the centre?","length":5,"r":9,"c":85},
+{"number":64,"direction":"down","clue":"What short form of Robert also means to float up and down?","length":3,"r":10,"c":7},
+{"number":65,"direction":"down","clue":"Turkish - What might you lift off a jar? The word for this lid begins KAP.","length":5,"r":10,"c":11},
+{"number":66,"direction":"down","clue":"Spanish - Which verb for scratching a surface sounds like the verb for grating but uses Y?","length":5,"r":10,"c":14},
+{"number":67,"direction":"across","clue":"Which word for mother puts a double M between two As?","length":4,"r":10,"c":17},
+{"number":68,"direction":"down","clue":"Turkish - Which form of the question ending \"am I?\" has a Y in the middle and two Us?","length":5,"r":10,"c":18},
+{"number":69,"direction":"across","clue":"Which natural food preservative begins with NI and has S at its centre?","length":5,"r":10,"c":22},
+{"number":70,"direction":"down","clue":"What happens when the letters of SKO turn around at O and return to S?","length":5,"r":10,"c":24},
+{"number":71,"direction":"across","clue":"Hungarian - What might a flock of sheep do on a hillside? Use the verb for graze beginning LEG.","length":5,"r":10,"c":40},
+{"number":71,"direction":"down","clue":"Which West Midlands suburb has a name that begins with LAP and turns back at P?","length":5,"r":10,"c":40},
+{"number":72,"direction":"down","clue":"Indonesian - What word has the English exclamation YUK after KU?","length":5,"r":10,"c":52},
+{"number":73,"direction":"down","clue":"Which place in Inner Mongolia starts with DAL and ends with the first two letters reversed?","length":5,"r":10,"c":62},
+{"number":74,"direction":"across","clue":"Which five-letter name places the Roman numeral for ten between RE and ER?","length":5,"r":10,"c":67},
+{"number":75,"direction":"across","clue":"Which girl's name puts ALL before the first letter of Amen?","length":4,"r":11,"c":11},
+{"number":76,"direction":"down","clue":"What were the monarchs of Persia called? Think of a title beginning SH.","length":5,"r":11,"c":16},
+{"number":77,"direction":"down","clue":"What verb means to direct someone to another person for advice?","length":5,"r":11,"c":21},
+{"number":78,"direction":"across","clue":"Which name for a stepwell in India looks like VAV with its vowel doubled?","length":4,"r":11,"c":29},
+{"number":79,"direction":"across","clue":"What name can you make by putting Y between NA and its reverse?","length":5,"r":11,"c":34},
+{"number":80,"direction":"down","clue":"Which little part of a bird's wing has two AL pairs facing each other around U?","length":5,"r":11,"c":37},
+{"number":81,"direction":"down","clue":"Swedish - Which six letters turn RAMAR into a new word by doubling the M?","length":6,"r":11,"c":46},
+{"number":82,"direction":"across","clue":"Latin - Which word for a grunt or mutter doubles the T between MU and UM?","length":6,"r":11,"c":48},
+{"number":83,"direction":"across","clue":"Swedish - What word has two Ps between NA and AN?","length":6,"r":11,"c":58},
+{"number":84,"direction":"down","clue":"What are the initials of \"Dawn of deliverance\"?","length":3,"r":11,"c":66},
+{"number":85,"direction":"down","clue":"Portuguese - Which form of SEJAR puts the initial of Jesus between SE and ES?","length":5,"r":11,"c":75},
+{"number":86,"direction":"down","clue":"What is the Latin word for a seat, using D between SE and ES?","length":5,"r":11,"c":86},
+{"number":87,"direction":"across","clue":"What informal way of addressing a boy hides in the first three letters of BUBBLE?","length":3,"r":12,"c":7},
+{"number":88,"direction":"down","clue":"German - What short command for \"bring to life\" begins BEL and returns to B?","length":5,"r":12,"c":9},
+{"number":89,"direction":"across","clue":"Which five-letter cheer puts H in the centre of YE and EY?","length":5,"r":12,"c":14},
+{"number":90,"direction":"across","clue":"Which surname begins with the green growth on a damp stone and ends with OM?","length":6,"r":12,"c":23},
+{"number":91,"direction":"down","clue":"Polish - What letters are hidden across \"Miriam is imagining\" starting at the last M of Miriam?","length":5,"r":12,"c":28},
+{"number":92,"direction":"across","clue":"Which three letters sit in the middle of the word PROPOSE, at positions three to five?","length":3,"r":12,"c":39},
+{"number":93,"direction":"across","clue":"Turkish - If MAYA means yeast, what word means \"my yeast\" with a final M?","length":5,"r":12,"c":43},
+{"number":94,"direction":"down","clue":"Finnish - Which form of NORO, a small stream, has R as the centre letter?","length":5,"r":12,"c":54},
+{"number":95,"direction":"down","clue":"Which three letters sit between the G and X in GALAXY?","length":3,"r":12,"c":56},
+{"number":96,"direction":"across","clue":"Which Nigerian state has Y between two Os?","length":3,"r":12,"c":64},
+{"number":97,"direction":"across","clue":"German - Which form of NEU, meaning new, puts U between NE and EN?","length":5,"r":12,"c":72},
+{"number":98,"direction":"down","clue":"Which six-letter answer repeats the first letters of \"Serve each Sunday\"?","length":6,"r":12,"c":81},
+{"number":99,"direction":"across","clue":"Which Arabic letter name has two Ms with a pair of Es between them?","length":4,"r":12,"c":85},
+{"number":100,"direction":"across","clue":"Which word for a place to chat joins the end of glad to the start of day?","length":4,"r":13,"c":11},
+{"number":101,"direction":"down","clue":"Latin - Which word starts and ends with R and has an E in both even positions?","length":5,"r":13,"c":32},
+{"number":102,"direction":"across","clue":"Which five letters put the initial of Yeshua between SU and its reflection?","length":5,"r":13,"c":34},
+{"number":102,"direction":"down","clue":"Latin - Which form of the word for sewn has T between SU and US?","length":5,"r":13,"c":34},
+{"number":103,"direction":"across","clue":"Turkish - Which form of IZ, meaning a trace or track, adds a final I?","length":3,"r":13,"c":48},
+{"number":104,"direction":"down","clue":"Which Japanese sunken hearth puts O between IR and its reverse?","length":5,"r":13,"c":50},
+{"number":105,"direction":"across","clue":"Finnish - Which four letters are left in FOLLOW if you drop the F and W?","length":4,"r":13,"c":54},
+{"number":106,"direction":"across","clue":"Portuguese - Which five-letter form begins with the name Sara and adds S?","length":5,"r":13,"c":59},
+{"number":107,"direction":"down","clue":"Finnish - What word takes the first two letters of AJO, turns at U and returns to A?","length":5,"r":13,"c":60},
+{"number":108,"direction":"across","clue":"What six letters do you get by putting two Gs between the Es in DEED?","length":6,"r":13,"c":66},
+{"number":109,"direction":"down","clue":"French - Which river joins the Loire at Nantes and has D between ER and RE?","length":5,"r":13,"c":67},
+{"number":110,"direction":"across","clue":"Latin - What form of MESSIS, harvest, replaces its final IS with EM?","length":6,"r":13,"c":77},
+{"number":111,"direction":"down","clue":"French - Which past form of SAPER has an S on either side of APA?","length":5,"r":13,"c":79},
+{"number":112,"direction":"down","clue":"Which five letters place the initial of the child named by Pharaoh's daughter between LE and EL? (Exodus 2:10, NIV)","length":5,"r":13,"c":84},
+{"number":113,"direction":"across","clue":"Tagalog - How might a parent carry a child on one hip? Start with KIL and turn back.","length":5,"r":14,"c":7},
+{"number":113,"direction":"down","clue":"Which spelling of Kazakh loses its final H?","length":5,"r":14,"c":7},
+{"number":114,"direction":"across","clue":"Which five letters put S between ME and its reverse?","length":5,"r":14,"c":18},
+{"number":115,"direction":"down","clue":"Which five letters put the first letter of Thomas between two matching pairs of Es?","length":5,"r":14,"c":19},
+{"number":116,"direction":"across","clue":"Which letters stretch from the S in \"as I miss home\" to the first S in MISS?","length":5,"r":14,"c":24},
+{"number":117,"direction":"down","clue":"Turkish - MUZ is a banana. How do you say \"my banana\" by adding two letters?","length":5,"r":14,"c":26},
+{"number":118,"direction":"across","clue":"Which five-letter nickname puts Z between LO and OL?","length":5,"r":14,"c":40},
+{"number":119,"direction":"down","clue":"Polish - What word meaning \"in a fruity way\" joins OWOC, fruit, to OWO?","length":7,"r":14,"c":41},
+{"number":120,"direction":"down","clue":"Finnish - Which word for a sublevel combines OSA, part, with TASO, level?","length":7,"r":14,"c":43},
+{"number":121,"direction":"across","clue":"Swedish - What word changes the D of RADAR into the first letter of King?","length":5,"r":14,"c":50},
+{"number":122,"direction":"down","clue":"Latin - Which adjective means highest or greatest and has two Ms between SU and US?","length":6,"r":14,"c":58},
+{"number":123,"direction":"down","clue":"Dutch - What verb meaning to take puts M between NE and EN?","length":5,"r":14,"c":65},
+{"number":124,"direction":"across","clue":"Latin - Which emphatic word for \"yourself\" has M between TE and ET?","length":5,"r":14,"c":72},
+{"number":125,"direction":"down","clue":"Latin - How would you tell one person to drink up? Put the English word BIB between two Es.","length":5,"r":14,"c":73},
+{"number":126,"direction":"across","clue":"Turkish - If NENE is grandma, what do you get by adding N to mean \"your grandma\"?","length":5,"r":14,"c":83},
+{"number":127,"direction":"down","clue":"Which Hebrew plural of Torah begins TOR and ends OT?","length":5,"r":15,"c":12},
+{"number":128,"direction":"down","clue":"Which five letters open the name of the mountains where Noah's ark came to rest? (Genesis 8:4, NIV)","length":5,"r":15,"c":30},
+{"number":129,"direction":"across","clue":"Which mountain in Algeria hides an AHA between two Ts?","length":5,"r":15,"c":34},
+{"number":130,"direction":"down","clue":"How might a Finnish horn sound with a pair of Ys between two Ts?","length":4,"r":15,"c":38},
+{"number":131,"direction":"across","clue":"Finnish - What form of NUPPU, a flower bud, loses one P and gains a final N?","length":5,"r":15,"c":57},
+{"number":132,"direction":"across","clue":"How might a ripe tomato look compared with a pink one?","length":6,"r":15,"c":64},
+{"number":133,"direction":"across","clue":"What are the initials of \"Sing every psalm each Sunday\"?","length":5,"r":15,"c":77},
+{"number":134,"direction":"down","clue":"Which surname has just the vowel A between two Ls?","length":3,"r":15,"c":88},
+{"number":135,"direction":"down","clue":"Which verb means to make lace with a shuttle?","length":3,"r":15,"c":90},
+{"number":136,"direction":"across","clue":"Tagalog - Which nickname for Mateo repeats YO and adds one final Y?","length":5,"r":16,"c":11},
+{"number":137,"direction":"across","clue":"Finnish - What three letters are held between the C and Z in CITIZEN?","length":3,"r":16,"c":18},
+{"number":138,"direction":"down","clue":"Finnish - What six letters do you get from the first half of TUNNEL and its reverse?","length":6,"r":16,"c":23},
+{"number":139,"direction":"across","clue":"Spanish - What type of cyclist, also called a rouleur, has DAD between RO and OR?","length":7,"r":16,"c":40},
+{"number":140,"direction":"down","clue":"Which Nigerian town in Edo State alternates O and S, ending with O?","length":5,"r":16,"c":45},
+{"number":141,"direction":"down","clue":"Which name for a headscarf has HAT facing its mirror twin?","length":6,"r":16,"c":48},
+{"number":142,"direction":"across","clue":"Finnish - Which five letters cross the space in \"sin is forgiven\", starting with the first S?","length":5,"r":16,"c":52},
+{"number":142,"direction":"down","clue":"What name results when the first three letters of Abraham's wife's new name meet their reflection? (Genesis 17:15, NIV)","length":6,"r":16,"c":52},
+{"number":143,"direction":"across","clue":"What British musical term is another name for a half note?","length":5,"r":16,"c":70},
+{"number":144,"direction":"down","clue":"Portuguese - Which form of AUTUAR could describe an officer issuing a fine? Start with AU and turn at T.","length":5,"r":16,"c":76},
+{"number":145,"direction":"across","clue":"German - Which four letters begin EFFEKT, the word for effect?","length":4,"r":16,"c":81},
+{"number":146,"direction":"across","clue":"What do you see when one question stands between two answers, using just their initials?","length":3,"r":16,"c":88},
+{"number":147,"direction":"across","clue":"Dutch - Which four letters come from reflecting GA, the command to go?","length":4,"r":17,"c":5},
+{"number":148,"direction":"down","clue":"Portuguese - Which word means \"they measure\" and turns at D?","length":5,"r":17,"c":17},
+{"number":149,"direction":"across","clue":"What six letters join the last three of BATHTUB to the first three of BUTTER?","length":6,"r":17,"c":22},
+{"number":150,"direction":"across","clue":"Swedish - What flowers might you give on an anniversary? Spell the plural of ROS, a rose.","length":5,"r":17,"c":32},
+{"number":151,"direction":"down","clue":"Which engineer gave his surname to a four-stroke engine cycle?","length":4,"r":17,"c":33},
+{"number":152,"direction":"down","clue":"Portuguese - Which verb has the first letter of faith between RA and AR?","length":5,"r":17,"c":36},
+{"number":153,"direction":"across","clue":"Portuguese - What form of AMIMAR hides the word MIM between two As?","length":5,"r":17,"c":48},
+{"number":154,"direction":"across","clue":"Finnish - Which word for an imam has I at both ends and two As in the middle?","length":6,"r":17,"c":57},
+{"number":155,"direction":"down","clue":"Latin - What form of MULLUS ends in UM and has two Ls at its centre?","length":6,"r":17,"c":61},
+{"number":156,"direction":"across","clue":"Finnish - What five letters span 'one I enjoyed', from the N of ONE to the N of ENJOYED?","length":5,"r":17,"c":64},
+{"number":157,"direction":"down","clue":"German - How would you spell the name of the prophet sent to David if you left out the H? (2 Samuel 12:1, NIV)","length":5,"r":17,"c":68},
+{"number":158,"direction":"across","clue":"What five letters put the name of an Inuit knife, ULU, between two Ss?","length":5,"r":17,"c":75},
+{"number":159,"direction":"across","clue":"Which five letters connect the L of \"Selah\" to the L of \"always\" in the phrase \"Selah always\"?","length":5,"r":17,"c":84},
+{"number":160,"direction":"down","clue":"Hungarian - If ARC means face, what form adds RA to indicate motion onto it?","length":5,"r":17,"c":85},
+{"number":161,"direction":"down","clue":"Which older name for Allada in Benin puts a D between AR and its reflection?","length":5,"r":17,"c":87},
+{"number":162,"direction":"across","clue":"Which town on the Upper Nile in South Sudan changes the A in KODAK to O?","length":5,"r":18,"c":9},
+{"number":162,"direction":"down","clue":"Turkish - How is the Canadian province of Quebec spelled with a K at each end and B at the centre?","length":5,"r":18,"c":9},
+{"number":163,"direction":"across","clue":"Dutch - Which plural of NEET has the same letters as TENET, with the Ns and Ts trading places?","length":5,"r":18,"c":16},
+{"number":164,"direction":"down","clue":"Finnish - What form of NIMI, name, adds a final N?","length":5,"r":18,"c":20},
+{"number":165,"direction":"across","clue":"Portuguese - What form of SOMAR means \"we add\" and contains MAM at its centre?","length":7,"r":18,"c":40},
+{"number":166,"direction":"down","clue":"What surname can you form by writing HAR and following it with its reflection?","length":6,"r":18,"c":54},
+{"number":167,"direction":"down","clue":"What old term for a riding camel looks like GOOD with its first letter changed to D?","length":4,"r":18,"c":63},
+{"number":168,"direction":"across","clue":"Portuguese - How do you put SEGE into the plural with one extra letter?","length":5,"r":18,"c":70},
+{"number":168,"direction":"down","clue":"Swedish - Which seven letters hide the name Ava between ST and TS?","length":7,"r":18,"c":70},
+{"number":169,"direction":"down","clue":"Latin - Which form of SICA, dagger, replaces the A with IS?","length":5,"r":18,"c":74},
+{"number":170,"direction":"down","clue":"What pillar was said to hold up the sky in Finnish mythology?","length":6,"r":18,"c":82},
+{"number":171,"direction":"down","clue":"Portuguese - Which older spelling of METEM doubles the middle consonant?","length":6,"r":19,"c":15},
+{"number":172,"direction":"across","clue":"Turkish - What happens if the words \"in\" and \"in\" are joined and one last I is added?","length":5,"r":19,"c":20},
+{"number":173,"direction":"across","clue":"Swedish - What seven letters put the word AKA between ST and TS?","length":7,"r":19,"c":28},
+{"number":174,"direction":"down","clue":"Finnish - Which seven letters begin with the first three of TIUKKA and come back around K?","length":7,"r":19,"c":29},
+{"number":175,"direction":"across","clue":"Spanish - What means \"they narrate\" and has two Rs between NA and AN?","length":6,"r":19,"c":50},
+{"number":175,"direction":"down","clue":"Finnish - What word starts with NAAVA, a hanging lichen, and ends with AN?","length":7,"r":19,"c":50},
+{"number":176,"direction":"across","clue":"Which word can you build by doubling both Os in SOLOS?","length":7,"r":19,"c":58},
+{"number":177,"direction":"across","clue":"Finnish - What plural of TUTTU can describe people you know?","length":5,"r":19,"c":66},
+{"number":178,"direction":"across","clue":"Which narrow boat uses a double-bladed paddle?","length":5,"r":19,"c":79},
+{"number":178,"direction":"down","clue":"Hungarian - What word for stubborn has N between KO and OK?","length":5,"r":19,"c":79},
+{"number":179,"direction":"across","clue":"In the King's reply, which three-letter past tense of \"do\" appears twice? (Matthew 25:40, NIV)","length":3,"r":19,"c":87},
+{"number":180,"direction":"down","clue":"Which surname takes the word MADAM and changes D to L?","length":5,"r":20,"c":11},
+{"number":181,"direction":"across","clue":"Which five letters climb the alphabet from D to F and walk back down?","length":5,"r":20,"c":14},
+{"number":182,"direction":"down","clue":"Portuguese - Which form of SAIR, to leave, means \"you would leave\"? It ends in IAS.","length":7,"r":20,"c":27},
+{"number":183,"direction":"down","clue":"Swedish - How do you spell RAG when you reach the last letter and walk back, repeating the G?","length":6,"r":20,"c":38},
+{"number":184,"direction":"across","clue":"Which term for a word with a single stem places O between MON and NOM?","length":7,"r":20,"c":40},
+{"number":185,"direction":"down","clue":"What do you call someone from the Pacific island nation of Nauru?","length":7,"r":20,"c":42},
+{"number":186,"direction":"across","clue":"Which girl's name is spelled by the first three letters of the first man's name? (Genesis 5:1, NIV)","length":3,"r":20,"c":48},
+{"number":187,"direction":"down","clue":"Dutch - What word for later on has two Fs between SE and ES?","length":6,"r":20,"c":57},
+{"number":188,"direction":"down","clue":"Finnish - Which form of TULLA means \"come\" in the expression \"has come\"?","length":6,"r":20,"c":65},
+{"number":189,"direction":"across","clue":"Italian - What seven letters pair ACC with CCA around a single O?","length":7,"r":20,"c":70},
+{"number":190,"direction":"across","clue":"Portuguese - What verb for laughing is just three letters long and starts with R?","length":3,"r":20,"c":85},
+{"number":191,"direction":"down","clue":"Italian - What plural form of INANE turns at A?","length":5,"r":20,"c":90},
+{"number":192,"direction":"across","clue":"How would you spell the older word for a hen's egg by adding a final E?","length":4,"r":21,"c":6},
+{"number":192,"direction":"down","clue":"German - What three-letter word means marriage and can also mean before?","length":3,"r":21,"c":6},
+{"number":193,"direction":"across","clue":"Which five letters result when TI, the musical note, is followed by the smallest unit of binary information?","length":5,"r":21,"c":19},
+{"number":194,"direction":"down","clue":"Finnish - Which form of the informal word for Dad starts ISK and ends with its reverse after one I?","length":7,"r":21,"c":22},
+{"number":195,"direction":"across","clue":"Tagalog - What word for a great many has U between KAT and TAK?","length":7,"r":21,"c":26},
+{"number":196,"direction":"across","clue":"What grass helps hold coastal sand dunes together and has a double R?","length":6,"r":21,"c":34},
+{"number":197,"direction":"down","clue":"Finnish - Which form of ANE puts two Es in the middle of AN and NA?","length":6,"r":21,"c":35},
+{"number":198,"direction":"across","clue":"Latin - Which form of SERO repeats RE twice after SE and then adds an S?","length":7,"r":21,"c":52},
+{"number":199,"direction":"across","clue":"Which medieval fine for a killing ends with DRUM and begins with its last three letters reversed?","length":7,"r":21,"c":60},
+{"number":200,"direction":"down","clue":"Indonesian - What word changes the middle B in KOBOK to L?","length":5,"r":21,"c":77},
+{"number":201,"direction":"across","clue":"Latin - Which five letters put the English word MOM between two As?","length":5,"r":21,"c":81},
+{"number":202,"direction":"down","clue":"Polish - What form of MOC, power, adds the plural ending OM?","length":5,"r":21,"c":84},
+{"number":203,"direction":"across","clue":"Which fruit name also means custard apple and places NON between two As?","length":5,"r":21,"c":87},
+{"number":204,"direction":"across","clue":"Which river raft made with inflated skins is spelled with an L between KE and EK?","length":5,"r":22,"c":9},
+{"number":205,"direction":"down","clue":"Turkish - Which poplar tree has a V between KA and AK?","length":5,"r":22,"c":13},
+{"number":206,"direction":"down","clue":"Finnish - Which form of TAIKA, magic, loses K and gains a final T?","length":5,"r":22,"c":25},
+{"number":207,"direction":"down","clue":"What is the name of the letter N in Spanish?","length":3,"r":22,"c":33},
+{"number":208,"direction":"across","clue":"Latin - Which form of MUTATUS, changed, has the letters TAT between MU and UM?","length":7,"r":22,"c":41},
+{"number":209,"direction":"down","clue":"Which Inuit knife has a curved blade and a name with L between two Us?","length":3,"r":22,"c":46},
+{"number":210,"direction":"across","clue":"What do you get if you put two Fs between the vowels of SAAS?","length":6,"r":22,"c":69},
+{"number":211,"direction":"across","clue":"Indonesian - What five letters come from K followed by ORO, then one last K?","length":5,"r":22,"c":76},
+{"number":212,"direction":"down","clue":"Turkish - What gentle command to sleep might you whisper after a lullaby? U is at both ends.","length":3,"r":22,"c":92},
+{"number":213,"direction":"across","clue":"Finnish - Which short form adds PA to APE so that it reads identically in both directions?","length":5,"r":23,"c":13},
+{"number":214,"direction":"down","clue":"Which Hawaiian crow has a name that sounds like A followed by two sung LA notes?","length":5,"r":23,"c":17},
+{"number":215,"direction":"down","clue":"Swedish - What is the plural of RATT, the steering wheel in a car?","length":6,"r":23,"c":19},
+{"number":216,"direction":"across","clue":"Hungarian - What form of MENNI fills the phrase \"___ kell\", meaning \"I have to go\"?","length":6,"r":23,"c":31},
+{"number":216,"direction":"down","clue":"Latin - Which seven letters place A between MIR and its reverse?","length":7,"r":23,"c":31},
+{"number":217,"direction":"across","clue":"What are the initials of \"God unites generations\"?","length":3,"r":23,"c":38},
+{"number":218,"direction":"across","clue":"Which spelling of a braided Jewish bread leaves off the C in CHALLAH?","length":6,"r":23,"c":49},
+{"number":219,"direction":"down","clue":"Which chemistry term for an imine with a nearby double bond wraps IMI in EN and NE?","length":7,"r":23,"c":59},
+{"number":220,"direction":"down","clue":"Finnish - Which seven-letter form starts NEIT and ends in IEN?","length":7,"r":23,"c":67},
+{"number":221,"direction":"down","clue":"Turkish - What three letters do you find at positions two to four in CUCUMBER?","length":3,"r":23,"c":75},
+{"number":222,"direction":"across","clue":"Which Latin-derived word for plant juice or sap doubles the C between SU and US?","length":6,"r":23,"c":82},
+{"number":223,"direction":"down","clue":"What five letters come before the first A in 'Sir Isaac Newton' if you ignore the space?","length":5,"r":23,"c":87},
+{"number":224,"direction":"across","clue":"Finnish - Which four letters use only N and Y, with both Ys together in the middle?","length":4,"r":23,"c":90},
+{"number":225,"direction":"across","clue":"Latin - Which five letters are hidden at the start of \"mucus\" if you replace S with M?","length":5,"r":24,"c":7},
+{"number":225,"direction":"down","clue":"What polite form of address is a classic five-letter palindrome?","length":5,"r":24,"c":7},
+{"number":226,"direction":"across","clue":"Finnish - What spelling results from adding A to the name Airi?","length":5,"r":24,"c":19},
+{"number":227,"direction":"across","clue":"Hungarian - What word for tiny places P between two copies of ICI?","length":7,"r":24,"c":25},
+{"number":228,"direction":"across","clue":"Latin - What word for \"we take\" places an I between SUM and MUS?","length":7,"r":24,"c":41},
+{"number":229,"direction":"down","clue":"What seven-letter palindrome can you make with NONE between SE and S?","length":7,"r":24,"c":47},
+{"number":230,"direction":"across","clue":"Dutch - Which male name puts N between REI and its reflection?","length":7,"r":24,"c":56},
+{"number":231,"direction":"across","clue":"Latin - What word for \"we shall take\" puts E between SUM and MUS?","length":7,"r":24,"c":64},
+{"number":232,"direction":"across","clue":"Latin - Which plural object form of SOCCUS has two Cs between SO and OS?","length":6,"r":24,"c":73},
+{"number":232,"direction":"down","clue":"Finnish - What colloquial name for lemon soda has TT between SI and IS?","length":6,"r":24,"c":73},
+{"number":233,"direction":"down","clue":"French - Which feminine form of EU, from the verb AVOIR, adds an E?","length":3,"r":24,"c":81},
+{"number":234,"direction":"across","clue":"What surname do you get by putting a pair of Zs between two Is?","length":4,"r":24,"c":87},
+{"number":235,"direction":"down","clue":"Polish - Which word for \"in a moment\" places R between ZA and AZ?","length":5,"r":24,"c":89},
+{"number":236,"direction":"across","clue":"What four letters run from the A of STAR to the A of RAIN in \"star rain\"?","length":4,"r":25,"c":37},
+{"number":237,"direction":"across","clue":"Finnish - What form for \"your Enni\" includes a single I between two pairs of Ns, with E at both ends?","length":7,"r":25,"c":49},
+{"number":238,"direction":"down","clue":"Finnish - Which nine-letter palindrome starts NAIS and reaches the turning point at A?","length":9,"r":25,"c":51},
+{"number":239,"direction":"across","clue":"Latin - What is the object form of MULUS, a mule, with one L between MU and UM?","length":5,"r":25,"c":80},
+{"number":240,"direction":"across","clue":"Polish - What word for a ban or prohibition has K between ZA and AZ?","length":5,"r":26,"c":11},
+{"number":241,"direction":"across","clue":"What do you get when you surround the German name Otto with two Ss?","length":6,"r":26,"c":22},
+{"number":242,"direction":"down","clue":"Swedish - What form of TAPPA would you use after HAR to say someone has dropped something?","length":6,"r":26,"c":24},
+{"number":243,"direction":"across","clue":"Which noisy African ibis has a name beginning HAD with an E at its centre?","length":7,"r":26,"c":30},
+{"number":244,"direction":"down","clue":"Finnish - What word for \"our Emmi\" puts an I between EMM and MME?","length":7,"r":26,"c":33},
+{"number":245,"direction":"across","clue":"What eight letters result from joining S for Sunday and NED to the reverse of that whole group?","length":8,"r":26,"c":41},
+{"number":245,"direction":"down","clue":"Spanish - Which nine-letter form of SOMETER has T in the middle and begins SOME?","length":9,"r":26,"c":41},
+{"number":246,"direction":"down","clue":"Which old spelling for an eagle's high nest has R in the middle and an E at each end?","length":5,"r":26,"c":43},
+{"number":247,"direction":"down","clue":"Which seven letters put VIV between the two halves of DEED?","length":7,"r":26,"c":45},
+{"number":248,"direction":"down","clue":"Spanish - Which plural word for light drizzles has M between SIRI and IRIS?","length":9,"r":26,"c":62},
+{"number":249,"direction":"down","clue":"Latin - Which nine-letter form of SICILICUS has a single L between SICI and ICIS?","length":9,"r":26,"c":64},
+{"number":250,"direction":"across","clue":"Latin - What form of TERO has E between TER and RET?","length":7,"r":26,"c":67},
+{"number":251,"direction":"down","clue":"Which vehicle can run laps on a track and read backwards on the page?","length":7,"r":26,"c":71},
+{"number":252,"direction":"across","clue":"Portuguese - What verb can mean to shine or to dawn? Place I between RA and AR.","length":5,"r":26,"c":85},
+{"number":253,"direction":"down","clue":"On which plain did Sanballat and Geshem propose meeting Nehemiah? (Nehemiah 6:2, NIV)","length":3,"r":26,"c":93},
+{"number":254,"direction":"across","clue":"What five letters remain if you drop the first I of ISAIAH and change the H to S? (Isaiah 1:1, NIV)","length":5,"r":27,"c":6},
+{"number":255,"direction":"down","clue":"French - How would you pluralize SONO, a short name for a sound system?","length":5,"r":27,"c":10},
+{"number":256,"direction":"across","clue":"What are the initials of \"Sing a hymn at sunrise\"?","length":5,"r":27,"c":16},
+{"number":257,"direction":"down","clue":"Which language spoken in Kerala, India, reads the same both ways?","length":9,"r":27,"c":38},
+{"number":258,"direction":"across","clue":"What word means treated as a god?","length":7,"r":27,"c":49},
+{"number":259,"direction":"down","clue":"Finnish - Which form for \"as our Emma\" places NA after the name and before MME?","length":9,"r":27,"c":54},
+{"number":260,"direction":"down","clue":"Latin - Which future form of OBEO places I between OB and BO?","length":5,"r":27,"c":57},
+{"number":261,"direction":"across","clue":"Finnish - Which nine letters reflect ISKI around a single A?","length":9,"r":27,"c":59},
+{"number":262,"direction":"across","clue":"What six letters do you get if you put two Ps inside DEED?","length":6,"r":27,"c":75},
+{"number":262,"direction":"down","clue":"Spanish - How would the name DALLAS look if its last letter changed to match its first?","length":6,"r":27,"c":75},
+{"number":263,"direction":"down","clue":"Which seven-letter palindrome hides a pair of Vs in DE_O_ED?","length":7,"r":27,"c":80},
+{"number":264,"direction":"down","clue":"German - What five-letter preposition means beside or next to? It starts NE.","length":5,"r":27,"c":82},
+{"number":265,"direction":"down","clue":"Latin - Which form of MELLO looks like MEL followed by its reflection?","length":6,"r":27,"c":84},
+{"number":266,"direction":"across","clue":"What is the French word for \"no\"?","length":3,"r":27,"c":91},
+{"number":266,"direction":"down","clue":"Which five letters run across \"in a band\" from the N in IN to the N in BAND?","length":5,"r":27,"c":91},
+{"number":267,"direction":"down","clue":"Italian - What three letters end the plural word BAMBINI, children?","length":3,"r":28,"c":15},
+{"number":268,"direction":"across","clue":"Dutch - Which four-letter synonym for celery has two Ps in the middle?","length":4,"r":28,"c":23},
+{"number":269,"direction":"down","clue":"Finnish - Which form for \"your Enna\" adds NNE to her name?","length":7,"r":28,"c":26},
+{"number":270,"direction":"across","clue":"Finnish - Which form of the name Emmi has a second I at the start of the reflected half?","length":8,"r":28,"c":28},
+{"number":271,"direction":"down","clue":"Hungarian - What seven letters repeat ELE on either side of the first letter of David?","length":7,"r":28,"c":35},
+{"number":272,"direction":"across","clue":"What are the initials of \"Sing and serve\"?","length":3,"r":28,"c":37},
+{"number":273,"direction":"down","clue":"Which language group in Nigeria puts K between two Os?","length":3,"r":28,"c":69},
+{"number":274,"direction":"across","clue":"Finnish - What five letters begin the repeated pattern ELE, with L in each even position?","length":5,"r":28,"c":80},
+{"number":275,"direction":"down","clue":"Italian - What word for \"there\" has a V between two Is?","length":3,"r":28,"c":86},
+{"number":276,"direction":"down","clue":"What three-letter version of a prophet's name drops one N from Anna? (Luke 2:36, NIV)","length":3,"r":29,"c":6},
+{"number":277,"direction":"across","clue":"German - What plural word for nephews begins with NE and contains two Fs?","length":6,"r":29,"c":10},
+{"number":278,"direction":"across","clue":"What do you call someone who divides something again, using the prefix RE?","length":9,"r":29,"c":40},
+{"number":279,"direction":"across","clue":"Italian - Which seven letters put R between EMI and its reflection?","length":7,"r":29,"c":53},
+{"number":280,"direction":"across","clue":"Which nine letters start with KINI, turn at K and trace the same path back?","length":9,"r":29,"c":61},
+{"number":281,"direction":"across","clue":"Latin - Which plural form of SOLLUS puts two Ls between SO and OS?","length":6,"r":29,"c":73},
+{"number":282,"direction":"down","clue":"What seven-letter palindrome puts H at the centre of a string with S at both ends and four Os?","length":7,"r":29,"c":78},
+{"number":283,"direction":"across","clue":"Which Quebec city lies on an island just northwest of Montreal?","length":5,"r":29,"c":84},
+{"number":284,"direction":"across","clue":"Latin - Which word for \"there\" begins and ends with I and has B at its centre?","length":3,"r":29,"c":90},
+{"number":285,"direction":"down","clue":"Tagalog - What five letters come from WATER when you keep WAT and reflect it at T?","length":5,"r":30,"c":17},
+{"number":286,"direction":"across","clue":"Which town in northwest Greenland has an N between matching pairs of As, with Q at each end?","length":7,"r":30,"c":23},
+{"number":287,"direction":"across","clue":"Latin - Which form of MAEREO has an R between MAE and EAM?","length":7,"r":30,"c":33},
+{"number":288,"direction":"down","clue":"Latin - Which Roman family name joins SUI to IUS with two Ls between?","length":8,"r":30,"c":60},
+{"number":289,"direction":"across","clue":"What three letters follow the L in the name of the king who began building the temple? (1 Kings 6:1, NIV)","length":3,"r":30,"c":78},
+{"number":290,"direction":"down","clue":"Which three letters begin AWAKE, before the K?","length":3,"r":30,"c":89},
+{"number":291,"direction":"down","clue":"Which name is paired with Magog? (Revelation 20:8, NIV)","length":3,"r":30,"c":94},
+{"number":292,"direction":"across","clue":"Which cloth woven from goat hair hides across the words \"grab a coat\"?","length":3,"r":31,"c":6},
+{"number":293,"direction":"down","clue":"Spanish - Which five-letter word puts an apple seed called a PIP between two As?","length":5,"r":31,"c":8},
+{"number":294,"direction":"across","clue":"Which five letters begin with a saint's abbreviation, ST, and finish with OTS?","length":5,"r":31,"c":10},
+{"number":295,"direction":"down","clue":"What five letters remain when you drop the final H from the name of the month Esther went to the king? (Esther 2:16, NIV)","length":5,"r":31,"c":11},
+{"number":296,"direction":"across","clue":"Swedish - Which word puts the girl's name Ana between a pair of Ds?","length":5,"r":31,"c":16},
+{"number":297,"direction":"down","clue":"In DEED, what do you get when you slip the first letter of Ruth between the Es?","length":5,"r":31,"c":20},
+{"number":298,"direction":"down","clue":"What do YouTube creators call figures like views and subscriber counts, for short?","length":5,"r":31,"c":22},
+{"number":299,"direction":"down","clue":"What three letters begin the word USUALLY?","length":3,"r":31,"c":31},
+{"number":300,"direction":"across","clue":"Which Hebrew letter heads the section starting at verse 97? (Psalm 119:97, NIV)","length":3,"r":31,"c":44},
+{"number":301,"direction":"across","clue":"Finnish - Which nine letters start with OKIN and turn at the first letter of Eden?","length":9,"r":31,"c":49},
+{"number":302,"direction":"down","clue":"Which three letters are left after taking the first I off IKI and adding K at the end?","length":3,"r":31,"c":56},
+{"number":303,"direction":"across","clue":"Latin - Which form of MUNIMEN joins MUNI, M and the reverse of MUNI?","length":9,"r":31,"c":59},
+{"number":304,"direction":"across","clue":"Portuguese - Which seven letters join SARA to RAS, alternating A and R inside two Ss?","length":7,"r":31,"c":70},
+{"number":305,"direction":"down","clue":"Latin - Which eight-letter Roman place name puts two Ls between two copies of ABA?","length":8,"r":31,"c":73},
+{"number":306,"direction":"across","clue":"German - What five-letter spelling replaces the U in NEUEN with W?","length":5,"r":31,"c":87},
+{"number":306,"direction":"down","clue":"Spanish - What do the swimmers do? Give the present plural of NADAR, starting with NAD.","length":5,"r":31,"c":87},
+{"number":307,"direction":"down","clue":"Spanish - Which five letters run from the A of GRAB to the first A of BABY in \"grab a baby blanket\"?","length":5,"r":32,"c":5},
+{"number":308,"direction":"across","clue":"Dutch - Which old title for a judge in Drenthe puts two Ts inside two Es?","length":4,"r":32,"c":20},
+{"number":309,"direction":"across","clue":"French - Which NOUS form of SNOBER contains the word BON in the middle?","length":7,"r":32,"c":25},
+{"number":310,"direction":"down","clue":"Finnish - Which nine-letter question form joins OKSAKAS to the ending KO?","length":9,"r":32,"c":29},
+{"number":311,"direction":"across","clue":"Finnish - Which eight-letter form pairs the name Emma with its reflection?","length":8,"r":32,"c":35},
+{"number":312,"direction":"down","clue":"Which twelve-letter knock at the door from James Joyce's Ulysses joins TATTAR to its reverse?","length":12,"r":32,"c":48},
+{"number":313,"direction":"down","clue":"Finnish - Which seven letters do you get by putting the name Ana between OK and KO?","length":7,"r":32,"c":69},
+{"number":314,"direction":"across","clue":"Spanish - Which familiar name for grandma looks like A followed by MAMA?","length":5,"r":32,"c":83},
+{"number":314,"direction":"down","clue":"French - Which past form of AVIVER is the name Viv with an A at each end?","length":5,"r":32,"c":83},
+{"number":315,"direction":"across","clue":"What three-letter word can mean a joke or something that stops speech?","length":3,"r":32,"c":92},
+{"number":315,"direction":"down","clue":"Which informal word for an egg looks like GOOD ending in G?","length":4,"r":32,"c":92},
+{"number":316,"direction":"across","clue":"Tagalog - What word expressing confidence or admiration begins with BIL and returns to B?","length":5,"r":33,"c":7},
+{"number":317,"direction":"down","clue":"Finnish - Which form of NYPPY drops one P and finishes with N?","length":5,"r":33,"c":13},
+{"number":318,"direction":"across","clue":"Portuguese - Which verb might a cook use for grating cheese? Use one L.","length":5,"r":33,"c":16},
+{"number":319,"direction":"down","clue":"Which Maori term for reciprocity has a T between two Us?","length":3,"r":33,"c":24},
+{"number":320,"direction":"across","clue":"Dutch - What kind of name, like January or February, joins MAAND and NAAM?","length":9,"r":33,"c":46},
+{"number":321,"direction":"across","clue":"Italian - What letters start \"I miei inni\", meaning \"my hymns\", using only the initials?","length":3,"r":33,"c":62},
+{"number":322,"direction":"down","clue":"Which Maori word for a tribe puts W between two Is?","length":3,"r":33,"c":66},
+{"number":323,"direction":"across","clue":"Which three letters begin the name of the place where the Lord confused the world's language? (Genesis 11:9, NIV)","length":3,"r":33,"c":72},
+{"number":324,"direction":"across","clue":"Which mathematical term for a type of semiring puts an O between DI and its mirror?","length":5,"r":33,"c":76},
+{"number":325,"direction":"across","clue":"Finnish - Which seven letters put a single E between two pairs of Ts and an E on each end?","length":7,"r":34,"c":20},
+{"number":326,"direction":"across","clue":"French - Which form of ESSAYER looks like the English word ESSAY followed by ASSE?","length":9,"r":34,"c":35},
+{"number":327,"direction":"down","clue":"Finnish - Which verb for becoming deserted starts AUTIO and retraces the path from O?","length":9,"r":34,"c":40},
+{"number":328,"direction":"down","clue":"Latin - Which form of SUMERE puts the poetic word ERE between SUM and MUS?","length":9,"r":34,"c":42},
+{"number":329,"direction":"down","clue":"Which nickname for Emily keeps the two middle Ms of Emma but changes the last vowel?","length":4,"r":34,"c":45},
+{"number":330,"direction":"across","clue":"Which six letters appear when you tuck the name Elle between two Ss?","length":6,"r":34,"c":57},
+{"number":331,"direction":"down","clue":"Finnish - Which ten letters put two Ss between the name Emma and its reverse?","length":10,"r":34,"c":58},
+{"number":332,"direction":"across","clue":"What seven-letter palindrome joins SAW and WAS around the initial of Bethlehem?","length":7,"r":34,"c":64},
+{"number":333,"direction":"across","clue":"What short word might a musician use for a paid performance?","length":3,"r":34,"c":82},
+{"number":334,"direction":"across","clue":"Which language spoken in Vietnam has an N at the centre of MO and OM?","length":5,"r":34,"c":89},
+{"number":334,"direction":"down","clue":"Latin - Which form adds M to the name the Israelites gave their food in the wilderness? (Exodus 16:31, NIV)","length":6,"r":34,"c":89},
+{"number":335,"direction":"across","clue":"What do you get if the letters of BAT turn back at the T without repeating it?","length":5,"r":35,"c":5},
+{"number":336,"direction":"across","clue":"Latin - What form of TEPEO, to be warm, begins TEP and ends ET?","length":5,"r":35,"c":11},
+{"number":337,"direction":"across","clue":"What do you call a firework that fails to go off?","length":3,"r":35,"c":18},
+{"number":338,"direction":"across","clue":"Which Arabic marks signal doubled consonants? Make the word SHADDAH plural.","length":8,"r":35,"c":27},
+{"number":338,"direction":"down","clue":"What would a Finnish mechanic call a car's ignition?","length":7,"r":35,"c":27},
+{"number":339,"direction":"down","clue":"Spanish - Which form of ACURRUCAR, to cuddle up, has a double R at the centre?","length":8,"r":35,"c":32},
+{"number":340,"direction":"across","clue":"Dutch - Which word for a measuring system combines MEET with SYSTEEM?","length":11,"r":35,"c":45},
+{"number":341,"direction":"down","clue":"Which spelling of the Hebrew heading at verse 65 drops its final H? (Psalm 119:65, NIV)","length":3,"r":35,"c":52},
+{"number":342,"direction":"down","clue":"Which adjective for looking good on film puts G between CINE and its mirror?","length":9,"r":35,"c":63},
+{"number":343,"direction":"across","clue":"Finnish - What word for \"your father\" adds SI to ISI?","length":5,"r":35,"c":75},
+{"number":344,"direction":"down","clue":"Swedish - Which form of SNARA puts NS at the end to mean \"of the snare\"?","length":7,"r":35,"c":76},
+{"number":345,"direction":"down","clue":"Swedish - What word for frames would you use for several picture frames? Start with RAM.","length":5,"r":35,"c":85},
+{"number":346,"direction":"down","clue":"Finnish - What form of Enni has two Is at the point where her name and its reflection meet?","length":8,"r":36,"c":23},
+{"number":347,"direction":"down","clue":"Latin - What word for a cloth or napkin takes a final M when MAPPA is the object?","length":6,"r":36,"c":25},
+{"number":348,"direction":"across","clue":"Which language of New Britain has the initials of \"Ask, trust, act\"?","length":3,"r":36,"c":35},
+{"number":349,"direction":"down","clue":"Turkish - Which dish of bread soaked in broth has an R between TI and IT?","length":5,"r":36,"c":36},
+{"number":350,"direction":"down","clue":"Italian - Which letters remain if you take the first three letters of ETERNO, eternal?","length":3,"r":36,"c":56},
+{"number":351,"direction":"across","clue":"Portuguese - Which form of MACACAR drops R and adds M?","length":7,"r":36,"c":68},
+{"number":352,"direction":"down","clue":"Finnish - Which form of AVIOIDA keeps AVIO and then adds the first three letters in reverse?","length":7,"r":36,"c":71},
+{"number":353,"direction":"across","clue":"What five letters hide in \"as sad as ever\" when you begin with SAD?","length":5,"r":36,"c":82},
+{"number":353,"direction":"down","clue":"Spanish - Which six letters look like DALLAS if the D changes to S?","length":6,"r":36,"c":82},
+{"number":354,"direction":"across","clue":"French - Which four letters appear at the end of the feminine word CANADIENNE?","length":4,"r":36,"c":88},
+{"number":355,"direction":"down","clue":"Finnish - Which six letters put TT between two copies of the letter pair UU?","length":6,"r":37,"c":10},
+{"number":356,"direction":"across","clue":"Finnish - What five letters place L for Luke between NY and YN?","length":5,"r":37,"c":13},
+{"number":357,"direction":"down","clue":"Finnish - Which word combines the first three letters of NUTMEG with the first two of UNDO?","length":5,"r":37,"c":17},
+{"number":358,"direction":"across","clue":"Polish - What five letters remain when you drop the final O from the Japanese city Nagano?","length":5,"r":37,"c":19},
+{"number":359,"direction":"down","clue":"Which six letters repeat the first half of ARARAT twice?","length":6,"r":37,"c":20},
+{"number":360,"direction":"across","clue":"What do the initials of \"All is tranquil in autumn\" spell?","length":5,"r":37,"c":25},
+{"number":361,"direction":"across","clue":"Finnish - How might a car horn sound when two Ts frame a pair of Us?","length":4,"r":37,"c":31},
+{"number":362,"direction":"across","clue":"Which word for having tartrates removed begins with DE, has TART next and ends with RATED?","length":11,"r":37,"c":44},
+{"number":363,"direction":"down","clue":"Finnish - What four letters put the Roman numeral for two between two Ts?","length":4,"r":37,"c":46},
+{"number":364,"direction":"down","clue":"What three letters put U between the first and last letters of ALPHA?","length":3,"r":37,"c":51},
+{"number":365,"direction":"across","clue":"German - Which eight letters are formed by placing Anna between ST and TS?","length":8,"r":37,"c":60},
+{"number":366,"direction":"down","clue":"Which Australian town has a W between two copies of ARRA?","length":9,"r":37,"c":65},
+{"number":367,"direction":"across","clue":"Portuguese - What older spelling puts two Ts between MA and AM?","length":6,"r":37,"c":75},
+{"number":368,"direction":"down","clue":"Finnish - How do you spell the plural of TIIPII, a conical tent?","length":7,"r":37,"c":78},
+{"number":369,"direction":"down","clue":"Latin - Which form of MURUS, a wall, ends with UM when it is the object?","length":5,"r":37,"c":80},
+{"number":370,"direction":"down","clue":"Finnish - What five letters begin with TUK and return to the start, sharing the K?","length":5,"r":37,"c":87},
+{"number":371,"direction":"down","clue":"Finnish - What plural of TIPPI could a waiter collect from happy customers?","length":5,"r":37,"c":92},
+{"number":372,"direction":"across","clue":"Latin - What word combines SU with the English word for a vehicle that carries passengers on a route?","length":5,"r":38,"c":7},
+{"number":372,"direction":"down","clue":"Finnish - What word for an armful has two Ys and a single L?","length":5,"r":38,"c":7},
+{"number":373,"direction":"across","clue":"Dutch - What idyllic place joins DROOM, meaning dream, to OORD, meaning place?","length":9,"r":38,"c":35},
+{"number":374,"direction":"across","clue":"Which Latin infinitive meaning \"to be\" begins ESSENCE?","length":4,"r":38,"c":56},
+{"number":375,"direction":"across","clue":"Portuguese - What word wraps a young wolf, in English, in a pair of As?","length":5,"r":38,"c":85},
+{"number":376,"direction":"across","clue":"Finnish - Which giggle has just an I between two Hs?","length":3,"r":38,"c":91},
+{"number":377,"direction":"across","clue":"Which harness ring guides a rein and has a double R in the middle?","length":6,"r":39,"c":12},
+{"number":378,"direction":"down","clue":"Which compound has a double bond and a triple bond, with Y at the centre of its name?","length":5,"r":39,"c":13},
+{"number":379,"direction":"down","clue":"Latin - What form of RODO means \"I am gnawed\" and adds R at the end?","length":5,"r":39,"c":15},
+{"number":380,"direction":"across","clue":"What was the surname of Dallas police officer J. D., with two Ps in the centre?","length":6,"r":39,"c":22},
+{"number":381,"direction":"across","clue":"What three letters start the South American country whose capital is Montevideo?","length":3,"r":39,"c":31},
+{"number":382,"direction":"across","clue":"Finnish - What twelve-letter form of APINA has the ending SSA followed by NIPA?","length":12,"r":39,"c":44},
+{"number":383,"direction":"down","clue":"German - Which colloquial verb for cheating someone has two Ps between NE and EN?","length":6,"r":39,"c":52},
+{"number":384,"direction":"across","clue":"German - Which Bavarian village joins the word for castle, BURG, to its reflection?","length":8,"r":39,"c":60},
+{"number":385,"direction":"down","clue":"Italian - Which word for powdery mildew begins with OI and turns at D?","length":5,"r":39,"c":74},
+{"number":386,"direction":"across","clue":"Which surname looks like TELLER after the first T changes to R?","length":6,"r":39,"c":80},
+{"number":387,"direction":"down","clue":"Spanish - Which five letters spell ZULU followed by one more Z?","length":5,"r":40,"c":5},
+{"number":388,"direction":"across","clue":"Which Tolai memorial ceremony takes its name from two copies of MATA followed by M?","length":9,"r":40,"c":34},
+{"number":389,"direction":"down","clue":"Tagalog - What word for a memory or recollection repeats ALA?","length":6,"r":40,"c":35},
+{"number":390,"direction":"down","clue":"What Finnish spelling of Kerala's language replaces the central Y in MALAYALAM with J?","length":9,"r":40,"c":38},
+{"number":391,"direction":"across","clue":"Which Arabic letter name looks like DAD with its vowel doubled?","length":4,"r":40,"c":56},
+{"number":392,"direction":"down","clue":"Spanish - Which seven letters join the first four letters of ARENA, sand, to ERA?","length":7,"r":40,"c":68},
+{"number":393,"direction":"across","clue":"Finnish - What seven letters put S between the first three letters of NIIN and their reflection?","length":7,"r":40,"c":70},
+{"number":394,"direction":"across","clue":"Turkish - Which three-letter word for good comes before GECELER when you wish someone a good night?","length":3,"r":40,"c":92},
+{"number":395,"direction":"down","clue":"French - Which word means \"here\" and puts a C between two Is?","length":3,"r":40,"c":94},
+{"number":396,"direction":"across","clue":"Finnish - Which three letters cross the gap in \"you just smiled\", starting at the U in YOU?","length":3,"r":41,"c":3},
+{"number":396,"direction":"down","clue":"Which three letters follow the first A in AUGUST?","length":3,"r":41,"c":3},
+{"number":397,"direction":"across","clue":"Finnish - Which seven letters have R between NAA and AAN?","length":7,"r":41,"c":17},
+{"number":398,"direction":"down","clue":"Polish - Which term for dropping sounds at the end of a word places K between APO and OPA?","length":7,"r":41,"c":18},
+{"number":399,"direction":"across","clue":"Which short name for a salad vegetable takes its first three letters from CUCUMBER?","length":3,"r":41,"c":30},
+{"number":400,"direction":"down","clue":"Which eleven-letter spelling places a K between KINNI and INNIK?","length":11,"r":41,"c":54},
+{"number":401,"direction":"across","clue":"Which four letters double the middle vowel of NEN?","length":4,"r":41,"c":60},
+{"number":402,"direction":"down","clue":"Finnish - What form starts with Enna and uses the ending TTA before NNE to mean \"without your Enna\"?","length":10,"r":41,"c":61},
+{"number":403,"direction":"across","clue":"Which five letters start at the M of \"Christmas\" and finish at the M of \"amen\" in \"a Christmas amen\"?","length":5,"r":41,"c":80},
+{"number":404,"direction":"down","clue":"Italian - Which past form of AVERE means \"he had\" or \"she had\"?","length":5,"r":41,"c":83},
+{"number":405,"direction":"across","clue":"Finnish - What form of TURTUA, to grow numb, has two Rs at the centre?","length":6,"r":41,"c":87},
+{"number":406,"direction":"across","clue":"Finnish - Which form of NUKKUA means \"I sleep\"?","length":5,"r":42,"c":9},
+{"number":406,"direction":"down","clue":"Polish - What form of NIZINA, a lowland, drops the last A?","length":5,"r":42,"c":9},
+{"number":407,"direction":"down","clue":"German - How do you spell KAYAK when the middle letter changes to J?","length":5,"r":42,"c":11},
+{"number":408,"direction":"down","clue":"Latin - How would you tell a group \"you are thirsty\"? Begin with SITI and end in TIS.","length":7,"r":42,"c":26},
+{"number":409,"direction":"down","clue":"What three-letter animal nickname starts ELEPHANT?","length":3,"r":42,"c":28},
+{"number":410,"direction":"across","clue":"Finnish - What nine-letter word puts K between two copies of ALLA?","length":9,"r":42,"c":32},
+{"number":411,"direction":"across","clue":"What is the Finnish word for a soap seller?","length":15,"r":42,"c":42},
+{"number":412,"direction":"down","clue":"Finnish - Which twelve-letter form of APINA places LLA before the ending NIPA?","length":12,"r":42,"c":43},
+{"number":413,"direction":"down","clue":"Dutch - What ground-floor staircase combines PARTERRE with the word for stairs, TRAP?","length":12,"r":42,"c":45},
+{"number":414,"direction":"down","clue":"Which prophet in Luke has a name hidden inside the name of Samuel's mother? (Luke 2:36 and 1 Samuel 1:20, NIV)","length":4,"r":42,"c":50},
+{"number":415,"direction":"across","clue":"Finnish - How does the name Atte look when the ending TTA is added?","length":7,"r":42,"c":65},
+{"number":416,"direction":"down","clue":"What short sound might you make with a truck horn?","length":4,"r":42,"c":70},
+{"number":417,"direction":"down","clue":"Latin - Which word meaning \"will weave\" starts with TEX and ends in ET?","length":5,"r":42,"c":85},
+{"number":418,"direction":"across","clue":"Tagalog - What word for goodness has G in the middle?","length":3,"r":42,"c":94},
+{"number":419,"direction":"across","clue":"Turkish - Which form of UN, flour, adds U when it is the definite object of a verb?","length":3,"r":43,"c":3},
+{"number":420,"direction":"across","clue":"Latin - What form of RORO has three Rs with an O between each pair?","length":5,"r":43,"c":15},
+{"number":421,"direction":"across","clue":"Finnish - What word means \"to Elli\" when the name is given the ending LLE?","length":7,"r":43,"c":23},
+{"number":422,"direction":"down","clue":"Latin - What three-letter name for ancient Colchis has an E between two As?","length":3,"r":43,"c":31},
+{"number":423,"direction":"down","clue":"Latin - What seven letters combine the first two letters of TABLE with BE and then BAT?","length":7,"r":43,"c":41},
+{"number":424,"direction":"across","clue":"Which Spanish verb means to recognize?","length":9,"r":43,"c":57},
+{"number":425,"direction":"down","clue":"Which word for someone who brings life back adds R to the verb in this psalm? (Psalm 85:6, NIV)","length":7,"r":43,"c":72},
+{"number":426,"direction":"across","clue":"Italian - What do you call a group of eight musicians? Start with OTT and turn at E.","length":7,"r":43,"c":74},
+{"number":427,"direction":"down","clue":"Spanish - What word for an axis or axle puts J between two Es?","length":3,"r":43,"c":77},
+{"number":428,"direction":"across","clue":"What do you get by keeping the first four letters of SERENE and adding S?","length":5,"r":43,"c":82},
+{"number":429,"direction":"across","clue":"Which term for an elder sister has two Ks between two As?","length":4,"r":43,"c":88},
+{"number":429,"direction":"down","clue":"Which old spelling of Circe's island alternates A and I, starting with A?","length":5,"r":43,"c":88},
+{"number":430,"direction":"down","clue":"Which initials begin the three words \"A joyful Amen\"?","length":3,"r":43,"c":91},
+{"number":431,"direction":"across","clue":"Hungarian - Which five letters read like the start of ZINC followed by the nickname Liz?","length":5,"r":44,"c":5},
+{"number":432,"direction":"down","clue":"Which three letters bridge the two words in \"gospel elements\" at the final L of the first word?","length":3,"r":44,"c":7},
+{"number":433,"direction":"down","clue":"Which surname results from doubling the middle R in SERES?","length":6,"r":44,"c":20},
+{"number":434,"direction":"across","clue":"German - What surname places two Ms between LE and EL?","length":6,"r":44,"c":30},
+{"number":435,"direction":"across","clue":"Dutch - Which short word for annoying has two Rs between two Is?","length":4,"r":44,"c":43},
+{"number":436,"direction":"across","clue":"What Finnish surname begins and ends with NEN and has O in the centre?","length":7,"r":44,"c":50},
+{"number":437,"direction":"across","clue":"Spanish - Which verb for heating and slowly cooling metal begins REC and turns at O?","length":7,"r":44,"c":67},
+{"number":438,"direction":"down","clue":"Which three-letter word for soft food starts the word PAPER?","length":3,"r":44,"c":95},
+{"number":439,"direction":"across","clue":"Portuguese - What five-letter place name surrounds the lace-making verb TAT with two Is?","length":5,"r":45,"c":9},
+{"number":440,"direction":"down","clue":"What remains of VIKING when you remove its first letter and its final NG?","length":3,"r":45,"c":13},
+{"number":441,"direction":"down","clue":"Finnish - What plural word for television sets places V between two copies of TEE facing each other?","length":7,"r":45,"c":16},
+{"number":442,"direction":"across","clue":"Which name sounds like the letter L but has four letters?","length":4,"r":45,"c":20},
+{"number":443,"direction":"across","clue":"Indonesian - What surname has the word BAB between NA and AN?","length":7,"r":45,"c":37},
+{"number":444,"direction":"across","clue":"Which Aramaic word for Father did Jesus use in prayer? (Mark 14:36, NIV)","length":4,"r":45,"c":47},
+{"number":444,"direction":"down","clue":"What three-letter exclamation do the people mocking David repeat? (Psalm 35:21, NIV)","length":3,"r":45,"c":47},
+{"number":445,"direction":"across","clue":"Finnish - What ten letters do you get when you write TAVAT, meaning customs, twice in a row?","length":10,"r":45,"c":57},
+{"number":446,"direction":"down","clue":"Finnish - Which twelve-letter form of APINA uses TTA before the last four letters NIPA?","length":12,"r":45,"c":58},
+{"number":447,"direction":"down","clue":"Finnish - What ten letters place a pair of Ts where TAVU, a syllable, meets its reverse?","length":10,"r":45,"c":66},
+{"number":448,"direction":"across","clue":"Italian - Which five-letter word hides the English word TAT between two Es?","length":5,"r":45,"c":77},
+{"number":449,"direction":"down","clue":"Which six letters join the words TALL and AT?","length":6,"r":45,"c":80},
+{"number":450,"direction":"across","clue":"Which Arabic girl's name begins with AF and ends with FA, with two Es in the middle?","length":6,"r":45,"c":83},
+{"number":451,"direction":"across","clue":"What three letters end the word DRAMA?","length":3,"r":45,"c":91},
+{"number":452,"direction":"down","clue":"Which Coptic title for a holy man is found in the middle of JAPAN?","length":3,"r":45,"c":93},
+{"number":453,"direction":"across","clue":"Which informal term for someone promoting a brand has a double P between RE and ER?","length":6,"r":46,"c":15},
+{"number":454,"direction":"across","clue":"What seven-letter word for something that turns comes before \"cuff\" in the shoulder?","length":7,"r":46,"c":24},
+{"number":454,"direction":"down","clue":"Swedish - Which present-tense verb tells what a person does with oars in a boat?","length":3,"r":46,"c":24},
+{"number":455,"direction":"down","clue":"Finnish - What is the plural of TIIVIS, an adjective that can describe a tight seal?","length":7,"r":46,"c":28},
+{"number":456,"direction":"down","clue":"Dutch - What compound joins MOORD and DROOM, the word for dream?","length":10,"r":46,"c":32},
+{"number":457,"direction":"down","clue":"Latin - Which nine letters begin SUBI and end with the English word BUS, with C as the turning point?","length":9,"r":46,"c":36},
+{"number":458,"direction":"down","clue":"What affectionate name for a grandmother has an I in place of the A in NAN?","length":3,"r":46,"c":52},
+{"number":459,"direction":"down","clue":"Finnish - What ten letters do you get by joining APINA, meaning monkey, to its reflection?","length":10,"r":46,"c":56},
+{"number":460,"direction":"across","clue":"Which name can you read in the middle of a KAYAK?","length":3,"r":46,"c":66},
+{"number":461,"direction":"across","clue":"Turkish - Which word for \"your lullaby\" adds one N at the end of NINNI?","length":6,"r":46,"c":71},
+{"number":462,"direction":"down","clue":"German - Which form of NETT, meaning nice, ends in EN?","length":6,"r":46,"c":76},
+{"number":463,"direction":"down","clue":"How is the six-letter variant of the slang word for a five-dollar bill spelled, with a double N?","length":6,"r":46,"c":82},
+{"number":464,"direction":"down","clue":"Spanish - What type of palm has T between YA and AY?","length":5,"r":46,"c":90},
+{"number":465,"direction":"across","clue":"What small seed might be inside an apple?","length":3,"r":46,"c":93},
+{"number":466,"direction":"across","clue":"What Italian drink made with eggs has an O between two Vs?","length":3,"r":47,"c":2},
+{"number":467,"direction":"down","clue":"Italian - Which four letters are left when you remove the final RE from ORRORE?","length":4,"r":47,"c":3},
+{"number":468,"direction":"down","clue":"French - Which interjection meaning \"not so fast\" looks like POLO with one more P?","length":5,"r":47,"c":6},
+{"number":469,"direction":"down","clue":"Hungarian - Which verb for pretending repeats the group TET?","length":6,"r":47,"c":8},
+{"number":470,"direction":"down","clue":"Finnish - Which form meaning \"to be opened\" wraps two Ts in two copies of Ava?","length":8,"r":47,"c":22},
+{"number":471,"direction":"down","clue":"What Australian place spells PARA twice and adds the first letter of Peter?","length":9,"r":47,"c":34},
+{"number":472,"direction":"across","clue":"Who became king of Judah in Jeroboam's twentieth year? (1 Kings 15:9, NIV)","length":3,"r":47,"c":47},
+{"number":473,"direction":"down","clue":"According to Hagar, what does God do? He ___ me. (Genesis 16:13, NIV)","length":4,"r":47,"c":48},
+{"number":474,"direction":"across","clue":"What playful name for a love of palindromes ends in PHILIA, with just one P?","length":11,"r":47,"c":51},
+{"number":475,"direction":"down","clue":"Portuguese - Which form of MERECER, to deserve, adds EM at the end?","length":9,"r":47,"c":64},
+{"number":476,"direction":"down","clue":"Spanish - Which past form of ABATATAR spells ABA, then TAT, then ABA?","length":9,"r":47,"c":69},
+{"number":477,"direction":"across","clue":"Finnish - What student breakfast served after a celebration starts with SIL and ends with LIS?","length":6,"r":47,"c":78},
+{"number":477,"direction":"down","clue":"Which name do you get by replacing both Ms in SEMMES with Ns?","length":6,"r":47,"c":78},
+{"number":478,"direction":"across","clue":"Which old spelling of a sailing ship begins with CAR and retraces its steps from the R?","length":5,"r":47,"c":87},
+{"number":479,"direction":"across","clue":"Spanish - What five-letter word starts with ORE and returns to O through R?","length":5,"r":48,"c":6},
+{"number":480,"direction":"down","clue":"What word describes grass covered in tiny drops after a cool night?","length":5,"r":48,"c":14},
+{"number":481,"direction":"across","clue":"What do you call someone who keeps speeding up an engine in neutral? Double the V in the middle.","length":6,"r":48,"c":19},
+{"number":482,"direction":"across","clue":"Finnish - What do the initials of \"A journey of joyful anticipation\" spell?","length":5,"r":48,"c":30},
+{"number":483,"direction":"across","clue":"Spanish - Which verb means to grate cheese? Use two Ls.","length":6,"r":48,"c":40},
+{"number":484,"direction":"down","clue":"What will the rough ground become in Isaiah's prophecy? (Isaiah 40:4, NIV)","length":5,"r":48,"c":50},
+{"number":485,"direction":"across","clue":"Tagalog - What seven letters result if you join EST to its reflection with a U between them?","length":7,"r":48,"c":72},
+{"number":486,"direction":"down","clue":"French - Which five letters start with CON, circle back at N and end in C?","length":5,"r":48,"c":86},
+{"number":487,"direction":"down","clue":"Hungarian - What word puts a round O on either side of B and starts and ends with D?","length":5,"r":48,"c":92},
+{"number":488,"direction":"across","clue":"Latin - What form of MASSA, a lump or mass, places two Ss between MA and AM?","length":6,"r":48,"c":94},
+{"number":488,"direction":"down","clue":"Which island near New Guinea begins with MAN and turns back at N?","length":5,"r":48,"c":94},
+{"number":489,"direction":"down","clue":"Latin - What form of SECARE, to cut, has C between SE and ES?","length":5,"r":49,"c":11},
+{"number":490,"direction":"across","clue":"Which five-letter name leaves EVEN if you drop its first letter?","length":5,"r":49,"c":13},
+{"number":491,"direction":"across","clue":"Which three-letter girl's name swaps Eve's Es for As?","length":3,"r":49,"c":27},
+{"number":492,"direction":"across","clue":"What five-letter word means a core belief of a faith?","length":5,"r":49,"c":47},
+{"number":493,"direction":"across","clue":"What six-letter nickname for a grandmother repeats NAN?","length":6,"r":49,"c":54},
+{"number":494,"direction":"across","clue":"What garden machine uses rotating blades to break up soil? Its name begins ROTA.","length":9,"r":49,"c":64},
+{"number":495,"direction":"across","clue":"Portuguese - What verb form from AFOFAR, to fluff up, turns at O?","length":5,"r":49,"c":84},
+{"number":495,"direction":"down","clue":"Finnish - What form of AAPA, an open bog, has two As on both sides of P?","length":5,"r":49,"c":84},
+{"number":496,"direction":"down","clue":"Finnish - Which five-letter form of Aini has N at its centre?","length":5,"r":49,"c":88},
+{"number":497,"direction":"across","clue":"Which surname puts an O between the first two letters of ARK and their reverse?","length":5,"r":49,"c":90},
+{"number":498,"direction":"across","clue":"Finnish - Which boy's name places a pair of Ks between two Os?","length":4,"r":50,"c":3},
+{"number":499,"direction":"down","clue":"Which word meaning to take a quick look changes the P in PEEK to K?","length":4,"r":50,"c":4},
+{"number":500,"direction":"across","clue":"Hungarian - What five letters place H for Hannah between the first two letters of TESTAMENT and their reverse?","length":5,"r":50,"c":8},
+{"number":501,"direction":"across","clue":"German - What form of STAAT means \"of the state\" after a final S is added?","length":6,"r":50,"c":21},
+{"number":502,"direction":"down","clue":"Tagalog - Which seven-letter palindrome alternates I and R between two Ts, starting inside with I?","length":7,"r":50,"c":25},
+{"number":503,"direction":"down","clue":"Finnish - What eight letters join NIIT to its exact mirror image?","length":8,"r":50,"c":30},
+{"number":504,"direction":"across","clue":"Which four letters lie between the M and the B in MACCABEE?","length":4,"r":50,"c":34},
+{"number":505,"direction":"across","clue":"Swedish - Which word for the metal tin adds ET to TENN?","length":6,"r":50,"c":75},
+{"number":506,"direction":"down","clue":"Polish - How do you form a five-letter palindrome from the first three letters of MOWA and the ending OM?","length":5,"r":50,"c":96},
+{"number":507,"direction":"down","clue":"What title can a woman use after completing the pilgrimage to Mecca? It has two Js.","length":6,"r":51,"c":19},
+{"number":508,"direction":"down","clue":"Finnish - Which form places one N between the names Enna and Anne?","length":9,"r":51,"c":38},
+{"number":509,"direction":"down","clue":"What playful word for a fear of palindromes ends in PHOBIA and has P in the middle?","length":11,"r":51,"c":40},
+{"number":510,"direction":"across","clue":"Finnish - What plural of TIRRI has a pair of Rs at the centre?","length":6,"r":51,"c":42},
+{"number":511,"direction":"across","clue":"Where might you notice a speck of sawdust while missing a plank in your own? (Matthew 7:3, NIV)","length":3,"r":51,"c":50},
+{"number":512,"direction":"down","clue":"What name did Adam give his wife, the mother of all the living? (Genesis 3:20, NIV)","length":3,"r":51,"c":52},
+{"number":513,"direction":"down","clue":"What six letters repeat the Finnish child's three-letter word for Dad?","length":6,"r":51,"c":60},
+{"number":514,"direction":"down","clue":"Finnish - What form of Enna has a double L in the middle, followed by ANNE?","length":10,"r":51,"c":62},
+{"number":515,"direction":"across","clue":"Dutch - Which boy's name puts two Ns between two Os?","length":4,"r":51,"c":86},
+{"number":516,"direction":"across","clue":"Latin - What form of ORARE, to pray, results from changing its final E to O?","length":5,"r":51,"c":92},
+{"number":517,"direction":"down","clue":"Which Igbo symbol of authority places F between two Os?","length":3,"r":51,"c":98},
+{"number":518,"direction":"across","clue":"Finnish - What slang word for a euro has a G between two Es?","length":3,"r":52,"c":2},
+{"number":518,"direction":"down","clue":"Which three letters begin the name of the priest who received God's word by the Kebar River? (Ezekiel 1:3, NIV)","length":3,"r":52,"c":2},
+{"number":519,"direction":"across","clue":"Spanish - Which command form of DEBER has the word BED after DE?","length":5,"r":52,"c":10},
+{"number":520,"direction":"across","clue":"Swedish - What word comes from TASSA, to walk softly, by adding T?","length":6,"r":52,"c":18},
+{"number":521,"direction":"across","clue":"German - What animal you can ride joins REIT to the word for animal, TIER?","length":8,"r":52,"c":25},
+{"number":522,"direction":"across","clue":"Finnish - What word for \"so\" puts a double I between two Ns?","length":4,"r":52,"c":38},
+{"number":523,"direction":"across","clue":"Finnish - What ten-letter form has two Ss between Enna and her name in reverse?","length":10,"r":52,"c":55},
+{"number":524,"direction":"down","clue":"Finnish - Which eight letters spell the name Enna, then the familiar name Anne?","length":8,"r":52,"c":74},
+{"number":525,"direction":"across","clue":"Which compass direction lies halfway between east and southeast? Use initials.","length":3,"r":52,"c":77},
+{"number":526,"direction":"down","clue":"Latin - Which sound word for ringing has two Ns between TI and IT?","length":6,"r":52,"c":81},
+{"number":527,"direction":"down","clue":"French - What are the initials of \"Foi, amour, famille\"?","length":3,"r":52,"c":90},
+{"number":528,"direction":"across","clue":"Which pass would the enemy climb on the way to meet Jehoshaphat's army? (2 Chronicles 20:16, NIV)","length":3,"r":53,"c":0},
+{"number":529,"direction":"across","clue":"Which Middle Eastern baked treat begins and ends with K and has just two As inside?","length":4,"r":53,"c":4},
+{"number":530,"direction":"across","clue":"Italian - Which verb form begins with APP and turns back at O?","length":7,"r":53,"c":43},
+{"number":531,"direction":"down","clue":"What would you call a very young Lone Wolf?","length":3,"r":53,"c":48},
+{"number":532,"direction":"across","clue":"Which word for an action does Paul pair with \"word\"? (Colossians 3:17, NIV)","length":4,"r":53,"c":51},
+{"number":533,"direction":"down","clue":"What kind of lamb did the poor man raise in Nathan's story? (2 Samuel 12:3, NIV)","length":3,"r":53,"c":53},
+{"number":534,"direction":"across","clue":"Portuguese - What conditional form of AIRAR turns around at the middle A?","length":7,"r":53,"c":66},
+{"number":535,"direction":"down","clue":"What Swedish warning like \"tut-tut\" places B between two copies of AJA?","length":7,"r":53,"c":72},
+{"number":536,"direction":"across","clue":"Finnish - Which form of the name Aili adds an A and turns at L?","length":5,"r":53,"c":80},
+{"number":537,"direction":"across","clue":"Spanish - What spelling of the paddled boat begins and ends with C instead of K?","length":5,"r":53,"c":87},
+{"number":538,"direction":"down","clue":"Which Latin verb means \"we are\" and begins SUM?","length":5,"r":53,"c":93},
+{"number":539,"direction":"across","clue":"Which three-letter stock cube brand uses two circles and a cross?","length":3,"r":53,"c":96},
+{"number":540,"direction":"down","clue":"What five letters remain if you remove one of the adjacent As from the name of Aram's army commander? (2 Kings 5:1, NIV)","length":5,"r":54,"c":8},
+{"number":541,"direction":"down","clue":"Dutch - What informal word for \"you\" has J at both ends?","length":3,"r":54,"c":10},
+{"number":542,"direction":"across","clue":"What are several \"seme\" units of meaning called?","length":5,"r":54,"c":13},
+{"number":543,"direction":"down","clue":"Polish - Which form of MORA changes the final A to OM, putting R in the middle?","length":5,"r":54,"c":15},
+{"number":544,"direction":"across","clue":"German - What chemical salt of tartaric acid is spelled TART followed by RAT?","length":7,"r":54,"c":21},
+{"number":544,"direction":"down","clue":"Finnish - Which four letters cross the space in 'data at hand', starting at the T in DATA?","length":4,"r":54,"c":21},
+{"number":545,"direction":"across","clue":"Finnish - Which nine-letter form of OKAINEN has S between two Is and ends in KO?","length":9,"r":54,"c":32},
+{"number":546,"direction":"across","clue":"What is the middle trio of letters in PIPIT, a small songbird?","length":3,"r":54,"c":58},
+{"number":547,"direction":"across","clue":"What familiar name for a mother has A between two Ms?","length":3,"r":54,"c":76},
+{"number":547,"direction":"down","clue":"Dutch - Which verb form ends with NEEM and starts with the reverse of its last three letters?","length":7,"r":54,"c":76},
+{"number":548,"direction":"down","clue":"Portuguese - What plural form of MAXIXAR has the Roman numeral for nineteen between MA and AM?","length":7,"r":54,"c":78},
+{"number":549,"direction":"across","clue":"Turkish - If MUM means candle, how would you say \"my candle\" by adding UM?","length":5,"r":54,"c":92},
+{"number":550,"direction":"down","clue":"Turkish - Which four letters stretch from one U to the next in 'but turn back'?","length":4,"r":54,"c":95},
+{"number":551,"direction":"down","clue":"Which five letters place a Q between YA and AY?","length":5,"r":55,"c":5},
+{"number":552,"direction":"across","clue":"Portuguese - What name for the allyl group puts Lil between two As?","length":5,"r":55,"c":8},
+{"number":553,"direction":"down","clue":"Which old word for a pineapple begins like ANANAS but drops the S?","length":5,"r":55,"c":12},
+{"number":554,"direction":"across","clue":"What do the initials of \"All in agreement\" spell?","length":3,"r":55,"c":19},
+{"number":555,"direction":"across","clue":"Which German compound joins RELIEF and PFEILER, the word for a pillar?","length":13,"r":55,"c":42},
+{"number":556,"direction":"down","clue":"Which old spelling of the organ of sight replaces the Y in EYE with I?","length":3,"r":55,"c":43},
+{"number":557,"direction":"down","clue":"Finnish - Which form of Emma, beginning EMMALLA, becomes a palindrome when you add the ending for \"our\"?","length":10,"r":55,"c":50},
+{"number":558,"direction":"across","clue":"Spanish - What eight-letter palindrome opens with ABAR and doubles the R at the turn?","length":8,"r":55,"c":67},
+{"number":559,"direction":"across","clue":"Finnish - Which form of the name Anu takes NA to mean \"as Anu\"?","length":5,"r":55,"c":78},
+{"number":560,"direction":"across","clue":"Polish - Which word for a squint has E between two Zs?","length":3,"r":55,"c":87},
+{"number":561,"direction":"down","clue":"What poetic word means before, as in \"___ the sun sets\"?","length":3,"r":55,"c":88},
+{"number":562,"direction":"across","clue":"Which word begins with MAT and reflects its first two letters after the T?","length":5,"r":56,"c":4},
+{"number":563,"direction":"down","clue":"Spanish - What do you get when you replace the middle A in SOLALOS with E?","length":7,"r":56,"c":17},
+{"number":564,"direction":"across","clue":"Finnish - What eight-letter word has two Ts between AJA and its reflection?","length":8,"r":56,"c":21},
+{"number":565,"direction":"down","clue":"Spanish - Which dye ingredient starts ANI and has L in the middle?","length":7,"r":56,"c":26},
+{"number":566,"direction":"across","clue":"Finnish - Which surname has the two Ls of ALLY but an I at either end?","length":4,"r":56,"c":60},
+{"number":567,"direction":"down","clue":"Portuguese - What seven letters join ATE to its reverse with L for Luke in between?","length":7,"r":56,"c":66},
+{"number":568,"direction":"down","clue":"Swedish - What six letters hide the Aramaic word for Father between two Ss?","length":6,"r":56,"c":84},
+{"number":569,"direction":"down","clue":"Latin - What feminine form of AENEUS ends with the first two letters in reverse?","length":5,"r":56,"c":90},
+{"number":570,"direction":"across","clue":"Which word for a deceptively advertised item has Y between KO and OK?","length":5,"r":57,"c":14},
+{"number":571,"direction":"across","clue":"Finnish - What word meaning \"a vertebra too\" adds KIN to NIKAMA?","length":9,"r":57,"c":30},
+{"number":572,"direction":"down","clue":"Which language of New Caledonia places two As between two Is?","length":4,"r":57,"c":31},
+{"number":573,"direction":"down","clue":"Italian - Which feminine word starts with the English word ACID and ends with ICA?","length":7,"r":57,"c":33},
+{"number":574,"direction":"down","clue":"Spanish - Which seven letters put N between two copies of the word ABA?","length":7,"r":57,"c":35},
+{"number":575,"direction":"across","clue":"Which Finnish form meaning \"without our Emma\" begins EMMATTA and ends in three letters?","length":10,"r":57,"c":43},
+{"number":576,"direction":"down","clue":"Latin - Which form of MURATUS puts the letter T between MURA and ARUM?","length":9,"r":57,"c":55},
+{"number":577,"direction":"down","clue":"What five letters cross the word break in 'hero Gordon', from the R in HERO to the R in GORDON?","length":5,"r":57,"c":57},
+{"number":578,"direction":"down","clue":"Which word for being moved down a rank surrounds LEVEL with DE and ED?","length":9,"r":57,"c":59},
+{"number":579,"direction":"down","clue":"Spanish - Which word puts PAP between SO and its reflection?","length":7,"r":57,"c":70},
+{"number":580,"direction":"across","clue":"Which familiar name for a grandmother also begins NANCY?","length":3,"r":57,"c":74},
+{"number":581,"direction":"across","clue":"Which Welsh river has the girl's name Ana between two Ts?","length":5,"r":57,"c":81},
+{"number":582,"direction":"across","clue":"Turkish - Which five-letter word meaning \"even if\" has an L between VE and EV?","length":5,"r":57,"c":87},
+{"number":583,"direction":"across","clue":"Which spelling of an Arabic letter's name has two As between two Ws?","length":4,"r":58,"c":3},
+{"number":584,"direction":"across","clue":"Turkish - Which girl's name has L between NA and AN?","length":5,"r":58,"c":8},
+{"number":585,"direction":"down","clue":"Indonesian - Which word for pronunciation begins with LA and changes direction at F?","length":5,"r":58,"c":10},
+{"number":586,"direction":"across","clue":"Portuguese - Which plural of SIRIRI alternates I and R between two Ss?","length":7,"r":58,"c":23},
+{"number":587,"direction":"across","clue":"Spanish - Which seven-letter word starts with OREJA, ear, but replaces the final A with ERO?","length":7,"r":58,"c":64},
+{"number":587,"direction":"down","clue":"Italian - Which past form meaning \"they honoured\" puts an A between ONOR and its reflection?","length":9,"r":58,"c":64},
+{"number":588,"direction":"down","clue":"Which old word for shy looks like MUM with the U changed to I?","length":3,"r":58,"c":80},
+{"number":589,"direction":"down","clue":"German - Which five letters run from the R of HER to the R of ENERGY in \"her energy\"?","length":5,"r":59,"c":14},
+{"number":590,"direction":"down","clue":"Which Adelaide beach has a name that starts with GLEN and reads the same backwards?","length":7,"r":59,"c":19},
+{"number":591,"direction":"down","clue":"Finnish - Which six letters do you get by writing the first three letters of NYNORSK twice?","length":6,"r":59,"c":21},
+{"number":592,"direction":"across","clue":"Which seven-letter word puts a musician's GIG between HA and AH?","length":7,"r":59,"c":30},
+{"number":593,"direction":"across","clue":"German - What joking word for fear of palindromes ends in PHOBIE, with P as the turning point?","length":11,"r":59,"c":38},
+{"number":594,"direction":"across","clue":"German - What storage rack results when LAGER comes face to face with REGAL?","length":10,"r":59,"c":50},
+{"number":595,"direction":"down","clue":"What are the initials of \"Eternal faith endures\"?","length":3,"r":59,"c":53},
+{"number":596,"direction":"across","clue":"Spanish - Which word for an arepa maker has P between ARE and its reverse?","length":7,"r":59,"c":72},
+{"number":597,"direction":"down","clue":"What is a person who turns an abstract idea into something treated as concrete called? Start with REIF.","length":7,"r":59,"c":73},
+{"number":598,"direction":"across","clue":"Dutch - Which six letters change the two Fs of the German word NEFFEN to Ks?","length":6,"r":59,"c":86},
+{"number":599,"direction":"down","clue":"Hungarian - Which plural of KOS names animals like the one Abraham saw caught by its horns? (Genesis 22:13, NIV)","length":5,"r":59,"c":88},
+{"number":600,"direction":"across","clue":"What slang term for a five-dollar bill has a single N in the middle?","length":5,"r":60,"c":6},
+{"number":601,"direction":"down","clue":"Finnish - Which form of NAHKA, skin, drops the K and adds N?","length":5,"r":60,"c":8},
+{"number":602,"direction":"across","clue":"Hungarian - Which verb meaning to breathe out has H between LE and EL?","length":5,"r":60,"c":13},
+{"number":603,"direction":"across","clue":"What three-letter cheer rhymes with pray?","length":3,"r":60,"c":21},
+{"number":604,"direction":"down","clue":"Finnish - Which form starts ISKU, a blow or strike, and ends in KSI?","length":7,"r":60,"c":29},
+{"number":605,"direction":"across","clue":"Latin - Which form of EPOPS has POP between two Es?","length":5,"r":60,"c":62},
+{"number":606,"direction":"across","clue":"What are the four initials of \"software as a service\"?","length":4,"r":60,"c":68},
+{"number":606,"direction":"down","clue":"Indonesian - Which word for a single drop puts the Hebrew letter name TET between SE and ES?","length":7,"r":60,"c":68},
+{"number":607,"direction":"across","clue":"Turkish - What word meaning \"my mim\" adds IM to MIM, the name of a letter?","length":5,"r":60,"c":78},
+{"number":608,"direction":"down","clue":"What three letters begin \"If I pray\" when the space is removed?","length":3,"r":60,"c":79},
+{"number":609,"direction":"down","clue":"Which title for a teacher of the Quran in parts of Africa has two Ls in the middle?","length":6,"r":60,"c":82},
+{"number":610,"direction":"across","clue":"What six letters spell the name of the prophet who was Phanuel's daughter between two Ss? (Luke 2:36, NIV)","length":6,"r":61,"c":24},
+{"number":611,"direction":"across","clue":"Portuguese - Which form of ASSAR means \"he roasts\" or \"she bakes\"?","length":4,"r":61,"c":35},
+{"number":612,"direction":"down","clue":"Spanish - What seven letters hide the nickname Lil between SA and AS?","length":7,"r":61,"c":37},
+{"number":613,"direction":"across","clue":"Finnish - Which eleven-letter form of APINA adds NA before the ending NIPA?","length":11,"r":61,"c":40},
+{"number":614,"direction":"down","clue":"Finnish - What nine-letter form of APINA, monkey, turns back at its final A without doubling it?","length":9,"r":61,"c":46},
+{"number":615,"direction":"across","clue":"What name do you get by changing the first letter of LETTER to R?","length":6,"r":61,"c":52},
+{"number":615,"direction":"down","clue":"French - Which verb for going over something again and again has two double Ss and an A in the middle?","length":9,"r":61,"c":52},
+{"number":616,"direction":"across","clue":"Which nickname begins the name Vivian?","length":3,"r":61,"c":72},
+{"number":617,"direction":"across","clue":"Portuguese - What plural of SEBE, hedge, begins with SE and turns at B?","length":5,"r":61,"c":84},
+{"number":618,"direction":"down","clue":"What four-letter informal word for an eccentric person looks like BOOK beginning with K?","length":4,"r":61,"c":91},
+{"number":619,"direction":"down","clue":"Which Turkish word can mean pumpkin or squash?","length":5,"r":62,"c":6},
+{"number":620,"direction":"across","clue":"Which old spelling of \"little\" joins LET to its mirror image?","length":6,"r":62,"c":10},
+{"number":621,"direction":"down","clue":"Turkish - Which male name places L in the middle of TA and AT?","length":5,"r":62,"c":12},
+{"number":622,"direction":"across","clue":"Which family name in the plural hides NUN between SU and US?","length":7,"r":62,"c":17},
+{"number":623,"direction":"down","clue":"Which six-letter name begins with SET and then spells it backwards?","length":6,"r":62,"c":23},
+{"number":624,"direction":"down","clue":"Italian - What seven-letter word has two pairs of Ss, an E at the centre and Os on the outside?","length":7,"r":62,"c":31},
+{"number":625,"direction":"down","clue":"Which six-letter name for a grandmother repeats the same three-letter word for mother?","length":6,"r":62,"c":61},
+{"number":626,"direction":"across","clue":"What are letters two through four of the name Jesus called outside the tomb? (John 11:43, NIV)","length":3,"r":62,"c":64},
+{"number":627,"direction":"down","clue":"What six letters result from putting a double C between the two vowels of SAAS?","length":6,"r":62,"c":75},
+{"number":628,"direction":"across","clue":"Latin - Which three letters are left if you place the Roman numeral for ten between two Roman ones?","length":3,"r":62,"c":77},
+{"number":629,"direction":"across","clue":"What three letters fill the gap between S and MON in the name of the king known for his wisdom? (1 Kings 4:29, NIV)","length":3,"r":62,"c":81},
+{"number":630,"direction":"across","clue":"Which informal word for police observation has two Bs between two Os?","length":4,"r":62,"c":88},
+{"number":631,"direction":"down","clue":"What word for energy completes the phrase \"a ___ talk\"?","length":3,"r":62,"c":93},
+{"number":632,"direction":"down","clue":"What are the initials of \"We encourage worship\"?","length":3,"r":62,"c":95},
+{"number":633,"direction":"across","clue":"Which five letters are formed when the name Ava stands between two Ss?","length":5,"r":63,"c":5},
+{"number":634,"direction":"down","clue":"Swedish - What six letters come from joining the word TAG to its reflection?","length":6,"r":63,"c":16},
+{"number":635,"direction":"down","clue":"Portuguese - How might you say \"let us add\"? Use the form of SOMAR with an E at its centre.","length":7,"r":63,"c":25},
+{"number":636,"direction":"across","clue":"What five letters put the nickname of Egypt's boy king between two Ss?","length":5,"r":63,"c":27},
+{"number":637,"direction":"across","clue":"Italian - Which form of AVALLARE has two Ls between AVA and AVA?","length":8,"r":63,"c":33},
+{"number":638,"direction":"down","clue":"Finnish - What seven letters begin ALLI and reflect the first three letters after the I?","length":7,"r":63,"c":40},
+{"number":639,"direction":"across","clue":"Latin - What ten-letter form of SIMILIS mirrors SIMIL in full?","length":10,"r":63,"c":43},
+{"number":640,"direction":"down","clue":"Hungarian - What form of LAKK puts AL at the end to mean \"with varnish\"?","length":6,"r":63,"c":48},
+{"number":641,"direction":"across","clue":"Latin - Which form of RECOLLOCO has a double L with RECO on one side and OCER on the other?","length":10,"r":63,"c":55},
+{"number":642,"direction":"across","clue":"What seven letters put the first letter of Isaac between SAR and its reverse?","length":7,"r":63,"c":70},
+{"number":643,"direction":"down","clue":"What plural word for individual selves has ITI between SE and ES?","length":7,"r":63,"c":80},
+{"number":644,"direction":"across","clue":"Indonesian - What five letters begin KAH and return to K by the same route?","length":5,"r":63,"c":84},
+{"number":644,"direction":"down","clue":"Indonesian - What do you get if you put one L between the first two letters of KUDUS and their reflection?","length":5,"r":63,"c":84},
+{"number":645,"direction":"across","clue":"What verb means to stretch a small supply, as in \"___ out a living\"?","length":3,"r":63,"c":93},
+{"number":646,"direction":"down","clue":"Swedish - Which word is spelled like the English word RAPPER but with an A where E would be?","length":6,"r":64,"c":10},
+{"number":647,"direction":"across","clue":"What surname begins with LAW and returns to the L by the same route?","length":5,"r":64,"c":15},
+{"number":648,"direction":"across","clue":"Which Dorset hamlet hides in \"not tonight\" if you ignore the space?","length":6,"r":64,"c":21},
+{"number":649,"direction":"down","clue":"Spanish - Which seven letters place the first letter of Timothy between RAI and IAR?","length":7,"r":64,"c":42},
+{"number":650,"direction":"down","clue":"Finnish - What would you write on a gift \"to Ella\" if the name takes the ending LLE?","length":7,"r":64,"c":66},
+{"number":651,"direction":"down","clue":"Swedish - What word for \"of the roast\" starts with STEK and ends ETS?","length":7,"r":64,"c":78},
+{"number":652,"direction":"across","clue":"Polish - What command begins with POK and leads back from K to P?","length":5,"r":64,"c":89},
+{"number":653,"direction":"across","clue":"What soft flatbread might you tear to scoop up a curry?","length":4,"r":65,"c":4},
+{"number":653,"direction":"down","clue":"What time did darkness begin on the day Jesus was crucified? (Mark 15:33, NIV)","length":4,"r":65,"c":4},
+{"number":654,"direction":"across","clue":"What five-letter plural of Saka adds a single S?","length":5,"r":65,"c":9},
+{"number":655,"direction":"down","clue":"Italian - Which verb form joins the first three letters of ISSARE to their reflection around A?","length":7,"r":65,"c":27},
+{"number":656,"direction":"across","clue":"What seven letters do you get when SEE meets SEES?","length":7,"r":65,"c":29},
+{"number":657,"direction":"down","clue":"Latin - Which seven letters surround the Roman numeral for ten with ERE on both sides?","length":7,"r":65,"c":34},
+{"number":658,"direction":"across","clue":"Latin - Which feminine form of MADIDUS hides DID between MA and AM?","length":7,"r":65,"c":55},
+{"number":659,"direction":"across","clue":"What eight letters do you get by putting the name Ellen between SN and S?","length":8,"r":65,"c":63},
+{"number":660,"direction":"down","clue":"What short form of 'suspicious' is also the last three letters of the word CONSENSUS?","length":3,"r":65,"c":70},
+{"number":661,"direction":"across","clue":"Turkish - Which form of the verb to push means \"he pushed\" or \"she pushed\" and has two Ts?","length":4,"r":65,"c":77},
+{"number":662,"direction":"across","clue":"Polish - Which form of MOL puts an L between MO and OM?","length":5,"r":65,"c":82},
+{"number":663,"direction":"down","clue":"What reddish road material changes the two As in MARRAM to Us?","length":6,"r":65,"c":86},
+{"number":664,"direction":"down","clue":"Which spelling of the sixth Hebrew letter has V at both ends?","length":3,"r":66,"c":18},
+{"number":665,"direction":"across","clue":"Spanish - What seven-letter form of SAETEAR starts SAE and turns at T?","length":7,"r":66,"c":21},
+{"number":666,"direction":"across","clue":"Which ten-letter spelling is made when KINIK meets its exact reverse?","length":10,"r":66,"c":39},
+{"number":667,"direction":"across","clue":"Tagalog - Which short form of the question \"where?\" drops one A from NASAAN?","length":5,"r":66,"c":50},
+{"number":667,"direction":"down","clue":"Swedish - If NEJ means no, which form adds EN to refer to the no votes?","length":5,"r":66,"c":50},
+{"number":668,"direction":"down","clue":"Finnish - What seven letters do you see when NIIN and NIIN overlap by one N?","length":7,"r":66,"c":54},
+{"number":669,"direction":"across","clue":"Which five letters bridge \"Sam asked\" before you reach the K?","length":5,"r":66,"c":88},
+{"number":670,"direction":"down","clue":"Portuguese - What form of MEXER, to stir, places X between ME and EM?","length":5,"r":66,"c":90},
+{"number":671,"direction":"down","clue":"Latin - Which five letters are left if you replace the central C of SUCUS with R?","length":5,"r":66,"c":92},
+{"number":672,"direction":"down","clue":"Portuguese - Which verb for gnawing begins with the English word for the rodent that might do it?","length":5,"r":67,"c":13},
+{"number":673,"direction":"across","clue":"What five letters appear when \"say a silent prayer\" is joined without spaces?","length":5,"r":67,"c":15},
+{"number":674,"direction":"across","clue":"What is the plural of \"sememe\", a unit of meaning?","length":7,"r":67,"c":31},
+{"number":675,"direction":"down","clue":"Swedish - What adjective meaning greedy turns back at R after starting with GI?","length":5,"r":67,"c":58},
+{"number":676,"direction":"down","clue":"Portuguese - Which verb form hides the nickname of Egypt's boy king between MA and AM?","length":7,"r":67,"c":72},
+{"number":677,"direction":"across","clue":"Finnish - What seven letters result if the name Isko takes KSI as its ending?","length":7,"r":67,"c":74},
+{"number":678,"direction":"across","clue":"Which mother gave her son the name Samuel? (1 Samuel 1:20, NIV)","length":6,"r":68,"c":1},
+{"number":679,"direction":"down","clue":"Who was Joshua's father? (Joshua 1:1, NIV)","length":3,"r":68,"c":3},
+{"number":680,"direction":"across","clue":"Which six letters have four Qs, with an A in the second and next-to-last spots?","length":6,"r":68,"c":9},
+{"number":681,"direction":"down","clue":"Latin - Which seven letters put the first letter of Abraham between SER and RES?","length":7,"r":68,"c":20},
+{"number":682,"direction":"across","clue":"Latin - What future form of OBARO turns at the R and finishes with ABO?","length":7,"r":68,"c":25},
+{"number":683,"direction":"down","clue":"What spelling of a Saudi monetary unit adds an H to the end of HALALA?","length":7,"r":68,"c":44},
+{"number":684,"direction":"across","clue":"Which grammatical case expresses fear or avoidance and begins with EVIT?","length":9,"r":68,"c":52},
+{"number":685,"direction":"down","clue":"Portuguese - What seven-letter name has two copies of ACA surrounding the first letter of Isaac?","length":7,"r":68,"c":56},
+{"number":686,"direction":"across","clue":"Which word means \"into the Nile\" when you add IN to the Finnish river name Niili?","length":7,"r":68,"c":63},
+{"number":687,"direction":"down","clue":"Finnish - How would you put NAAMA, face, into the form meaning \"into the face\" with two more letters?","length":7,"r":68,"c":69},
+{"number":688,"direction":"down","clue":"Hungarian - Which form of TEJ, milk, takes ET when it is the object of a verb?","length":5,"r":68,"c":83},
+{"number":689,"direction":"across","clue":"Swedish - Which short verb form looks like a backwards and forwards reading of RE with only one E?","length":3,"r":68,"c":86},
+{"number":690,"direction":"down","clue":"Which part of a helicopter spins to provide lift?","length":5,"r":68,"c":88},
+{"number":691,"direction":"down","clue":"Turkish - Which question ending for \"am I?\" puts Y between MI and IM?","length":5,"r":69,"c":15},
+{"number":692,"direction":"down","clue":"What are the initials of \"Year of youth\"?","length":3,"r":69,"c":17},
+{"number":693,"direction":"across","clue":"Which seven letters put the number NINE between SE and a final S?","length":7,"r":69,"c":19},
+{"number":694,"direction":"down","clue":"Finnish - What do you get when you add KIN to Niko to include him too?","length":7,"r":69,"c":23},
+{"number":695,"direction":"down","clue":"Italian - What form can you build by putting two Gs between two copies of the poetic word ERE?","length":8,"r":69,"c":36},
+{"number":696,"direction":"across","clue":"Which festival of Tamil Nadu spells MAHA twice and then adds a final M?","length":9,"r":69,"c":39},
+{"number":697,"direction":"across","clue":"Latin - Which form of TAEDEO has D between TAE and EAT?","length":7,"r":69,"c":72},
+{"number":698,"direction":"down","clue":"Latin - What seven-letter word repeats the old English word for \"before\" on both sides of P?","length":7,"r":69,"c":76},
+{"number":699,"direction":"across","clue":"What is the surname of tennis champion Monica, with L as the middle letter?","length":5,"r":69,"c":80},
+{"number":700,"direction":"across","clue":"Which five letters start \"I'm a missionary\" if you ignore punctuation and spaces?","length":5,"r":70,"c":11},
+{"number":701,"direction":"across","clue":"Spanish - What seven letters follow the pattern S, then O and R twice, then O and S?","length":7,"r":70,"c":32},
+{"number":702,"direction":"down","clue":"Swedish - Which form of STEG, step, adds ETS to mean \"of the step\"?","length":7,"r":70,"c":38},
+{"number":703,"direction":"down","clue":"Finnish - What eight letters appear when TAVA meets its reflection?","length":8,"r":70,"c":48},
+{"number":704,"direction":"across","clue":"What might you do to a wall after stripping off its old wallpaper?","length":7,"r":70,"c":61},
+{"number":705,"direction":"down","clue":"French - What past form of APOCOPER begins with APO and turns around at C?","length":7,"r":70,"c":64},
+{"number":706,"direction":"across","clue":"Which letters start with MUT, then return to the M by the same route?","length":5,"r":70,"c":86},
+{"number":707,"direction":"down","clue":"Polish - What five letters begin the English word REPERTOIRE?","length":5,"r":71,"c":7},
+{"number":708,"direction":"across","clue":"Which spelling of a three-letter cheer replaces the A in YAY with E?","length":3,"r":71,"c":15},
+{"number":709,"direction":"across","clue":"Tagalog - Which word for a hen's cackle alternates K with A, beginning with K?","length":5,"r":71,"c":19},
+{"number":710,"direction":"across","clue":"Dutch - What word for something tiny has the letters INI on either side of M?","length":7,"r":71,"c":25},
+{"number":711,"direction":"down","clue":"Which shortened word for a millimetre has a double L in the middle?","length":6,"r":71,"c":28},
+{"number":712,"direction":"down","clue":"Finnish - Which palindrome begins with NET and finishes with TEN, linked by the vowel in GOD?","length":7,"r":71,"c":30},
+{"number":713,"direction":"across","clue":"Portuguese - What past plural of MARAR joins the word MAR for sea to its mirror around A?","length":7,"r":71,"c":43},
+{"number":714,"direction":"across","clue":"Which old spelling of Yixing ends in ING and has H as its middle letter?","length":7,"r":71,"c":52},
+{"number":715,"direction":"across","clue":"What can mean both a quick look and a tiny chick's sound?","length":4,"r":71,"c":74},
+{"number":716,"direction":"down","clue":"Which three letters begin the genus name Otocinclus, a type of catfish?","length":3,"r":71,"c":81},
+{"number":717,"direction":"across","clue":"Which surname puts the initial of the town where Jesus was born between RE and ER? (Matthew 2:1, NIV)","length":5,"r":72,"c":6},
+{"number":718,"direction":"down","clue":"Finnish - What five-letter word begins and ends with E and has N in both even positions?","length":5,"r":72,"c":9},
+{"number":719,"direction":"down","clue":"What surname begins with RED and ends with the first two letters reversed?","length":5,"r":72,"c":18},
+{"number":720,"direction":"down","clue":"Swedish - What six letters put two Ss between RA and AR?","length":6,"r":72,"c":33},
+{"number":721,"direction":"across","clue":"French - Which form of ERRER, to wander, has two Rs between two Es?","length":4,"r":72,"c":38},
+{"number":722,"direction":"down","clue":"What three-letter family nickname starts the word SISTER?","length":3,"r":72,"c":51},
+{"number":723,"direction":"across","clue":"Spanish - What seven-letter word begins with SOL, the sun, and turns back at A?","length":7,"r":72,"c":59},
+{"number":723,"direction":"down","clue":"Latin - What six letters can you make by putting two Ps between SU and US?","length":6,"r":72,"c":59},
+{"number":724,"direction":"down","clue":"Italian - How would ACIDICA look if its D were changed to L?","length":7,"r":72,"c":62},
+{"number":725,"direction":"across","clue":"Swedish - Which form of TAJJA doubles the J in TAJAT?","length":6,"r":72,"c":68},
+{"number":726,"direction":"across","clue":"What proofreader's instructions say to leave the original text unchanged? Plural of STET.","length":5,"r":72,"c":80},
+{"number":727,"direction":"down","clue":"What name comes from SIR followed by the same three letters backwards?","length":6,"r":72,"c":84},
+{"number":728,"direction":"across","clue":"Swedish - What word meaning \"of which\" has R between VA and AV?","length":5,"r":72,"c":86},
+{"number":729,"direction":"down","clue":"Spanish - What five letters put a U between AZ and ZA?","length":5,"r":72,"c":89},
+{"number":730,"direction":"across","clue":"Which five letters start with MUD and retrace the first two steps?","length":5,"r":73,"c":11},
+{"number":730,"direction":"down","clue":"What was the surname of Carlos, the Argentine president who took office in 1989?","length":5,"r":73,"c":11},
+{"number":731,"direction":"across","clue":"Spanish - Which five-letter form of DEVER changes the B in DEBED to V?","length":5,"r":73,"c":17},
+{"number":732,"direction":"across","clue":"Finnish - What six letters come from TILLI, the herb dill, when you add a final T?","length":6,"r":73,"c":25},
+{"number":733,"direction":"down","clue":"Italian - What plural of INGEGNO adds a final I in place of O?","length":7,"r":73,"c":26},
+{"number":734,"direction":"across","clue":"Hungarian - What cry like \"ouch!\" has A between two Js?","length":3,"r":73,"c":32},
+{"number":735,"direction":"across","clue":"Finnish - What form of NAAKKA, a jackdaw, adds AN and has a double K?","length":8,"r":73,"c":42},
+{"number":736,"direction":"down","clue":"Turkish - Which word for service or devotion mirrors KUL, meaning servant?","length":6,"r":73,"c":46},
+{"number":737,"direction":"across","clue":"Portuguese - Which plural form of METER has T in the middle and ME at the front?","length":5,"r":73,"c":75},
+{"number":738,"direction":"down","clue":"Indonesian - Which informal verb for closing your eyes begins with MER?","length":5,"r":73,"c":79},
+{"number":739,"direction":"down","clue":"Portuguese - Which past form of SUPOR, \"I supposed\", has P between SU and US?","length":5,"r":74,"c":5},
+{"number":740,"direction":"across","clue":"Latin - What feminine plural pronoun for \"they\" has an A between two Es?","length":3,"r":74,"c":9},
+{"number":741,"direction":"down","clue":"Which surname places an I between the opening and closing pairs of RECEIVER?","length":5,"r":74,"c":16},
+{"number":742,"direction":"across","clue":"Latin - What seven letters spell MER, then E, then MER in reverse?","length":7,"r":74,"c":35},
+{"number":743,"direction":"down","clue":"Latin - What letters do you get when you put the English word RUT after E and retrace the path from T?","length":7,"r":74,"c":40},
+{"number":744,"direction":"across","clue":"Indonesian - What short form of SARANA PRASARANA, facilities and infrastructure, has a P between SAR and RAS?","length":7,"r":74,"c":51},
+{"number":745,"direction":"down","clue":"Finnish - What seven-letter form starts with APA and uses J as its pivot?","length":7,"r":74,"c":52},
+{"number":746,"direction":"down","clue":"What was the surname of the Dutch composer Wouter, with two As in the middle?","length":4,"r":74,"c":54},
+{"number":747,"direction":"down","clue":"Latin - What plural form of SICCUS, dry, puts a double C between SI and IS?","length":6,"r":74,"c":57},
+{"number":748,"direction":"across","clue":"Which surname can you form by replacing the U in RUNNER with E?","length":6,"r":74,"c":66},
+{"number":749,"direction":"down","clue":"Which surname is formed when NESS turns back after its second S and adds EN?","length":6,"r":74,"c":68},
+{"number":750,"direction":"down","clue":"Latin - Which form of ERADO puts ADA inside ER and RE?","length":7,"r":74,"c":70},
+{"number":751,"direction":"down","clue":"Swedish - What would you turn to operate an old hand-cranked engine? Use the three-letter word for a crank.","length":3,"r":74,"c":73},
+{"number":752,"direction":"across","clue":"Polish - What five-letter word opens with JAR and returns from the R to J?","length":5,"r":74,"c":82},
+{"number":753,"direction":"across","clue":"Spanish - What word for squirrel surrounds a double U with a pair of Cs?","length":4,"r":74,"c":88},
+{"number":754,"direction":"down","clue":"What three-letter nickname for Cecil was used by Manitoba's Cecil James Browne?","length":3,"r":74,"c":91},
+{"number":755,"direction":"down","clue":"What five letters can you read across \"he rose, nestled\" if you begin with the final S and E of ROSE?","length":5,"r":75,"c":13},
+{"number":756,"direction":"across","clue":"Latin - Which infinitive begins ING and ends with the same three letters reversed around I?","length":7,"r":75,"c":22},
+{"number":757,"direction":"down","clue":"Latin - How would you say \"of the walls\" using MUR followed by ORUM?","length":7,"r":75,"c":43},
+{"number":758,"direction":"across","clue":"Which exercise lifts your chin above a bar? Write it as one word.","length":6,"r":75,"c":59},
+{"number":759,"direction":"across","clue":"Hungarian - If KEDD is Tuesday, what word for Tuesdays adds two letters?","length":6,"r":75,"c":72},
+{"number":760,"direction":"down","clue":"Hungarian - Which five-letter form alternates T and E, beginning with T?","length":5,"r":75,"c":81},
+{"number":761,"direction":"across","clue":"Which five letters put the word ME twice after the first letter of Eden?","length":5,"r":76,"c":9},
+{"number":762,"direction":"across","clue":"Finnish - Which form of NIRRI adds one last N and has a double R?","length":6,"r":76,"c":15},
+{"number":763,"direction":"across","clue":"Finnish - How would you write \"our Emma\" by adding the three-letter ending MME?","length":7,"r":76,"c":30},
+{"number":764,"direction":"across","clue":"Finnish - Which word for magnitude or size has four Us and a central R?","length":7,"r":76,"c":38},
+{"number":765,"direction":"across","clue":"Spanish - Which past form of ABAJAR begins ABA and turns back at J?","length":7,"r":76,"c":48},
+{"number":766,"direction":"down","clue":"Portuguese - Which seven letters put G for Genesis between two copies of the name Ada?","length":7,"r":76,"c":50},
+{"number":767,"direction":"across","clue":"Hungarian - What encouraging call like \"go on!\" places two Cs between two Us?","length":4,"r":76,"c":56},
+{"number":768,"direction":"across","clue":"Finnish - What form of the name Atso, meaning \"from Atso\", adds STA?","length":7,"r":76,"c":64},
+{"number":769,"direction":"down","clue":"What is the tenth Hebrew month when counting from Nisan? Use the spelling with V.","length":5,"r":76,"c":65},
+{"number":770,"direction":"across","clue":"Which kind of midge has the Roman numeral for ten between DI and ID?","length":5,"r":76,"c":83},
+{"number":771,"direction":"down","clue":"What did a bear do when it settled into its winter shelter? Start with DEN.","length":6,"r":76,"c":87},
+{"number":772,"direction":"down","clue":"What do you get from the middle of HUM, the first letter of MUSIC and the second letter of TUNE?","length":3,"r":77,"c":7},
+{"number":773,"direction":"down","clue":"Swedish - Which form of TAJA has one J and ends in T?","length":5,"r":77,"c":21},
+{"number":774,"direction":"down","clue":"Portuguese - Which plural means punches, with C between SO and OS?","length":5,"r":77,"c":23},
+{"number":775,"direction":"across","clue":"Turkish - Which girl's name has C between two Es?","length":3,"r":77,"c":61},
+{"number":776,"direction":"down","clue":"Finnish - What form of the girl's name Aada begins and ends with a pair of As?","length":5,"r":77,"c":72},
+{"number":777,"direction":"down","clue":"Hungarian - What form of LAP, a sheet or page, doubles P and adds AL?","length":6,"r":77,"c":74},
+{"number":778,"direction":"across","clue":"Which Australian river in New South Wales has M between TU and UT?","length":5,"r":77,"c":77},
+{"number":779,"direction":"across","clue":"Spanish - Which form of SER means \"we are\"?","length":5,"r":78,"c":5},
+{"number":780,"direction":"down","clue":"Portuguese - Which form of SAFAR has F where the word SAGAS has G?","length":5,"r":78,"c":9},
+{"number":781,"direction":"across","clue":"Portuguese - Which verb means to read a passage again? Put RE before LER.","length":5,"r":78,"c":12},
+{"number":782,"direction":"down","clue":"Which Latin word for \"behold\" comes before Homo in the phrase meaning \"Behold the man\"?","length":4,"r":78,"c":15},
+{"number":783,"direction":"across","clue":"Finnish - Which verb form looks like NATO followed by the first three letters in reverse?","length":7,"r":78,"c":20},
+{"number":784,"direction":"down","clue":"Finnish - What plural of TYTY consists of three Ts alternating with two Ys?","length":5,"r":78,"c":29},
+{"number":785,"direction":"down","clue":"Which short word for a friend or colleague begins OPPORTUNITY?","length":4,"r":78,"c":34},
+{"number":786,"direction":"across","clue":"Finnish - What six-letter exclamation of relief repeats HUH?","length":6,"r":78,"c":36},
+{"number":787,"direction":"down","clue":"Finnish - What plural of TOLLO has the same first four letters as TOLLBOOTH?","length":6,"r":78,"c":55},
+{"number":788,"direction":"down","clue":"What protects a baby's clothes at mealtime?","length":3,"r":78,"c":60},
+{"number":789,"direction":"across","clue":"Spanish - Which feminine form of ADAMADO spells the first man's name followed by ADA?","length":7,"r":78,"c":70},
+{"number":790,"direction":"across","clue":"Turkish - What do you ask when you want to know why? Begin with NE, then turn back at D.","length":5,"r":78,"c":87},
+{"number":791,"direction":"down","clue":"Turkish - Which word follows KAP in the expression for kitchen utensils? Begin with KA and turn at C.","length":5,"r":79,"c":17},
+{"number":792,"direction":"across","clue":"Turkish - What is the five-letter object form of IYI, good, if you add YI?","length":5,"r":79,"c":26},
+{"number":793,"direction":"down","clue":"Tagalog - Which word for stilts has three Ks separated by two Is?","length":5,"r":79,"c":32},
+{"number":794,"direction":"down","clue":"Latin - What word for juice has C between SU and US?","length":5,"r":79,"c":45},
+{"number":795,"direction":"across","clue":"Which legendary creature is said to live in Okanagan Lake, British Columbia?","length":7,"r":79,"c":49},
+{"number":796,"direction":"across","clue":"Latin - What ancient river name in Venetia puts an L between SI and IS?","length":5,"r":79,"c":57},
+{"number":797,"direction":"across","clue":"German - What do Germans call a male pensioner? Think of RENT going back to R from the T.","length":7,"r":79,"c":64},
+{"number":798,"direction":"down","clue":"Finnish - Which plural of TOKKO loses a K and gains a T?","length":5,"r":79,"c":67},
+{"number":799,"direction":"across","clue":"Finnish - Which plural of TYPY has a P in the centre and begins with TY?","length":5,"r":79,"c":77},
+{"number":799,"direction":"down","clue":"Finnish - What plural of TAPA can mean habits or customs?","length":5,"r":79,"c":77},
+{"number":800,"direction":"across","clue":"Indonesian - What five-letter form of TEKEN changes its initial T to N?","length":5,"r":79,"c":83},
+{"number":801,"direction":"down","clue":"Indonesian - What are the initials of 'Kindness unites the unlikeliest kin'?","length":5,"r":79,"c":85},
+{"number":802,"direction":"down","clue":"Latin - What form of MAGA adds a final M when it is the object of a sentence?","length":5,"r":80,"c":11},
+{"number":803,"direction":"across","clue":"What five letters combine AR, the first half of ARMY, with U and then RA?","length":5,"r":80,"c":17},
+{"number":804,"direction":"down","clue":"What word describes duties that come with citizenship?","length":5,"r":80,"c":25},
+{"number":805,"direction":"across","clue":"Finnish - Which short electronic sound starts and ends with P and has two Is?","length":4,"r":80,"c":31},
+{"number":806,"direction":"across","clue":"Hungarian - Which form of KELL has two Ls in the middle and ends with EK?","length":6,"r":80,"c":36},
+{"number":806,"direction":"down","clue":"Indonesian - Who might collect tickets on a bus? This worker's title starts KEN.","length":5,"r":80,"c":36},
+{"number":807,"direction":"down","clue":"Which township in Xinjiang puts W between KA and AK?","length":5,"r":80,"c":41},
+{"number":808,"direction":"across","clue":"Which five-letter Babylonian month alternates U and L, beginning with U?","length":5,"r":80,"c":43},
+{"number":809,"direction":"down","clue":"Which five letters lie hidden in \"as an aside\" beginning with the S in AS?","length":5,"r":80,"c":63},
+{"number":810,"direction":"down","clue":"Dutch - What number is three times three? Spell it starting with NE.","length":5,"r":80,"c":90},
+{"number":811,"direction":"across","clue":"Spanish - What five letters run from the S in AS to the S in JASMINE in \"as a jasmine blooms\"?","length":5,"r":81,"c":8},
+{"number":812,"direction":"across","clue":"Which five letters do you get by adding S to the first word in Shih Tzu?","length":5,"r":81,"c":23},
+{"number":813,"direction":"down","clue":"Which surname alternates K and U and contains three Ks?","length":5,"r":81,"c":48},
+{"number":814,"direction":"down","clue":"Finnish - How might a child say \"Daddy\" in three letters, beginning with I?","length":3,"r":81,"c":53},
+{"number":815,"direction":"across","clue":"What five-letter surname is REBEL with the R replaced by L?","length":5,"r":81,"c":55},
+{"number":816,"direction":"down","clue":"Which old spelling for a receding tide adds a final E to EBB?","length":4,"r":81,"c":58},
+{"number":817,"direction":"across","clue":"Which four letters result if you join the sung note LA to its reflection?","length":4,"r":81,"c":61},
+{"number":818,"direction":"down","clue":"French - Which six letters do you get by writing the initials of \"Servir avec sagesse\" twice?","length":6,"r":81,"c":69},
+{"number":819,"direction":"across","clue":"Which Inuit spelling of a paddled boat has a central J and begins with Q?","length":5,"r":81,"c":71},
+{"number":820,"direction":"down","clue":"Finnish - What five letters do you get by adding N to NAPA, the word for a navel?","length":5,"r":81,"c":80},
+{"number":821,"direction":"across","clue":"What's a three-letter word for a very young child?","length":3,"r":81,"c":83},
+{"number":821,"direction":"down","clue":"Which plural of TAMMA would a Finnish breeder use for female horses?","length":6,"r":81,"c":83},
+{"number":822,"direction":"across","clue":"Which past-tense proofreading term means marked for deletion and starts with DEL?","length":5,"r":81,"c":87},
+{"number":823,"direction":"down","clue":"Latin - Which word starts with MAIA and adds M to form a palindrome?","length":5,"r":82,"c":13},
+{"number":824,"direction":"across","clue":"Which five letters appear together when \"hay ahead\" is written without a space?","length":5,"r":82,"c":16},
+{"number":825,"direction":"down","clue":"Finnish - Which word for opening something repeats the name Ava?","length":6,"r":82,"c":19},
+{"number":826,"direction":"across","clue":"Finnish - Which plural of TIKKI might a nurse remove after a wound has healed?","length":5,"r":82,"c":29},
+{"number":827,"direction":"down","clue":"Which name for an Indigenous person of New Caledonia begins with KAN?","length":5,"r":82,"c":39},
+{"number":828,"direction":"across","clue":"Latin - Which invitation meaning \"let us take\" places an A between SUM and MUS?","length":7,"r":82,"c":47},
+{"number":829,"direction":"across","clue":"Finnish - What plural of TARRA might you peel off a sheet and stick in an album?","length":6,"r":82,"c":76},
+{"number":830,"direction":"down","clue":"What five letters open RESERVATION?","length":5,"r":83,"c":8},
+{"number":831,"direction":"across","clue":"What initials begin the five words \"Ask Jesus and Jesus answers\"?","length":5,"r":83,"c":11},
+{"number":832,"direction":"down","clue":"Finnish - What five-letter word begins with A and ends with Papa?","length":5,"r":83,"c":15},
+{"number":833,"direction":"across","clue":"What older spelling of a paddled boat swaps the Y in KAYAK for an I?","length":5,"r":83,"c":23},
+{"number":833,"direction":"down","clue":"Which variant of Kumyk uses the same vowel on both sides of M?","length":5,"r":83,"c":23},
+{"number":834,"direction":"down","clue":"Indonesian - Which five letters join KO and OK around the first letter of Bethlehem?","length":5,"r":83,"c":27},
+{"number":835,"direction":"across","clue":"Which old word for an uncle hides in the middle of REMEDY?","length":3,"r":83,"c":34},
+{"number":836,"direction":"across","clue":"Italian - Which form of ISSARE, to hoist, places two Ss between two Is?","length":4,"r":83,"c":43},
+{"number":837,"direction":"across","clue":"Which surname looks like the word BET written backwards and then forwards?","length":6,"r":83,"c":55},
+{"number":838,"direction":"down","clue":"Finnish - What is the plural of TILI, the kind of account you can open at a bank?","length":5,"r":83,"c":60},
+{"number":839,"direction":"across","clue":"Latin - What word means thirst and has T between SI and IS?","length":5,"r":83,"c":65},
+{"number":840,"direction":"down","clue":"Which five-letter spelling of Kazakh uses two Qs and has Z at the centre?","length":5,"r":83,"c":72},
+{"number":841,"direction":"down","clue":"Which surname hides EMME between two Ss?","length":6,"r":83,"c":75},
+{"number":842,"direction":"across","clue":"Turkish - What name for a musical mode has a K between MA and AM?","length":5,"r":83,"c":83},
+{"number":843,"direction":"across","clue":"Which three letters hide across the space in 'big egg'?","length":3,"r":83,"c":89},
+{"number":844,"direction":"across","clue":"Which chemical name has the first initial of Luke between ME and EM?","length":5,"r":84,"c":7},
+{"number":845,"direction":"down","clue":"Portuguese - What old spelling of IDADE, age, begins with E instead of I?","length":5,"r":84,"c":10},
+{"number":846,"direction":"across","clue":"Which Bolivian city has two Rs around U and an O at either end?","length":5,"r":84,"c":27},
+{"number":847,"direction":"across","clue":"Hungarian - What form of KEN, to spread, puts two Ns between KE and EK?","length":6,"r":84,"c":36},
+{"number":848,"direction":"across","clue":"Finnish - What do the initials of \"Teach us mercy, make us thankful\" spell?","length":6,"r":84,"c":47},
+{"number":849,"direction":"down","clue":"Turkish - Which shortened form of millimetre turns back at the L?","length":5,"r":84,"c":50},
+{"number":850,"direction":"down","clue":"Finnish - Which plural of TASA places SAT after the first two letters?","length":5,"r":84,"c":52},
+{"number":851,"direction":"down","clue":"Finnish - Which form of NOLO, embarrassing, gains a final N?","length":5,"r":84,"c":54},
+{"number":852,"direction":"across","clue":"Finnish - Which five letters put O between IS and its reflection?","length":5,"r":84,"c":60},
+{"number":853,"direction":"down","clue":"Latin - Which form of IUSSUS adds UI to IUSS?","length":6,"r":84,"c":64},
+{"number":854,"direction":"across","clue":"What five-letter name hides across \"Saba sang\" as far as the second S?","length":5,"r":84,"c":69},
+{"number":855,"direction":"across","clue":"Portuguese - What present-tense plural of MAMAR alternates M and A and ends with M?","length":5,"r":84,"c":79},
+{"number":856,"direction":"across","clue":"French - Which familiar word for a sweet treat alternates N and A and ends in N?","length":5,"r":85,"c":12},
+{"number":857,"direction":"across","clue":"Latin - Which object form of MAMMA repeats the English word MAM?","length":6,"r":85,"c":18},
+{"number":858,"direction":"down","clue":"Portuguese - Which form of MEAR has an I between ME and EM?","length":5,"r":85,"c":21},
+{"number":859,"direction":"across","clue":"What four letters do you get when SO, the first half of SONG, is followed by its reflection?","length":4,"r":85,"c":32},
+{"number":859,"direction":"down","clue":"Spanish - What plural adjective for bland food repeats SO and adds S?","length":5,"r":85,"c":32},
+{"number":860,"direction":"down","clue":"What three letters lie at the heart of LOGOS?","length":3,"r":85,"c":34},
+{"number":861,"direction":"across","clue":"Polish - Which word for \"that\" in the neuter gender puts W between two Os?","length":3,"r":85,"c":54},
+{"number":862,"direction":"down","clue":"Which city in Jordan puts the first letter of Ruth between KA and AK?","length":5,"r":85,"c":78},
+{"number":863,"direction":"down","clue":"Finnish - Which plural of TYKKY loses a K and ends in T?","length":5,"r":85,"c":86},
+{"number":864,"direction":"down","clue":"French - What short word for a roommate starts like COLOUR and turns at L?","length":5,"r":86,"c":17},
+{"number":865,"direction":"across","clue":"Finnish - Which six letters put a double A between OK and its mirror image?","length":6,"r":86,"c":27},
+{"number":866,"direction":"down","clue":"Spanish - Which form of ABOBAR hides the name Bob between two As?","length":5,"r":86,"c":30},
+{"number":867,"direction":"across","clue":"Which five letters put OK between S and OS?","length":5,"r":86,"c":37},
+{"number":868,"direction":"down","clue":"Which George founded the Open Society Foundations? Give his surname.","length":5,"r":86,"c":41},
+{"number":869,"direction":"across","clue":"Which flour used for chapatis has two Ts tucked between two As?","length":4,"r":86,"c":43},
+{"number":870,"direction":"down","clue":"Swedish - Which form of the verb TIGA completes HAR ___, meaning \"has kept silent\"?","length":5,"r":86,"c":44},
+{"number":871,"direction":"across","clue":"Which term relating to lysine begins with LYS and retraces the first two letters?","length":5,"r":86,"c":50},
+{"number":872,"direction":"across","clue":"Italian - What short form of RIDIRE drops the last vowel?","length":5,"r":86,"c":57},
+{"number":873,"direction":"across","clue":"Portuguese - What plural of SORRO has a double R at the centre?","length":6,"r":86,"c":64},
+{"number":874,"direction":"down","clue":"Spanish - Which verb means to shave someone's head? Begin with RAP.","length":5,"r":86,"c":66},
+{"number":875,"direction":"across","clue":"Which word meaning \"similar to\" puts C between MA and AM?","length":5,"r":86,"c":71},
+{"number":876,"direction":"across","clue":"Which Hebrew letter heads the section starting at verse 41? (Psalm 119:41, NIV)","length":3,"r":86,"c":77},
+{"number":877,"direction":"across","clue":"Finnish - Which plural of TYLY, unfriendly, has L between two Ys?","length":5,"r":86,"c":83},
+{"number":878,"direction":"down","clue":"Portuguese - What is the plural of SETE, the number seven?","length":5,"r":86,"c":89},
+{"number":879,"direction":"down","clue":"Which exclamation surrounds the two middle letters of SEED with two Js?","length":4,"r":87,"c":12},
+{"number":880,"direction":"across","clue":"Which place name wraps the word POP in two As?","length":5,"r":87,"c":15},
+{"number":881,"direction":"across","clue":"Which name puts the first letter of Ruth between KE and its reflection?","length":5,"r":87,"c":23},
+{"number":882,"direction":"down","clue":"Which surname emerges if you remove the consecutive letters EMB from REMEMBER?","length":5,"r":87,"c":25},
+{"number":883,"direction":"across","clue":"French - Which town in Burkina Faso has a U between two Os?","length":3,"r":87,"c":34},
+{"number":884,"direction":"down","clue":"What Spanish word means gold, one of the gifts brought to Jesus? (Matthew 2:11, NIV)","length":3,"r":87,"c":36},
+{"number":885,"direction":"down","clue":"Which Irish town in County Meath starts with NAV and ends with AN?","length":5,"r":87,"c":47},
+{"number":886,"direction":"down","clue":"Dutch - What word meaning strange or odd is R, two As and R?","length":4,"r":87,"c":70},
+{"number":887,"direction":"across","clue":"What might you say when you see a single puzzle with 1,001 different answers?","length":3,"r":87,"c":80},
+{"number":888,"direction":"down","clue":"Latin - What verb for harrowing a field places two Cs between a pair of Os?","length":4,"r":87,"c":81},
+{"number":889,"direction":"across","clue":"What are the initials of \"Scripture encourages service\"?","length":3,"r":87,"c":88},
+{"number":890,"direction":"across","clue":"Which five letters begin REVERENCE?","length":5,"r":88,"c":9},
+{"number":890,"direction":"down","clue":"Which file format shares its name with the final three letters of WINRAR?","length":3,"r":88,"c":9},
+{"number":891,"direction":"across","clue":"What do you call musical pieces performed by one singer at a time?","length":5,"r":88,"c":29},
+{"number":892,"direction":"across","clue":"Which six letters appear when the record button abbreviation REC meets its reflection?","length":6,"r":88,"c":36},
+{"number":893,"direction":"across","clue":"Which surname puts a Roman ten between MA and AM?","length":5,"r":88,"c":46},
+{"number":894,"direction":"across","clue":"Polish - What male surname has C between NO and ON?","length":5,"r":88,"c":54},
+{"number":895,"direction":"down","clue":"Finnish - How would you spell the two spoken letters of OK using four Os and a K?","length":5,"r":88,"c":55},
+{"number":896,"direction":"down","clue":"Finnish - What five letters do you get from spelling RUN backwards and then adding UN?","length":5,"r":88,"c":58},
+{"number":897,"direction":"down","clue":"Which Saskatchewan town shares its name with a nearby lake and puts K in the middle?","length":5,"r":88,"c":62},
+{"number":898,"direction":"across","clue":"Finnish - What form of UUPUA means \"grows weary\" and has four Us?","length":5,"r":88,"c":64},
+{"number":899,"direction":"down","clue":"Which surname looks like LEVEL with the V changed to the first letter of Peter?","length":5,"r":88,"c":73},
+{"number":900,"direction":"across","clue":"Which Spanish word can mean rooms or halls?","length":5,"r":88,"c":75},
+{"number":901,"direction":"across","clue":"Finnish - What four letters put the double L of HALLELUJAH between two Ys?","length":4,"r":88,"c":83},
+{"number":901,"direction":"down","clue":"Tagalog - Which surname places the name of Judah's new king between two Ys? (1 Kings 15:9, NIV)","length":5,"r":88,"c":83},
+{"number":902,"direction":"across","clue":"Which sound of a little puff of air looks like ROOF with F at both ends?","length":4,"r":89,"c":15},
+{"number":903,"direction":"across","clue":"What Arabic musical mode has Q between MA and AM?","length":5,"r":89,"c":21},
+{"number":904,"direction":"down","clue":"What three letters are left when you take the first and last letters off the name of Ishmael's mother? (Genesis 16:15, NIV)","length":3,"r":89,"c":22},
+{"number":905,"direction":"down","clue":"Finnish - Which form of TAPPAA has the English word PAT after TA?","length":5,"r":89,"c":28},
+{"number":906,"direction":"across","clue":"Turkish - Which five letters frame the English word DAD with two Is?","length":5,"r":89,"c":60},
+{"number":907,"direction":"across","clue":"Which island of Circe alternates three As with two Es?","length":5,"r":89,"c":70},
+{"number":908,"direction":"across","clue":"Latin - What form of TEGO means \"will cover\" and has G between TE and ET?","length":5,"r":89,"c":86},
+{"number":909,"direction":"down","clue":"Which three letters begin the name of the place where God planted a garden? (Genesis 2:8, NIV)","length":3,"r":89,"c":87},
+{"number":910,"direction":"across","clue":"Turkish - Which word for artificial comes before ZEKA in the term for artificial intelligence?","length":5,"r":90,"c":27},
+{"number":911,"direction":"across","clue":"What abbreviation introduces another name for the same person?","length":3,"r":90,"c":33},
+{"number":912,"direction":"down","clue":"Indonesian - What small type of rebana drum places P between KO and OK?","length":5,"r":90,"c":34},
+{"number":913,"direction":"across","clue":"What long stories tell of families, heroes and voyages across generations?","length":5,"r":90,"c":37},
+{"number":913,"direction":"down","clue":"Latin - What form of SIDO begins SID and retraces the path from D?","length":5,"r":90,"c":37},
+{"number":914,"direction":"across","clue":"Latin - Which five-letter form begins with the English word TAX and finishes with AT?","length":5,"r":90,"c":44},
+{"number":915,"direction":"down","clue":"Finnish - Which form of AAVA, an open expanse, adds one more A at the end?","length":5,"r":90,"c":45},
+{"number":916,"direction":"down","clue":"Finnish - Which plural of TOTO has three Ts alternating with two Os?","length":5,"r":90,"c":53},
+{"number":917,"direction":"across","clue":"Which son of Jether is listed immediately after Pispah? (1 Chronicles 7:38, NIV)","length":3,"r":90,"c":57},
+{"number":918,"direction":"across","clue":"Which surname has the first letter of YES in the centre of RE and ER?","length":5,"r":90,"c":66},
+{"number":919,"direction":"down","clue":"What five letters put the Old Testament name Ara between two Ys?","length":5,"r":90,"c":68},
+{"number":920,"direction":"across","clue":"Spanish - What four-letter form doubles the S in OSO, the word for bear?","length":4,"r":90,"c":81},
+{"number":921,"direction":"across","clue":"What can detect an aircraft by bouncing radio waves off it?","length":5,"r":91,"c":21},
+{"number":922,"direction":"down","clue":"Portuguese - Which word describes something tiny and begins with MIR?","length":5,"r":91,"c":42},
+{"number":923,"direction":"down","clue":"Which family name starts with SOTO and ends with the same letter it began with?","length":5,"r":91,"c":50},
+{"number":924,"direction":"across","clue":"Which five letters begin 'no yonder hill' when the first space disappears?","length":5,"r":91,"c":52},
+{"number":925,"direction":"across","clue":"What five-letter brand name places the name Ana between two Xs?","length":5,"r":91,"c":61},
+{"number":926,"direction":"across","clue":"Hungarian - Which word for hands has Z between KE and its reverse?","length":5,"r":91,"c":72},
+{"number":927,"direction":"across","clue":"Which quiet chuckle uses an E between two breaths of H?","length":3,"r":91,"c":86},
+{"number":928,"direction":"across","clue":"French - What past-tense form of AXER places the Roman numeral ten between two As?","length":3,"r":92,"c":26},
+{"number":929,"direction":"across","clue":"What Polish word beginning with PO names the great flood that lifted Noah's ark? (Genesis 7:17, NIV)","length":5,"r":92,"c":30},
+{"number":930,"direction":"down","clue":"What short name for an Egyptian pharaoh is also a sound of mild disapproval?","length":3,"r":92,"c":32},
+{"number":931,"direction":"across","clue":"Italian - Which four-letter word means hymns, with a double N in the middle?","length":4,"r":92,"c":39},
+{"number":932,"direction":"across","clue":"Spanish - What three-letter word names the part of the body you see with?","length":3,"r":92,"c":48},
+{"number":933,"direction":"across","clue":"Which old form of \"none\" has an E between two Ns?","length":3,"r":92,"c":58},
+{"number":934,"direction":"down","clue":"What are the initials of \"Every prayer echoes\"?","length":3,"r":92,"c":59},
+{"number":935,"direction":"across","clue":"Finnish - Which five letters begin with OI, turn at V for victory and end with IO?","length":5,"r":93,"c":34},
+{"number":936,"direction":"across","clue":"Spanish - Which word for skimming a surface has S between RA and AR?","length":5,"r":93,"c":42},
+{"number":937,"direction":"across","clue":"Finnish - What plural of TOUKO drops the K and adds a final T?","length":5,"r":93,"c":50},
+{"number":938,"direction":"across","clue":"Spanish - What plural command from DATAR tells a group to put a date on something?","length":5,"r":93,"c":65},
+{"number":939,"direction":"across","clue":"Italian - Which boy's name surrounds a double D with two Os?","length":4,"r":94,"c":47},
+{"number":939,"direction":"down","clue":"What delighted cry of discovery begins and ends with O, with H between?","length":3,"r":94,"c":47},
+{"number":940,"direction":"across","clue":"Italian - Which three-letter form has the first two vowels of the word LEONE, then repeats the first one?","length":3,"r":94,"c":59},
+{"number":941,"direction":"across","clue":"Hungarian - What word means \"I wash it\" and has S between MO and OM?","length":5,"r":95,"c":38},
+{"number":942,"direction":"down","clue":"Latin - Which word for \"his own\" or \"its own\" has U twice between two Ss?","length":4,"r":95,"c":40},
+{"number":943,"direction":"across","clue":"What are the initials of \"One in obedience\"?","length":3,"r":96,"c":47},
+{"number":944,"direction":"down","clue":"Which letters occupy positions three to five in PHILIPPIANS?","length":3,"r":96,"c":48},
+{"number":945,"direction":"down","clue":"Which Spanish animal word means bear?","length":3,"r":97,"c":43},
+{"number":946,"direction":"across","clue":"Finnish - Which old word for autumn has two Ys between two Ss?","length":4,"r":98,"c":40},
+{"number":947,"direction":"across","clue":"Which short form of Lillian also begins the word LILY?","length":3,"r":98,"c":47}
+];
+const solutionRows = [
+"##########################################POP#######################################################",
+"###########################################V###H####################################################",
+"#########################################OCO#O#U###J################################################",
+"####################################R####K###D#HOH#E################################################",
+"##################################M#U#TAMAT#SOS##AJJA###############################################",
+"##################################OOROO##K##Y##D#H##Z#########C#####################################",
+"##################I##S#U##N#####MYM###GOLOG#TERET#ZUZ#C#K####TAKAT########OBO#######################",
+"################DAD##I#DAGAD##########O###A#Y##K#U##AGAGA##A##A##U##X######E#SACAS##################",
+"##############EBE#IMMI#U##Z#U#####TARAT#SUDUS#NENNEN##P#TELET#C##RETER##KEPEK###L####I##M###########",
+"################D##U#S####ADADA#V##G######A####D#U####AFA##R###UHU##R#S##N#B#REGER###RAJAR##########",
+"#######B###K##R##AMMA#NISIN#U#C#Y##G####LEGEL####N##K#C#K##E##D##T#REXER#O####S#L####I##R###########",
+"#######O###ALLA#S#U##R##K####VAAV#NAYAN#A#####R#MUTTUM####NAPPAN##D#X#B##N#S##O#A#####S#A###########",
+"#######BUB#P##YEHEY##E#MOSSOM#C######L#OPO#MAYAM####Y#N#A#####L#OYO###B#NEUEN#S##S###MEEM###########",
+"#########E#ADDA#A#U##F##K###I#A#R#SUYUS#A#####M#IZI#U#OLLO#SARAS##DEGGED###J#MESSEM#L#D#############",
+"#######KILIK##R#H#MESEM#SIMIS###E#U##L##LOZOL#M###RAKAR#A#S#J#D##N#R##S#TEMET##A#S#NENEN############",
+"#######A#E##T###S##E#R####U#I#A#R#TAHAT##W#S##A###O###O##NUPUN##REDDER###B#S#SEPES##M#S#L#T#########",
+"#######Z#B#YOYOY##ITI##T##Z#M#R#E#U###Y#RODADOR#H#R#SINIS#M#J####M#R##MINIM#A##A#EFFE###AQA#########",
+"#####GAAG###R####M#E##TUBBUT##A#ROSOR#Y##C#T#S##AMIMA####IMAAMI#NEIEN####B#SULUS#S##LAHAL#T#########",
+"#######K#KODOK##NETEN##N##M###R##T##A#T#SOMAMOS#T###R#H###U##U#D#N##A#SEGES#T#####S##R#R############",
+"#########E##T##M#D##ININI###STAKATS#F####W#S#S##T#NARRAN##SOOLOOS#TUTUT###I#U##KAYAK#C#DID##########",
+"#########B#M##DEFED#M##U###S#I###O##A#R#MONONOM#ADA#A#R##S###L#O#T##A#ACCOCCA##O##M##RIR##I#########",
+"######EGGE#A###T#M#TIBIT##KATUTAK#MARRAM##A#####H#A#SERERES#MURDRUM#N#V###I##K#N#AMOMA#ANONA########",
+"######H##KELEK#T####N#S##T#I#K###E#N##G##MUTATUM##V###A##F###M###L###SAFFAS#KOROK#A#O#####A#U#######",
+"######E####A#APEPA#R##K##A#R#U#MENNEM#GUG#R###L##HALLAH##F#E#####L#N##T####U#L#K##SUCCUS##NYYN######",
+"#######MUCUM#V#M#L#AIRIA#ICIPICI#E#E##A##SUMIMUS##A#####REINIER#SUMEMUS##SOCCOS##E##O##IZZI#U#######",
+"#######A#####A###A#T##K##A#A#T#R###N#ARRA#A####E#ENNINNE#S#I#####T#I#####I#U#K##MULUM##R#A##########",
+"#######D###ZAKAZ#L#T##SOTTOS##HADEDAH####SNEDDENS##A#######M##S#S##TERERET#######E###RAIAR###O######",
+"######SAIAS#####SAHAS#I#A######R#M####M##O#I#E#O#DEIFIED#O#ISKIAIKSI###A#T#DEPPED#N#M##S#A#NON######",
+"#######M##O####I###R###EPPE#EMMIIMME#SAS#M#R#V#N###S##M##B#N##R#C##E#O#C#I#A####ELELE#I##Z#A#O######",
+"######A###NEFFEN########P#N####M#I#L##L#REDIVIDER##A#EMIRIME#KINIKINIK#E#SOLLOS#V#B#LAVAL#IBI#######",
+"######N###O####I#W#####QAANAAQ###MAEREAM#T#E#V#S###S##A##B##S#M#L####O#C###L##OMO#E#L#I##A#A##G#####",
+"######ABA#STOTS#DANAD#S#T#A####U#M#D##Y##E##MEM##OKINENIKO#MUNIMINUM##SARARAS#O#V#N#E##NEWEN##O#####",
+"#####A##P##E#####T##ETTE#SNOBONS#E#EMMAAMME##D##T##A##A#I###I#R#C####O#R#B#D##H#E##AMAMA#A##GAG#####",
+"#####B#BILIB#N##RALAR#A#U#N##K#U###L##L##O####MAANDNAAM#K###L#IMI#I##K##BAB#DIOID##V###D####O#######",
+"#####A##P##E#Y###W##ETTETTE##S#####ESSAYASSE#E##T#####M##SELLES#SAWBWAS##L####O###GIG##A#MONOM######",
+"#####BATAB#TEPET##DUD#S#U##SHADDAHS###M#U#U##MEETSYSTEEM##M#I##C##I##N###L#ISISI###V#R#N#A##G#######",
+"#####A#######Y#########E#M#Y#K##C##ATA##T#M##M##A###E###E#M#U##I####MACACAM#N#####SADAS#ENNE########",
+"##########U##NYLYN#NAGAN#AITIA#TUUT#I###I#E#DETARTRATED#T#A#STANNATS#K#V#B#MATTAM#A##M#T#N##T#######",
+"#######SUBUS#####U##R##N#P#Y#S##R##DROOMOORD##I#R##U####ESSE###E#R###O#I#A##R#I#U#L##APUPA#HIH######",
+"#######Y##T#TERRET##A#TIPPIT#K#URU##I###I#E#APINASSANIPA##S#BURGGRUB###O##O#A#I#RELLER#K#M##P#######",
+"#####Z#L##T##N#O#U##A##I#A#Y#O##U#MATAMATAM###T#T###E###DAAD###E#A##A#NIISIIN#P#U#A####U####IYI#####",
+"###UJU#Y##U##Y#D#NAARAAN#M#S##CUC##L##A#U#U#####T###P#K###M#NEEN#W##R##V##D#S#I#MASAM##TURRUT#C#####",
+"###G#L#S#NUKUN#O##P#A##N##S#E###ALLAKALLA#SAIPPUAKAUPPIAS#M##N#I#ATTETTA##I###I####V#T########IGI###",
+"###UNU###I#A#E#ROROR###ELLILLE#A###A##A##T#P#A##T#N#E#N##RECONOCER##N#O#R#OTTETTO#SERES#AKKA########",
+"#####ZILIZ#J######K#S#####T#E#LEMMEL##J##A#IRRI###NENONEN####A###R#RECOCER###J#####V#X##I##J###P####",
+"#######E#ITATI##T#O#ELLE##I####A###A#NABABAN#T#ABBA###I##TAVATTAVAT#R#T#V####ETATE#AFEEFA##AMA#A####",
+"#######L#N#K#K#REPPER###ROTATOR#M###S#L##E#A#E#H####N#K#A#P##T####AYA##NINNIN###A#F##T##I#Y##PIP####",
+"##VOV#P#T####I##E#A#R#A#O#I#I###O#P#U#A##B#L#R#ASA#AILIHPHILIA##M#V##A##V###E#SILLIS###CARAC#A######",
+"###R##ORERO###D#V##REVVER#S#I#AJOJA#B#M#RALLAR##E#L#N#N#I#N##N##E#U##B##ESTUTSE#L#N###C###T#D#MASSAM",
+"###R##L#T##S#NEVEN##S#A####AVA##R#R#I####T#A#E#TENET##NANNAN#N##ROTAVATOR###T#N#A#N#AFOFA#ARORA#####",
+"###OKKO#TEHET#W#E####STAATS#I#N#D#ACCA#####N#T##S#V###I#A#T##E##E#T##T#####TENNET#I#A#N#I#Y#B#N#M###",
+"####E#P#E##C##E#T##H##T##I##I#I#D#P#I#E#A#TIRRIT##EYE#K#A#T#I#E#C#U##A######N#E###F#P#ONNO##ORARO#O#",
+"##EGE###T#DEBED###TASSAT#REITTIER#A#B#NIIN#P#A####L#V##ENNASSANNE#V##T####E##ESE#T##A#C#I#F#D#M#W#F#",
+"ZIZ#KAAK###S#######J##V##I####T#O#R#U#N#B##APPOPPA#DEED#I#N#I#N#R#AIRARIA#N#####AILIA##CAYAC#S##OXO#",
+"##E#####N#J##SEMES#J#TARTRAT##T#OKAISIAKO#######U####W##P#IPI#A#E#T##B##J#N#MAM##N########F#MUMUM###",
+"#####Y##ALILA##O###AIA###I####I#M#P###N#H#RELIEFPFEILER#A#P#S#L#M##ABARRABA#E#ANUNA####ZEZ###M#T####",
+"####MATAM#J#N##R#S#H#AJATTAJA#I#######A#P##I######M#######A#ILLI##A#####B#A#E#X##I##S###R#A##U#T####",
+"#####Q##A###A#KOYOK##T####N###NIKAMAKIN#H##EMMATTAMME##M#R#D##A###T###S#A#NAN#I##TANAT#VELEV#S#U####",
+"###WAAW#NALAN##M#L#####SIRIRIS#A#C#B##N#O#########A####U#O#E##N#OREJERO#J#N#E#X#M###B#####N#########",
+"#####Y####A#A#R##E#G#N####L###HAGIGAH#EIBOHPHOBIE#LAGERREGAL##N#N#L###P#AREPERA#I###B#NEKKEN########",
+"######FINIF##LEHEL#L#YAY##I##I#I#D#N####I#########L##F#A#O#E##EPOPE#SAAS#E##M#MIMIM#A###O#A#########",
+"########A#A###N##O#E#N##SANNAS###I#ASSA#APINANANIPA#RETTER#V####R#T#E#P#VIV####F##A#SEBES##K########",
+"######K#H#LETTEL#SUNUNUS##A##K#O#C#B#A########P###M#E##A###E#M##AZA#T#O##F#S#IXI#OLO####OBBO#P#W####",
+"#####SAVAS##A#R#T##E#Y#E#S#STUTS#AVALLAVA##SIMILLIMIS##RECOLLOCER###E#SARIRAS###S#L#KAHAK##O#EKE####",
+"######B#N#R#L##LAWAL#NOTTON##K#S#####I##L#R###N#A#E#S##U###E#M##O#E#T####E#C##S#E#A#U####POKOP#W####",
+"####NAAN#SAKAS##G##G###T#M#I#SEESEES#L##L#A###A#K###A##MADIDAM#SNELLENS##R#C#ITTI#MOLOM#############",
+"####O#K###P#T###G#V##SAETEAS#I#S##R##A#KINIKKINIK#NASAN######O##O#L#S#U####A##E#T###U#U#SAMAS#######",
+"####O#####P##R#SAYAS###S#M#S###SEMEMES##L#T###I#A#E#S#I###G##M####A###S#M#ISKOKSI###K#R###E#U#######",
+"#HANNAH##QAQQAQ#T#V#S####OBARABO##X#####L#I#H#P#L#J#EVITATIVE##NIILIIN##A#####E#E##T##RER#X#R#######",
+"###U######R##T#M#Y#SENINES#S######E#E##MAHAMAHAM##E#R#N#C#R#######L##A##TAEDEAT#SELES#U#O#E#U#######",
+"###N#######IMAMI#O##R##I###S####SOROROS###R#L###T#N###I#A#I##REPAPER#A##U###R#S####J##MUTUM#S#######",
+"#######R#####R#YEY#KAKAK#INIMINI##E#E#T####MARARAM##GNIHING#####P####M##T#PEEP###O#E####O###########",
+"######REBER####I##R#R##O####I#E##R##G#ERRE##L###V##S##N#A##SOLALOS##TAJJAT##P###STETS#VARAV#########",
+"#######P#N#MUDUM#DEVED#K#TILLIT#JAJ#G#G###NAAKKAAN#I####C##U##C#C####A##M##METEM#O##I####Z##########",
+"#####S#E#EAE####R#D#S##I##N#L#O##S#MEREREM##H#U#A##SARPRAS#P##I#O#RENNER#V##R##E##JARAJ#CUUC########",
+"#####U#R#N#N#S##E#E###INGIGNI#T##S##R#T#R##M##L#V###P#A##I#PULLUP###E#R#KEDDEK#R#T##R####Z#E########",
+"#####P###EMEME#NIRRIN#####E#M#EMMAMME#SUURUUS#L#ABAJABA#UCCU##I#ATSOSTA##V#####E#E#DIXID#A#C########",
+"#####U#U###M#N##E####T#S##G###N##R######T##R##U#T#D#J#P##C#S#ECE#E##S#D#A#L##TUMUT##S##E############",
+"#####SOMOS##RELER###NATOTAN##T####O#HUHHUH#O##K###A#A##T#I##B#A##V##E#ADAMADA####E#####NEDEN########",
+"#######U#A###S#C#K###J#C##IYIYI#K#P#####R##R#S###OGOPOGO#SILIS##RENTNER#D#P##TYPYT#NEKEN############",
+"#########F#M###C#ARURA#O#C###T#PIIP#KELLEK#ULULU##A#A##L####B##S#T#O##E#A#P##A#######U#E##N#########",
+"########SAJAS##E#C###T#SHIHS#Y##K#O#E####A#M#C##K#D##I#LEBEL#LAAL##K#S#QAJAQ#V##N##TOT#DELED########",
+"#########S#G#M##HAYAH####V###TIKIT##N##K#W###U#SUMAMUS#O##B####N###O#A####L#TARRAT#A#U####G#########",
+"########R##AJAJA#K#V###KAIAK####K#EME##A#A#ISSI#K####I#TEBBET##A#SITIS##Q##S#T##P##MAKAM#GEG########",
+"#######MELEM#I#P###A###U#C#ORURO####KENNEK#####TUMMUT#N###E#ISOSI####SABAS#E###MAMAM######N#########",
+"########S#D#NANAN#MAMMAM###B####SOOS###A########K#I#A#OWO###L###U####A##Z##M##K#N##A##T#############",
+"########E#A##M#P#C#V#E#U###OKAAKO#G##SOKOS#ATTA###LYSYL##RIDIR##SORROS#MACAM#WAW###TYLYT#S##########",
+"########R#D#J##APOPA#I#KEREK##B#S#OUO####O##I##N##I#A#O#####T###S#A###R#Q##E##R#WOW###K#SES#########",
+"#########REVER###L###E###E###SOLOS##RECCER##G#MAXAM#T#NOCON###W#UUPUU#A##L#SALAS#C#YLLY##T##########",
+"#########A##E##FOOF##MAQAM##T#B#S###O####O##I##V#######O##U#IDADI#A###AEAEA###K##C#A##TEGET#########",
+"#########R##J####C####G##E#YAPAY#AKA#SAGAS##TAXAT####T#K#ARA##K###REYER##P#######OSSO##D#S##########",
+"#####################RADAR##P#####O##I####M##A#N##S#NOYON#U##XANAX##A###KEZEK######A##HEH###########",
+"##########################AXA#POTOP##D#INNI##V##OJO##T#O##NEN#W#####R####L#########Y################",
+"############################T###U#OIVIO###RASAR###TOUOT####P#####DATAD##############################",
+"################################T#K##S####I##A#ODDO##T#####EOE######Y###############################",
+"######################################MOSOM####H##S#################################################",
+"########################################U######OIO##################################################",
+"########################################U##O####L###################################################",
+"########################################SYYS###LIL##################################################",
+"###########################################O########################################################"
+];
+const byId = id => document.getElementById(id);
+const grid = byId('grid'), playWindow = byId('playWindow'), cluePane = byId('cluePane');
+const progress = byId('progress'), statusLine = byId('status'), saveNotice = byId('saveNotice');
+const section = byId('solutionSection'), solutionGrid = byId('solutionGrid');
+const solutionWindow = byId('solutionWindow'), toggle = byId('solutionToggle'), hide = byId('hideSolution');
+const W = solutionRows[0].length, H = solutionRows.length, key = (r,c) => r*W+c;
+const pattern = solutionRows.map(s => s.replace(/[A-Z]/g,'_'));
+const storageKey = 'lonewolf-bible-crossword-episode-007-100x100-palindromes-v1';
+const cells = [], inputs = [], numbers = [], members = [], words = new Map();
+const saved = Object.create(null);
+let selected = null, current = -1, filled = 0, total = 0, built = false, last = null;
+let storageOK = true;
+function storageError() {
+  storageOK = false;
+  saveNotice.hidden = true;
+  statusLine.classList.add('problem');
+  statusLine.textContent = 'This browser could not save progress. Keep this page open to continue playing.';
+}
+try {
+  const stored = JSON.parse(localStorage.getItem(storageKey) || 'null');
+  if(stored && stored.letters && typeof stored.letters === 'object'){
+    for(const [pos,letter] of Object.entries(stored.letters)){
+      if(/^(0|[1-9]\d{0,3})$/.test(pos) && typeof letter === 'string' && /^[A-Z]$/.test(letter)
+        && pattern[Math.floor(pos/W)]?.[pos%W]==='_') saved[pos] = letter;
+    }
+    last = stored.place;
+  }
+} catch(err) { storageError(); }
+
+for(const e of entries){
+  e.id = e.direction+e.number;
+  e.cells = Array.from({length:e.length},(_,n)=>key(e.r+(e.direction==='down'?n:0),e.c+(e.direction==='across'?n:0)));
+  numbers[e.cells[0]]=e.number;
+  words.set(e.id,e);
+  for(const k of e.cells) (members[k] ||= []).push(e);
+}
+
+function makeGrid(solved){
+  const fragment=document.createDocumentFragment();
+  for(let r=0;r<H;r++){
+    for(let c=0;c<W;c++){
+      const k=key(r,c), div=document.createElement('div');
+      div.className='cell';
+      if(pattern[r][c]==='#'){
+        div.classList.add('block');
+        div.setAttribute('aria-hidden','true');
+      }else{
+        if(numbers[k]){
+          const num=document.createElement('span');
+          num.className='num';
+          num.textContent=numbers[k];
+          num.setAttribute('aria-hidden','true');
+          div.appendChild(num);
+        }
+        if(solved){
+          div.appendChild(document.createTextNode(solutionRows[r][c]));
+        }else{
+          const inp=document.createElement('input');
+          inp.type='text';
+          inp.maxLength=1;
+          inp.autocomplete='off';
+          inp.autocapitalize='characters';
+          inp.setAttribute('autocorrect','off');
+          inp.spellcheck=false;
+          inp.tabIndex=-1;
+          inp.setAttribute('aria-label','Row '+(r+1)+' column '+(c+1));
+          inp.dataset.pos=k;
+          inp.value=saved[k]||'';
+          if(inp.value) filled++;
+          total++;
+          inputs[k]=inp;
+          cells[k]=div;
+          div.appendChild(inp);
+        }
+      }
+      fragment.appendChild(div);
+    }
+  }
+  (solved?solutionGrid:grid).appendChild(fragment);
+}
+
+function updateProgress(){
+  progress.textContent=filled.toLocaleString('en-CA')+' of '+total.toLocaleString('en-CA')+' letters entered';
+}
+function persist(clear=false){
+  updateProgress();
+  try{
+    if(clear) localStorage.removeItem(storageKey);
+    else localStorage.setItem(storageKey,JSON.stringify({letters:saved,place:{id:selected.id,pos:current}}));
+    storageOK=true;
+    saveNotice.hidden=false;
+    statusLine.classList.remove('problem');
+    const message=clear?'Your answers have been cleared.':'Progress saved on this device.';
+    if(statusLine.textContent!==message) statusLine.textContent=message;
+  }catch(err){storageError();}
+}
+
+function showClue(e){
+  const b=e.button, group=b.parentElement.parentElement;
+  const top=group.offsetTop + b.offsetTop, stick=group.firstElementChild.offsetHeight;
+  const usable=cluePane.clientHeight;
+  if(top-cluePane.scrollTop<stick || top+b.offsetHeight>cluePane.scrollTop+usable){
+    cluePane.scrollTop=(b===b.parentElement.firstElementChild)?group.offsetTop:
+      top-stick-Math.max(0,(usable-stick-b.offsetHeight)/2);
+  }
+}
+function positionGrid(container,e,k,centre){
+  const step=cells[k].offsetWidth+1;
+  function offset(axis,sub,extent){
+    const low=sub(e.cells[0])*step+1, high=(sub(e.cells.at(-1))+1)*step;
+    const p=sub(k)*step+1, q=p+step-1;
+    const fits=high-low+8<=extent;
+    const left=fits?low:p, right=fits?high:q;
+    if(centre || left<axis+2 || right>axis+extent-2){
+      return Math.max(0,Math.round((left+right-extent)/2));
+    }
+    return axis;
+  }
+  const x=offset(container.scrollLeft,n=>n%W,container.clientWidth);
+  const y=offset(container.scrollTop,n=>Math.floor(n/W),container.clientHeight);
+  if(x!==container.scrollLeft) container.scrollLeft=x;
+  if(y!==container.scrollTop) container.scrollTop=y;
+}
+function showField(){
+  const view=window.visualViewport;
+  const top=view?.offsetTop||0, h=view?.height||window.innerHeight;
+  const box=cells[current].getBoundingClientRect();
+  if(box.top<top+3 || box.bottom>top+h-3){
+    window.scrollBy(0,box.top+box.height/2-top-h/2);
+  }
+}
+function choose(e,k,focus=true,centre=false){
+  if(!e || !e.cells.includes(k))return;
+  const changed=selected!==e;
+  if(current!==k && current>=0){
+    cells[current].classList.remove('selected');
+    inputs[current].tabIndex=-1;
+    inputs[current].removeAttribute('aria-describedby');
+  }
+  if(changed){
+    if(selected){
+      selected.button.classList.remove('active');
+      selected.button.removeAttribute('aria-current');
+      for(const x of selected.cells) cells[x].classList.remove('active');
+    }
+    selected=e;
+    e.button.classList.add('active');
+    e.button.setAttribute('aria-current','true');
+    for(const x of e.cells) cells[x].classList.add('active');
+  }
+  current=k;
+  const inp=inputs[k];
+  inp.tabIndex=0;
+  inp.setAttribute('aria-describedby',e.button.id);
+  if(focus || document.activeElement===inp)cells[k].classList.add('selected');
+  if(changed || centre) showClue(e);
+  positionGrid(playWindow,e,k,centre);
+  if(focus){
+    if(document.activeElement!==inp)inp.focus({preventScroll:true});
+    inp.select();
+    showField();
+  }
+}
+function selectEntry(e){
+  const k=e.cells.find(p=>!saved[p])??e.cells[0];
+  choose(e,k,true,true);
+}
+function selectCell(k,preferred){
+  const opts=members[k];
+  if(!opts)return;
+  const next=opts.includes(selected)?selected:opts.find(e=>e.direction===preferred)||
+    opts.find(e=>e.direction==='across')||opts[0];
+  choose(next,k);
+}
+function toggleDirection(){
+  const k=members[current].length===2?current:selected.cells.find(p=>members[p].length===2);
+  if(k===undefined)return;
+  const other=members[k].find(e=>e!==selected);
+  if(other) choose(other,k,true,true);
+}
+function advance(delta){
+  const next=selected.cells[selected.cells.indexOf(current)+delta];
+  if(next!==undefined) choose(selected,next);
+}
+function setLetter(k,ch){
+  const old=saved[k]||'';
+  inputs[k].value=ch;
+  if(old===ch) return;
+  filled+=Number(!!ch)-Number(!!old);
+  if(ch) saved[k]=ch;
+  else delete saved[k];
+}
+function writeLetters(text){
+  const chars=String(text).toUpperCase().replace(/[^A-Z]/g,'');
+  if(!chars){inputs[current].value=saved[current]||'';return;}
+  let i=selected.cells.indexOf(current);
+  for(const ch of chars){
+    if(i>=selected.length)break;
+    setLetter(selected.cells[i++],ch);
+  }
+  choose(selected,selected.cells[Math.min(i,selected.length-1)]);
+  persist();
+}
+
+makeGrid(false);
+for(const dir of ['across','down']){
+  const fragment=document.createDocumentFragment();
+  for(const e of entries){
+    if(e.direction!==dir)continue;
+    const b=document.createElement('button'), num=document.createElement('strong');
+    b.type='button';
+    b.id='clue-'+e.id;
+    b.dataset.id=e.id;
+    b.setAttribute('aria-label',e.number+' '+(dir==='across'?'Across':'Down')+'. '+e.clue+' ('+e.length+')');
+    num.textContent=e.number+'. ';
+    b.append(num,document.createTextNode(e.clue+' ('+e.length+')'));
+    b.addEventListener('click',()=>selectEntry(e));
+    e.button=b;
+    fragment.appendChild(b);
+  }
+  byId(dir).appendChild(fragment);
+}
+for(const jump of document.querySelectorAll('.jump')){
+  jump.addEventListener('click',()=>{
+    const target=byId(jump.dataset.go);
+    cluePane.scrollTop=target.parentElement.offsetTop;
+    target.firstElementChild.focus({preventScroll:true});
+  });
+}
+
+grid.addEventListener('focusin',event=>{
+  const k=Number(event.target.dataset.pos);
+  if(!inputs[k])return;
+  if(current!==k)selectCell(k);
+  else{
+    cells[k].classList.add('selected');
+    showClue(selected);
+    event.target.select();
+  }
+});
+grid.addEventListener('click',event=>{
+  const k=Number(event.target.dataset.pos);
+  if(!inputs[k])return;
+  if(current!==k)selectCell(k);
+  else{
+    event.target.select();
+    showClue(selected);
+  }
+});
+grid.addEventListener('keydown',event=>{
+  if(event.ctrlKey || event.altKey || event.metaKey || event.isComposing)return;
+  const letter=event.key;
+  if(/^[A-Za-z]$/.test(letter)){
+    event.preventDefault();
+    writeLetters(letter);
+  }else if(letter==='Backspace'||letter==='Delete'){
+    event.preventDefault();
+    if(letter==='Backspace'&&!saved[current])advance(-1);
+    setLetter(current,'');
+    persist();
+  }else if(letter===' '||letter==='Enter'){
+    event.preventDefault();
+    toggleDirection();
+  }else if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(letter)){
+    event.preventDefault();
+    let r=Math.floor(current/W), c=current%W;
+    const dr=letter==='ArrowUp'?-1:letter==='ArrowDown'?1:0;
+    const dc=letter==='ArrowLeft'?-1:letter==='ArrowRight'?1:0;
+    while(true){
+      r+=dr; c+=dc;
+      if(r<0||r>=H||c<0||c>=W)break;
+      if(inputs[key(r,c)]){selectCell(key(r,c),dr?'down':'across');break;}
+    }
+  }
+});
+grid.addEventListener('paste',event=>{
+  if(!event.clipboardData)return;
+  event.preventDefault();
+  writeLetters(event.clipboardData.getData('text/plain'));
+});
+grid.addEventListener('beforeinput',event=>{
+  if(!event.cancelable||event.isComposing)return;
+  if((event.inputType==='insertText'||event.inputType==='insertReplacementText')&&event.data){
+    event.preventDefault();
+    writeLetters(event.data);
+  }else if(event.inputType==='deleteContentBackward'||event.inputType==='deleteContentForward'){
+    event.preventDefault();
+    if(event.inputType==='deleteContentBackward'&&!saved[current])advance(-1);
+    setLetter(current,'');
+    persist();
+  }
+});
+grid.addEventListener('input',event=>{
+  if(event.isComposing)return;
+  const val=event.target.value,k=Number(event.target.dataset.pos);
+  if(k!==current)selectCell(k);
+  if(!val){setLetter(k,'');persist();}
+  else writeLetters(val);
+});
+byId('toggle').addEventListener('click',toggleDirection);
+byId('clear').addEventListener('click',()=>{
+  if(!window.confirm('Clear all your entered letters?'))return;
+  for(const k of Object.keys(saved))setLetter(Number(k),'');
+  cells[current].classList.remove('selected');
+  choose(entries[0],entries[0].cells[0],false,true);
+  persist(true);
+});
+
+function setSolutionVisible(visible){
+  solutionGrid.classList.remove('revealing');
+  if(visible&&!built){makeGrid(true);built=true;}
+  section.hidden=!visible;
+  toggle.textContent=visible?'Hide solved puzzle':'Show solved puzzle';
+  toggle.setAttribute('aria-expanded',String(visible));
+  const behavior=matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth';
+  if(visible){
+    positionGrid(solutionWindow,selected,current,true);
+    void solutionGrid.offsetWidth;
+    solutionGrid.classList.add('revealing');
+    solutionWindow.focus({preventScroll:true});
+    section.scrollIntoView({behavior,block:'start'});
+  }else{
+    toggle.focus({preventScroll:true});
+    playWindow.scrollIntoView({behavior,block:'center'});
+  }
+}
+toggle.addEventListener('click',()=>setSolutionVisible(section.hidden));
+hide.addEventListener('click',()=>setSolutionVisible(false));
+
+const startWord=words.get(last?.id)||entries[0];
+const startPos=startWord.cells.includes(last?.pos)?last.pos:startWord.cells[0];
+choose(startWord,startPos,false,true);
+updateProgress();
+if(last && filled && storageOK)statusLine.textContent='Progress restored on this device.';
+let resizeFrame;
+function alignPuzzle(){
+  cancelAnimationFrame(resizeFrame);
+  resizeFrame=requestAnimationFrame(()=>{
+    positionGrid(playWindow,selected,current,false);
+    showClue(selected);
+    if(!section.hidden)positionGrid(solutionWindow,selected,current,false);
+    if(document.activeElement===inputs[current])showField();
+  });
+}
+window.addEventListener('resize',alignPuzzle);
+if(window.visualViewport)window.visualViewport.addEventListener('resize',alignPuzzle);
+
+</script>
+</body>
+</html>
