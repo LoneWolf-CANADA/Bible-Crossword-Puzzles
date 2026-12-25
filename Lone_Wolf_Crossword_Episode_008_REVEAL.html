@@ -1,0 +1,1818 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🎵 Lone Wolf - 1,070 CHILDREN’S NAMES (🧩 Crossword Puzzle #8) V1.0</title>
+<meta name="theme-color" content="#101521">
+<meta name="description" content="Lone Wolf Crossword Puzzle 8. Solve 1,070 children’s names in 10,000 squares: girls Across and boys Down.">
+<style>*{box-sizing:border-box}
+body{margin:0;background:#101521;color:#f3f6fa;font-family:Arial,Helvetica,sans-serif}
+header{text-align:center;padding:20px 12px 10px}
+h1{font-size:clamp(22px,3vw,34px);margin:0 0 12px}
+.subtitle{font-size:17px;margin:6px}
+.episode{color:#ff4141;font-weight:900}
+.wrap{max-width:1500px;margin:auto;padding:10px 14px 45px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,390px);gap:20px;align-items:start}
+.grid-wrap{overflow:auto;max-height:78vh;border:2px solid #68788c;border-radius:5px;background:#12151b}
+.grid{display:grid;grid-template-columns:repeat(100,var(--square));grid-template-rows:repeat(100,var(--square));gap:1px;padding:1px;width:max-content;background:#111}
+.cell{position:relative;background:#fff;color:#111}
+.cell.block{background:#12151b}
+.cell input{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;text-align:center;text-transform:uppercase;font-size:18px;font-weight:bold;color:#151a23;outline:0;padding:6px 0 0}
+.cell.active{background:#fce8a5}
+.cell.selected{background:#9cdbff}
+.cell .num{position:absolute;top:0;left:1px;font-size:11px;z-index:2;font-weight:bold;pointer-events:none}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.controls button{background:#26354b;color:white;border:1px solid #60758b;border-radius:7px;padding:10px 13px;cursor:pointer}
+.controls button:hover{background:#355574}
+.status{font-size:14px;color:#a9d8b0;min-height:20px}
+.clues{max-height:78vh;overflow:auto;background:#1a2535;padding:15px;border-radius:10px}
+.clues h2{font-size:18px;margin:7px 0 10px}
+.clues button{display:block;width:100%;text-align:left;border:0;background:transparent;color:#f1f4f9;padding:8px;border-radius:5px;cursor:pointer;line-height:1.35}
+.clues button:hover,.clues button.active{background:#36536e}
+.clues strong{color:#aee4ff}
+.note{color:#c2ccd9;font-size:14px;line-height:1.5}
+.save-notice{color:#ff4141;font-weight:900}
+@media(max-width:850px){.layout{grid-template-columns:1fr}
+.clues{max-height:480px}
+.grid-wrap{max-height:55vh}
+}
+.solution-button{color:#42e57d!important;font-weight:800!important;border-color:#42b76c!important}
+.solution-button:hover{background:#234f3a!important}
+.solution-section{margin-top:38px;padding-top:20px;border-top:2px solid #536479;scroll-margin-top:16px}
+.solution-section[hidden]{display:none}
+.solution-section h2{margin:0 0 10px;font-size:24px}
+.solution-grid-wrap{overflow:auto;max-height:80vh;border:2px solid #68788c;border-radius:5px;background:#12151b;margin:12px 0}
+.solution-grid .cell{display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:bold;padding-top:5px}
+.solution-grid .cell.block{background:#12151b}
+.solution-grid .num{font-size:8px}
+.solution-section>.solution-button{background:#26354b;border:1px solid #42b76c;border-radius:7px;padding:11px 17px;cursor:pointer;margin:8px 0 20px}
+@keyframes revealCrossword{0%{filter:blur(14px)}
+100%{filter:blur(0)}
+}
+.solution-grid.revealing{animation:revealCrossword 10s linear both}
+.progress{font-size:14px;color:#c2ccd9;margin-top:6px}
+.clues button{font-size:13px;padding:7px}
+.cell input:focus{background:#9cdbff}
+ .solution-grid .cell{font-size:22px}
+
+:root{--square:32px;--panel:clamp(345px,calc(100dvh - 275px),75vh)}
+
+body{font-variant-numeric:tabular-nums}
+
+h1{display:flex;align-items:center;justify-content:center;gap:.4em}
+
+.cross{position:relative;flex:none;display:inline-block;width:1.04em;height:1.04em;border-radius:.06em;background:#8964d5;border:1px solid #bba2fc;box-shadow:0 1px 3px #000a}
+
+.cross:after,.cross:before{content:"";display:block;position:absolute;background:#fff}
+
+.cross:before{height:69%;width:9%;left:45.5%;top:15%}
+
+.cross:after{height:9%;width:48%;left:26%;top:33%}
+
+.dot{font-size:.7em;vertical-align:.14em;margin:0 .35em}
+
+.grid-size{display:inline-block}
+
+.instruction{margin:16px 0 12px;line-height:1.45}
+
+.play,.clues{min-width:0}
+
+.grid-wrap,.clues{height:var(--panel);max-height:none}
+
+.grid-wrap,.solution-grid-wrap,.clues{scrollbar-color:#748297 #1a2330;overscroll-behavior-inline:contain;overflow-anchor:none}
+
+.grid-wrap,.solution-grid-wrap{position:relative;isolation:isolate}
+
+.grid{position:relative}
+
+.cell,input,.clues button{-webkit-tap-highlight-color:transparent}
+
+.cell input{border-radius:0;appearance:none;font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:1;padding:9px 0 0;caret-color:#25496a}
+
+.cell .num{font-variant-numeric:tabular-nums;font-size:10px;top:1px;left:2px;line-height:1;letter-spacing:-.2px}
+
+.cell input::selection{color:#151a23;background:transparent}
+
+.cell input:focus{box-shadow:inset 0 0 0 1px #2174a5}
+
+.controls button,.solution-button,.clues button{font:inherit}
+
+.controls button,.solution-button{font-size:14px}
+
+.controls button:focus-visible,.solution-button:focus-visible,.clues button:focus-visible,.solution-grid-wrap:focus-visible{outline:2px solid #aee4ff;outline-offset:1px}
+
+.controls{margin:12px 0}
+
+.status,.progress,.feedback .note{margin:5px 0;min-height:0;line-height:1.4}
+
+.status:empty{display:none}
+
+.status.problem{color:#ffc29d}
+
+.clues{padding:0 14px 12px;position:relative}
+
+.clue-group{position:relative}
+
+.clues h2{position:sticky;top:0;z-index:2;background:#1a2535;display:flex;justify-content:space-between;align-items:center;margin:0;padding:14px 0 9px}
+
+.clues button{font-size:14px;line-height:1.4;padding:8px 7px}
+
+.clues .jump{width:auto;font-size:13px;font-weight:normal;line-height:1.2;color:#aee4ff;padding:6px 8px}
+
+.clues button.active{background:#36536e}
+
+.clues button.active strong{color:#d6efff}
+
+.clues button:hover:not(.active){background:#2b4058}
+
+.clue-list button{scroll-margin:54px 0 5px}
+
+.solution-section h2 .check{color:#42e57d}
+
+.solution-section .note{font-size:15px}
+
+.solution-grid-wrap{height:min(78vh,calc(100dvh - 195px));max-height:none;min-height:260px}
+
+.solution-grid .cell{font-size:20px;padding-top:8px}
+
+.solution-grid .num{font-size:10px}
+
+@media(max-width:1090px) and (min-width:851px){
+ .layout{grid-template-columns:minmax(0,1fr) minmax(300px,34%);gap:14px}
+
+ .controls{gap:6px}
+
+ .controls button{padding:9px 10px;font-size:13px}
+
+}
+
+@media(max-height:800px) and (min-width:851px){
+ header{padding:14px 12px 6px}
+
+ h1{font-size:29px;margin-bottom:8px}
+
+ .instruction{margin:9px 0 5px;font-size:15px}
+
+ :root{--panel:clamp(300px,calc(100dvh - 235px),75vh)}
+
+}
+
+@media(max-width:850px){
+ :root{--square:34px}
+
+ header{padding:14px 10px 4px}
+
+ h1{font-size:clamp(18px,4.4vw,26px);gap:.32em;margin:0 0 8px}
+
+ .instruction{font-size:14px;margin:9px auto 6px}
+
+ .subtitle{font-size:15px;margin:4px;line-height:1.45}
+
+ .wrap{padding:6px 10px 26px}
+
+ .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+
+ .play{display:contents}
+
+ .grid-wrap{height:clamp(205px,40svh,450px);order:1}
+
+ .controls{order:2;display:flex;margin:0;gap:6px}
+
+ .controls button{font-size:13px;flex:1;padding:9px 5px;min-height:40px}
+
+ .clues{height:clamp(160px,27svh,340px);order:3;padding:0 10px 10px}
+
+ .clues h2{font-size:17px;padding:6px 0}
+
+ .feedback{order:4}
+
+ .feedback p{font-size:13px;margin:3px 0}
+
+ .solution-section{margin-top:22px;padding-top:13px}
+
+ .solution-section h2{font-size:20px}
+
+ .solution-grid-wrap{height:clamp(245px,70svh,700px)}
+
+ .solution-section .note{font-size:14px}
+
+}
+
+@media(max-width:570px){
+ .grid-size,.instruction span{display:block}
+
+ .grid-size .dot:first-child{display:none}
+
+ .instruction{font-size:13px;line-height:1.38}
+
+ .controls button{font-size:12px;line-height:1.3;padding:6px 4px;min-height:44px}
+
+ .subtitle{font-size:14px}
+
+ .status,.progress,.feedback .note{text-align:center}
+
+}
+
+@media(max-width:365px){
+ h1{font-size:16px}
+
+ .wrap{padding-inline:6px}
+
+ .controls button{font-size:11px}
+
+}
+
+@media(max-height:500px) and (max-width:850px){
+ .grid-wrap{height:46svh;min-height:140px}
+
+ .clues{height:38svh;min-height:130px}
+
+}
+
+
+</style>
+</head>
+<body>
+<header>
+<h1>
+<span class="cross" aria-hidden="true"></span><span>Lone Wolf - Crossword Puzzle</span>
+</h1>
+<p class="subtitle">
+<span class="episode">Episode # 008</span> <span class="dot">●</span> <b>1,070 CHILDREN’S NAMES</b><span class="grid-size"><span class="dot">●</span> 100 × 100 grid <span class="dot">●</span> 10,000 squares</span>
+</p>
+<p class="instruction">Tap a clue, then type your answer into the squares. <span>Girls’ names go Across. Boys’ names go Down.</span>
+</p>
+</header>
+<main class="wrap">
+<div class="layout">
+<section class="play" aria-label="Crossword">
+<div class="grid-wrap" id="playWindow">
+<div class="grid" id="grid" role="group" aria-label="Interactive crossword grid">
+</div>
+</div>
+<div class="controls" role="group" aria-label="Puzzle controls">
+<button id="toggle">Switch Across / Down</button>
+<button id="clear">Clear my answers</button>
+<button id="solutionToggle" class="solution-button" aria-expanded="false" aria-controls="solutionSection">Show solved puzzle</button>
+</div>
+<div class="feedback">
+<p class="progress" id="progress">0 of 4,796 letters entered</p>
+<p class="status" id="status" role="status">
+</p>
+<p class="note" id="saveNotice">
+<span class="save-notice">Your typed letters are saved automatically</span> <strong>on your current device</strong>.</p>
+</div>
+</section>
+<section class="clues" id="cluePane" aria-label="Crossword clues">
+<div class="clue-group">
+<h2 id="acrossTitle">Across - Girls <button type="button" class="jump" data-go="down">Down ↓</button>
+</h2>
+<div id="across" class="clue-list">
+</div>
+</div>
+<div class="clue-group">
+<h2 id="downTitle">Down - Boys <button type="button" class="jump" data-go="across">Across ↑</button>
+</h2>
+<div id="down" class="clue-list">
+</div>
+</div>
+</section>
+</div>
+<section id="solutionSection" class="solution-section" hidden>
+<h2>
+<span class="check" aria-hidden="true">✔</span> Solved puzzle - Episode # 008</h2>
+<p class="note">1,070 names <span class="dot">●</span> 517 Across (girls) <span class="dot">●</span> 553 Down (boys)</p>
+<div class="solution-grid-wrap" id="solutionWindow" tabindex="0" role="region" aria-label="Solved crossword">
+<div id="solutionGrid" class="grid solution-grid" aria-label="Completed crossword puzzle">
+</div>
+</div>
+<button id="hideSolution" class="solution-button">Hide solved puzzle</button>
+</section>
+</main>
+<script>
+"use strict";
+const entries = [
+{"number":1,"direction":"down","clue":"Boy: Keep M and H at the ends; reverse the middle letters ASNE.","length":6,"r":0,"c":0},
+{"number":2,"direction":"across","clue":"Girl: Read ANAJOB backwards.","length":6,"r":0,"c":10},
+{"number":2,"direction":"down","clue":"Boy: Read TRAB backwards.","length":4,"r":0,"c":10},
+{"number":3,"direction":"down","clue":"Boy: Rearrange A J N. Starts with J.","length":3,"r":0,"c":12},
+{"number":4,"direction":"down","clue":"Boy: Read ECAJ backwards.","length":4,"r":0,"c":17},
+{"number":5,"direction":"down","clue":"Boy: Read YRRAH backwards.","length":5,"r":0,"c":23},
+{"number":6,"direction":"across","clue":"Girl: Rearrange I A R A. Starts with A.","length":4,"r":0,"c":26},
+{"number":6,"direction":"down","clue":"Boy: Rearrange L O T A A N Y. Starts with A.","length":7,"r":0,"c":26},
+{"number":7,"direction":"across","clue":"Girl: Keep J and A at the ends; reverse the middle letters DA.","length":4,"r":0,"c":31},
+{"number":7,"direction":"down","clue":"Boy: Keep J and B at the ends; reverse the middle letters OKA.","length":5,"r":0,"c":31},
+{"number":8,"direction":"across","clue":"Girl: Rearrange N Z A I. Starts with Z.","length":4,"r":0,"c":39},
+{"number":8,"direction":"down","clue":"Boy: Read NYAZ backwards.","length":4,"r":0,"c":39},
+{"number":9,"direction":"down","clue":"Boy: Rearrange O M N A S. Starts with O.","length":5,"r":0,"c":52},
+{"number":10,"direction":"across","clue":"Girl: Keep J and E at the ends; reverse the middle letters DA.","length":4,"r":0,"c":65},
+{"number":10,"direction":"down","clue":"Boy: Keep J and M at the ends; reverse the middle letters IHCAO.","length":7,"r":0,"c":65},
+{"number":11,"direction":"across","clue":"Girl: Keep J and A at the ends; reverse the middle letters SSE.","length":5,"r":0,"c":72},
+{"number":11,"direction":"down","clue":"Boy: Read NODAJ backwards.","length":5,"r":0,"c":72},
+{"number":12,"direction":"across","clue":"Girl: Rearrange E T U L J I. Starts with J.","length":6,"r":0,"c":81},
+{"number":12,"direction":"down","clue":"Boy: Rearrange F O E J S. Starts with J.","length":5,"r":0,"c":81},
+{"number":13,"direction":"across","clue":"Girl: Rearrange I N F O A. Starts with F.","length":5,"r":0,"c":88},
+{"number":14,"direction":"down","clue":"Boy: Rearrange C O S A R. Starts with O.","length":5,"r":0,"c":90},
+{"number":15,"direction":"down","clue":"Boy: Read NAUJ backwards.","length":4,"r":0,"c":98},
+{"number":16,"direction":"across","clue":"Girl: Read ACSECNARF backwards.","length":9,"r":1,"c":2},
+{"number":16,"direction":"down","clue":"Boy: Keep F and O at the ends; reverse the middle letters CIREDE.","length":8,"r":1,"c":2},
+{"number":17,"direction":"down","clue":"Boy: Read ADRA backwards.","length":4,"r":1,"c":4},
+{"number":18,"direction":"down","clue":"Boy: Rearrange N I S A N. Starts with S.","length":5,"r":1,"c":8},
+{"number":19,"direction":"across","clue":"Girl: Read AICIRTAP backwards.","length":8,"r":1,"c":16},
+{"number":20,"direction":"down","clue":"Boy: Keep C and L at the ends; reverse the middle letters ICE.","length":5,"r":1,"c":21},
+{"number":21,"direction":"down","clue":"Boy: Read HALAS backwards.","length":5,"r":1,"c":35},
+{"number":22,"direction":"down","clue":"Boy: Keep T and O at the ends; reverse the middle letters GAIH.","length":6,"r":1,"c":37},
+{"number":23,"direction":"down","clue":"Boy: Rearrange K R I E. Starts with E.","length":4,"r":1,"c":44},
+{"number":24,"direction":"across","clue":"Girl: Read YDISSAC backwards.","length":7,"r":1,"c":49},
+{"number":24,"direction":"down","clue":"Boy: Keep C and S at the ends; reverse the middle letters ITRU.","length":6,"r":1,"c":49},
+{"number":25,"direction":"down","clue":"Boy: Read NAVI backwards.","length":4,"r":1,"c":59},
+{"number":26,"direction":"down","clue":"Boy: Keep T and O at the ends; reverse the middle letters E.","length":3,"r":1,"c":63},
+{"number":27,"direction":"across","clue":"Girl: Rearrange U A A K. Starts with A.","length":4,"r":1,"c":69},
+{"number":28,"direction":"down","clue":"Boy: Rearrange H G O U. Starts with H.","length":4,"r":1,"c":95},
+{"number":29,"direction":"across","clue":"Girl: Read EENER backwards.","length":5,"r":2,"c":10},
+{"number":30,"direction":"down","clue":"Boy: Rearrange I E L. Starts with E.","length":3,"r":2,"c":13},
+{"number":31,"direction":"down","clue":"Boy: Keep R and I at the ends; reverse the middle letters FFA.","length":5,"r":2,"c":29},
+{"number":32,"direction":"across","clue":"Girl: Read NYRHTAK backwards.","length":7,"r":2,"c":34},
+{"number":33,"direction":"down","clue":"Boy: Keep T and I at the ends; reverse the middle letters HSAKA.","length":7,"r":2,"c":46},
+{"number":34,"direction":"across","clue":"Girl: Rearrange V E I L O T A. Starts with V.","length":7,"r":2,"c":59},
+{"number":35,"direction":"down","clue":"Boy: Keep O and R at the ends; reverse the middle letters UN.","length":4,"r":2,"c":61},
+{"number":36,"direction":"down","clue":"Boy: Read LALIB backwards.","length":5,"r":2,"c":67},
+{"number":37,"direction":"down","clue":"Boy: Rearrange N H K E N E T. Starts with K.","length":7,"r":2,"c":79},
+{"number":38,"direction":"across","clue":"Girl: Read LEHCAR backwards.","length":6,"r":2,"c":83},
+{"number":38,"direction":"down","clue":"Boy: Read ODRACIR backwards.","length":7,"r":2,"c":83},
+{"number":39,"direction":"down","clue":"Boy: Read TTEMME backwards.","length":6,"r":2,"c":87},
+{"number":40,"direction":"across","clue":"Girl: Rearrange A T A U N. Starts with T.","length":5,"r":2,"c":94},
+{"number":41,"direction":"across","clue":"Girl: Rearrange N R F E. Starts with F.","length":4,"r":3,"c":16},
+{"number":41,"direction":"down","clue":"Boy: Rearrange A H F T R E. Starts with F.","length":6,"r":3,"c":16},
+{"number":42,"direction":"across","clue":"Girl: Read ANITSIRHC backwards.","length":9,"r":3,"c":21},
+{"number":43,"direction":"across","clue":"Girl: Read AYIRP backwards.","length":5,"r":3,"c":42},
+{"number":43,"direction":"down","clue":"Boy: Read PILIHP backwards.","length":6,"r":3,"c":42},
+{"number":44,"direction":"across","clue":"Girl: Keep J and A at the ends; reverse the middle letters NNAO.","length":6,"r":3,"c":54},
+{"number":45,"direction":"down","clue":"Boy: Read SLIN backwards.","length":4,"r":3,"c":57},
+{"number":46,"direction":"across","clue":"Girl: Read AIROLG backwards.","length":6,"r":3,"c":70},
+{"number":46,"direction":"down","clue":"Boy: Rearrange R G E H T A. Starts with G.","length":6,"r":3,"c":70},
+{"number":47,"direction":"down","clue":"Boy: Keep A and E at the ends; reverse the middle letters IHCR.","length":6,"r":3,"c":75},
+{"number":48,"direction":"across","clue":"Girl: Rearrange E L I N E F. Starts with N.","length":6,"r":3,"c":78},
+{"number":49,"direction":"down","clue":"Boy: Keep V and Y at the ends; reverse the middle letters ANI.","length":5,"r":3,"c":93},
+{"number":50,"direction":"across","clue":"Girl: Keep A and A at the ends; reverse the middle letters RDNAJEL.","length":9,"r":4,"c":0},
+{"number":51,"direction":"across","clue":"Girl: Rearrange R I I S. Starts with I.","length":4,"r":4,"c":11},
+{"number":52,"direction":"down","clue":"Boy: Read EGRES backwards.","length":5,"r":4,"c":14},
+{"number":53,"direction":"across","clue":"Girl: Keep F and A at the ends; reverse the middle letters LOIBA.","length":7,"r":4,"c":29},
+{"number":54,"direction":"down","clue":"Boy: Rearrange E L O. Starts with O.","length":3,"r":4,"c":40},
+{"number":55,"direction":"across","clue":"Girl: Rearrange L K Y I A N T. Starts with K.","length":7,"r":4,"c":46},
+{"number":56,"direction":"down","clue":"Boy: Read NAHOY backwards.","length":5,"r":4,"c":51},
+{"number":57,"direction":"across","clue":"Girl: Read AESLEHC backwards.","length":7,"r":4,"c":64},
+{"number":58,"direction":"down","clue":"Boy: Rearrange D T M I R I I. Starts with D.","length":7,"r":4,"c":85},
+{"number":59,"direction":"across","clue":"Girl: Rearrange I M A R A. Starts with M.","length":5,"r":4,"c":87},
+{"number":60,"direction":"across","clue":"Girl: Read ANOLI backwards.","length":5,"r":4,"c":93},
+{"number":61,"direction":"down","clue":"Boy: Keep N and M at the ends; reverse the middle letters AO.","length":4,"r":4,"c":96},
+{"number":62,"direction":"down","clue":"Boy: Keep B and V at the ends; reverse the middle letters ALSINAR.","length":9,"r":4,"c":99},
+{"number":63,"direction":"across","clue":"Girl: Rearrange A A A R E F L. Starts with R.","length":7,"r":5,"c":16},
+{"number":64,"direction":"down","clue":"Boy: Rearrange Y T O N N A H. Starts with A.","length":7,"r":5,"c":19},
+{"number":65,"direction":"down","clue":"Boy: Keep G and N at the ends; reverse the middle letters ARO.","length":5,"r":5,"c":24},
+{"number":66,"direction":"across","clue":"Girl: Keep M and Y at the ends; reverse the middle letters LLO.","length":5,"r":5,"c":54},
+{"number":66,"direction":"down","clue":"Boy: Read JEICAM backwards.","length":6,"r":5,"c":54},
+{"number":67,"direction":"down","clue":"Boy: Rearrange I A M S. Starts with S.","length":4,"r":5,"c":73},
+{"number":68,"direction":"across","clue":"Girl: Keep C and A at the ends; reverse the middle letters NIRA.","length":6,"r":5,"c":75},
+{"number":69,"direction":"across","clue":"Girl: Keep S and E at the ends; reverse the middle letters NIBA.","length":6,"r":5,"c":82},
+{"number":70,"direction":"across","clue":"Girl: Rearrange I V L A S I. Starts with S.","length":6,"r":6,"c":1},
+{"number":71,"direction":"down","clue":"Boy: Keep A and L at the ends; reverse the middle letters ID.","length":4,"r":6,"c":6},
+{"number":72,"direction":"across","clue":"Girl: Read HAROBED backwards.","length":7,"r":6,"c":10},
+{"number":72,"direction":"down","clue":"Boy: Keep D and L at the ends; reverse the middle letters EINA.","length":6,"r":6,"c":10},
+{"number":73,"direction":"across","clue":"Girl: Keep P and R at the ends; reverse the middle letters ALI.","length":5,"r":6,"c":28},
+{"number":74,"direction":"down","clue":"Boy: Keep L and S at the ends; reverse the middle letters RA.","length":4,"r":6,"c":30},
+{"number":75,"direction":"across","clue":"Girl: Read ALLENRO backwards.","length":7,"r":6,"c":37},
+{"number":76,"direction":"across","clue":"Girl: Read ANAHUS backwards.","length":6,"r":6,"c":49},
+{"number":77,"direction":"across","clue":"Girl: Rearrange E M E E N M L I. Starts with E.","length":8,"r":6,"c":63},
+{"number":78,"direction":"down","clue":"Boy: Rearrange R D N B R E A. Starts with B.","length":7,"r":6,"c":81},
+{"number":79,"direction":"across","clue":"Girl: Read AIRAM backwards.","length":5,"r":6,"c":95},
+{"number":80,"direction":"down","clue":"Boy: Rearrange K E I H T. Starts with K.","length":5,"r":7,"c":8},
+{"number":81,"direction":"across","clue":"Girl: Read ATTE backwards.","length":4,"r":7,"c":18},
+{"number":82,"direction":"down","clue":"Boy: Keep V and D at the ends; reverse the middle letters AL.","length":4,"r":7,"c":44},
+{"number":83,"direction":"down","clue":"Boy: Rearrange R A Y G. Starts with G.","length":4,"r":7,"c":48},
+{"number":84,"direction":"down","clue":"Boy: Read ENER backwards.","length":4,"r":7,"c":56},
+{"number":85,"direction":"across","clue":"Girl: Read YNAFFIT backwards.","length":7,"r":7,"c":87},
+{"number":86,"direction":"down","clue":"Boy: Rearrange A A B N I F. Starts with F.","length":6,"r":7,"c":89},
+{"number":87,"direction":"down","clue":"Boy: Rearrange L N E S A. Starts with A.","length":5,"r":7,"c":91},
+{"number":88,"direction":"across","clue":"Girl: Read EVILO backwards.","length":5,"r":8,"c":4},
+{"number":89,"direction":"across","clue":"Girl: Rearrange B T E R A. Starts with B.","length":5,"r":8,"c":13},
+{"number":90,"direction":"down","clue":"Boy: Read VEZ backwards.","length":3,"r":8,"c":22},
+{"number":91,"direction":"down","clue":"Boy: Keep E and N at the ends; reverse the middle letters ID.","length":4,"r":8,"c":26},
+{"number":92,"direction":"down","clue":"Boy: Read NALYD backwards.","length":5,"r":8,"c":28},
+{"number":93,"direction":"down","clue":"Boy: Keep A and L at the ends; reverse the middle letters IN.","length":4,"r":8,"c":33},
+{"number":94,"direction":"down","clue":"Boy: Keep E and D at the ends; reverse the middle letters RAWD.","length":6,"r":8,"c":35},
+{"number":95,"direction":"down","clue":"Boy: Keep A and N at the ends; reverse the middle letters IVL.","length":5,"r":8,"c":38},
+{"number":96,"direction":"across","clue":"Girl: Rearrange O P L A. Starts with O.","length":4,"r":8,"c":41},
+{"number":97,"direction":"across","clue":"Girl: Keep N and E at the ends; reverse the middle letters NIDA.","length":6,"r":8,"c":51},
+{"number":98,"direction":"across","clue":"Girl: Read EKOORB backwards.","length":6,"r":8,"c":60},
+{"number":99,"direction":"down","clue":"Boy: Rearrange K A M R A. Starts with K.","length":5,"r":8,"c":64},
+{"number":100,"direction":"across","clue":"Girl: Read ENIREHTAC backwards.","length":9,"r":8,"c":67},
+{"number":101,"direction":"down","clue":"Boy: Rearrange B T O Y. Starts with T.","length":4,"r":8,"c":69},
+{"number":102,"direction":"across","clue":"Girl: Rearrange A T E O H C T L R. Starts with C.","length":9,"r":8,"c":78},
+{"number":103,"direction":"across","clue":"Girl: Keep C and N at the ends; reverse the middle letters EELLO.","length":7,"r":9,"c":18},
+{"number":104,"direction":"across","clue":"Girl: Keep Y and N at the ends; reverse the middle letters IMSA.","length":6,"r":9,"c":28},
+{"number":105,"direction":"across","clue":"Girl: Keep D and A at the ends; reverse the middle letters ILHA.","length":6,"r":9,"c":35},
+{"number":106,"direction":"down","clue":"Boy: Rearrange E T R O P I. Starts with P.","length":6,"r":9,"c":50},
+{"number":107,"direction":"down","clue":"Boy: Keep L and O at the ends; reverse the middle letters DRANOE.","length":8,"r":9,"c":59},
+{"number":108,"direction":"across","clue":"Girl: Read ANIROS backwards.","length":6,"r":9,"c":91},
+{"number":109,"direction":"down","clue":"Boy: Rearrange L I E T N A A N H. Starts with N.","length":9,"r":9,"c":95},
+{"number":110,"direction":"down","clue":"Boy: Keep Y and A at the ends; reverse the middle letters DUHE.","length":6,"r":10,"c":12},
+{"number":111,"direction":"down","clue":"Boy: Rearrange E R O G R. Starts with R.","length":5,"r":10,"c":15},
+{"number":112,"direction":"across","clue":"Girl: Rearrange I J L L. Starts with J.","length":4,"r":10,"c":25},
+{"number":113,"direction":"down","clue":"Boy: Read NASSAH backwards.","length":6,"r":10,"c":41},
+{"number":114,"direction":"across","clue":"Girl: Read YSIAD backwards.","length":5,"r":10,"c":44},
+{"number":115,"direction":"down","clue":"Boy: Rearrange S A A. Starts with A.","length":3,"r":10,"c":45},
+{"number":116,"direction":"across","clue":"Girl: Read ELLEOJ backwards.","length":6,"r":10,"c":54},
+{"number":117,"direction":"across","clue":"Girl: Keep D and A at the ends; reverse the middle letters NIRA.","length":6,"r":10,"c":62},
+{"number":117,"direction":"down","clue":"Boy: Read SALGUOD backwards.","length":7,"r":10,"c":62},
+{"number":118,"direction":"down","clue":"Boy: Read SOMA backwards.","length":4,"r":10,"c":67},
+{"number":119,"direction":"across","clue":"Girl: Rearrange A B H S I N O. Starts with S.","length":7,"r":10,"c":76},
+{"number":120,"direction":"across","clue":"Girl: Read YVI backwards.","length":3,"r":10,"c":85},
+{"number":121,"direction":"down","clue":"Boy: Keep V and R at the ends; reverse the middle letters IMIDAL.","length":8,"r":10,"c":86},
+{"number":122,"direction":"across","clue":"Girl: Keep M and E at the ends; reverse the middle letters LLEHCI.","length":8,"r":11,"c":5},
+{"number":122,"direction":"down","clue":"Boy: Read STAM backwards.","length":4,"r":11,"c":5},
+{"number":123,"direction":"across","clue":"Girl: Rearrange N E O Y J L C. Starts with J.","length":7,"r":11,"c":14},
+{"number":124,"direction":"down","clue":"Boy: Read SIUL backwards.","length":4,"r":11,"c":18},
+{"number":125,"direction":"across","clue":"Girl: Rearrange L N L B A A E A. Starts with A.","length":8,"r":11,"c":28},
+{"number":126,"direction":"down","clue":"Boy: Keep B and N at the ends; reverse the middle letters AIR.","length":5,"r":11,"c":31},
+{"number":127,"direction":"across","clue":"Girl: Rearrange A A D N I. Starts with D.","length":5,"r":11,"c":37},
+{"number":128,"direction":"down","clue":"Boy: Read GNAGFLOW backwards.","length":8,"r":11,"c":71},
+{"number":129,"direction":"down","clue":"Boy: Rearrange T R O S I H. Starts with H.","length":6,"r":11,"c":73},
+{"number":130,"direction":"down","clue":"Boy: Keep M and L at the ends; reverse the middle letters EUGI.","length":6,"r":11,"c":84},
+{"number":131,"direction":"across","clue":"Girl: Keep S and Y at the ends; reverse the middle letters LLA.","length":5,"r":11,"c":88},
+{"number":132,"direction":"down","clue":"Boy: Read REMLE backwards.","length":5,"r":11,"c":97},
+{"number":133,"direction":"across","clue":"Girl: Read AIFAS backwards.","length":5,"r":12,"c":41},
+{"number":134,"direction":"down","clue":"Boy: Rearrange A Z I F. Starts with F.","length":4,"r":12,"c":43},
+{"number":135,"direction":"across","clue":"Girl: Keep M and A at the ends; reverse the middle letters TRA.","length":5,"r":12,"c":47},
+{"number":135,"direction":"down","clue":"Boy: Read DARUM backwards.","length":5,"r":12,"c":47},
+{"number":136,"direction":"across","clue":"Girl: Read ANEHTA backwards.","length":6,"r":12,"c":55},
+{"number":137,"direction":"down","clue":"Boy: Rearrange E H C T O R. Starts with H.","length":6,"r":12,"c":57},
+{"number":138,"direction":"across","clue":"Girl: Rearrange S R E O L A I. Starts with R.","length":7,"r":12,"c":73},
+{"number":139,"direction":"down","clue":"Boy: Rearrange N O A G L. Starts with L.","length":5,"r":12,"c":77},
+{"number":140,"direction":"across","clue":"Girl: Rearrange D A A C I N. Starts with D.","length":6,"r":12,"c":81},
+{"number":141,"direction":"across","clue":"Girl: Keep L and V at the ends; reverse the middle letters I.","length":3,"r":12,"c":97},
+{"number":142,"direction":"down","clue":"Boy: Rearrange I G U A S. Starts with G.","length":5,"r":13,"c":3},
+{"number":143,"direction":"across","clue":"Girl: Rearrange D U E C L. Starts with D.","length":5,"r":13,"c":11},
+{"number":144,"direction":"across","clue":"Girl: Rearrange L A A N. Starts with L.","length":4,"r":13,"c":24},
+{"number":145,"direction":"down","clue":"Boy: Rearrange O N S C I A H L. Starts with N.","length":8,"r":13,"c":26},
+{"number":146,"direction":"across","clue":"Girl: Keep A and E at the ends; reverse the middle letters CIL.","length":5,"r":13,"c":29},
+{"number":147,"direction":"down","clue":"Boy: Keep E and L at the ends; reverse the middle letters RA.","length":4,"r":13,"c":37},
+{"number":148,"direction":"down","clue":"Boy: Keep N and O at the ends; reverse the middle letters KI.","length":4,"r":13,"c":39},
+{"number":149,"direction":"down","clue":"Boy: Rearrange A J R. Starts with R.","length":3,"r":13,"c":54},
+{"number":150,"direction":"down","clue":"Boy: Keep T and N at the ends; reverse the middle letters EBRO.","length":6,"r":13,"c":69},
+{"number":151,"direction":"down","clue":"Boy: Keep Z and N at the ends; reverse the middle letters ATLO.","length":6,"r":13,"c":80},
+{"number":152,"direction":"down","clue":"Boy: Keep S and E at the ends; reverse the middle letters ROTAVLA.","length":9,"r":14,"c":1},
+{"number":153,"direction":"across","clue":"Girl: Read ESYA backwards.","length":4,"r":14,"c":3},
+{"number":154,"direction":"down","clue":"Boy: Rearrange E S N E O T R. Starts with E.","length":7,"r":14,"c":6},
+{"number":155,"direction":"down","clue":"Boy: Keep C and N at the ends; reverse the middle letters AITSIRH.","length":9,"r":14,"c":8},
+{"number":156,"direction":"across","clue":"Girl: Rearrange K K O U S T I. Starts with T.","length":7,"r":14,"c":17},
+{"number":156,"direction":"down","clue":"Boy: Rearrange A N C Y T U. Starts with T.","length":6,"r":14,"c":17},
+{"number":157,"direction":"down","clue":"Boy: Rearrange U A K L N. Starts with K.","length":5,"r":14,"c":20},
+{"number":158,"direction":"down","clue":"Boy: Keep K and D at the ends; reverse the middle letters ELAH.","length":6,"r":14,"c":22},
+{"number":159,"direction":"across","clue":"Girl: Read AKINA backwards.","length":5,"r":14,"c":37},
+{"number":160,"direction":"down","clue":"Boy: Rearrange C S E T H R E. Starts with C.","length":7,"r":14,"c":45},
+{"number":161,"direction":"across","clue":"Girl: Read ACINOM backwards.","length":6,"r":14,"c":49},
+{"number":162,"direction":"across","clue":"Girl: Rearrange L C E M A R A. Starts with C.","length":7,"r":14,"c":57},
+{"number":163,"direction":"down","clue":"Boy: Rearrange D E G O I. Starts with D.","length":5,"r":14,"c":82},
+{"number":164,"direction":"across","clue":"Girl: Rearrange N I L A N E. Starts with L.","length":6,"r":14,"c":93},
+{"number":165,"direction":"across","clue":"Girl: Read AINAH backwards.","length":5,"r":15,"c":8},
+{"number":166,"direction":"across","clue":"Girl: Read ENITNEMELC backwards.","length":10,"r":15,"c":26},
+{"number":167,"direction":"down","clue":"Boy: Keep M and R at the ends; reverse the middle letters IHA.","length":5,"r":15,"c":29},
+{"number":168,"direction":"down","clue":"Boy: Keep N and I at the ends; reverse the middle letters DMAN.","length":6,"r":15,"c":34},
+{"number":169,"direction":"across","clue":"Girl: Rearrange Z H R A A. Starts with Z.","length":5,"r":15,"c":43},
+{"number":170,"direction":"across","clue":"Girl: Rearrange T T B E G I R I. Starts with B.","length":8,"r":15,"c":68},
+{"number":171,"direction":"down","clue":"Boy: Read CIRE backwards.","length":4,"r":15,"c":75},
+{"number":172,"direction":"across","clue":"Girl: Keep A and E at the ends; reverse the middle letters DIALED.","length":8,"r":15,"c":77},
+{"number":173,"direction":"across","clue":"Girl: Rearrange M A N I. Starts with M.","length":4,"r":15,"c":86},
+{"number":174,"direction":"down","clue":"Boy: Rearrange A L M I N. Starts with M.","length":5,"r":15,"c":92},
+{"number":175,"direction":"across","clue":"Girl: Rearrange N E U R A L. Starts with L.","length":6,"r":16,"c":1},
+{"number":176,"direction":"across","clue":"Girl: Read ENHPAD backwards.","length":6,"r":16,"c":13},
+{"number":176,"direction":"down","clue":"Boy: Read LLEIHSAD backwards.","length":8,"r":16,"c":13},
+{"number":177,"direction":"down","clue":"Boy: Keep P and S at the ends; reverse the middle letters ORTE.","length":6,"r":16,"c":49},
+{"number":178,"direction":"down","clue":"Boy: Read SUALK backwards.","length":5,"r":16,"c":53},
+{"number":179,"direction":"down","clue":"Boy: Read NAI backwards.","length":3,"r":16,"c":55},
+{"number":180,"direction":"down","clue":"Boy: Keep N and S at the ends; reverse the middle letters LEI.","length":5,"r":16,"c":90},
+{"number":181,"direction":"across","clue":"Girl: Rearrange I E E V. Starts with E.","length":4,"r":17,"c":6},
+{"number":182,"direction":"down","clue":"Boy: Read OVI backwards.","length":3,"r":17,"c":24},
+{"number":183,"direction":"across","clue":"Girl: Read ADA backwards.","length":3,"r":17,"c":32},
+{"number":184,"direction":"down","clue":"Boy: Keep E and S at the ends; reverse the middle letters ILL.","length":5,"r":17,"c":38},
+{"number":185,"direction":"across","clue":"Girl: Read SILEM backwards.","length":5,"r":17,"c":41},
+{"number":186,"direction":"across","clue":"Girl: Keep T and A at the ends; reverse the middle letters DLI.","length":5,"r":17,"c":51},
+{"number":186,"direction":"down","clue":"Boy: Keep T and Z at the ends; reverse the middle letters SUEDA.","length":7,"r":17,"c":51},
+{"number":187,"direction":"down","clue":"Boy: Rearrange H A A Z M. Starts with H.","length":5,"r":17,"c":63},
+{"number":188,"direction":"across","clue":"Girl: Read NEERUAM backwards.","length":7,"r":17,"c":65},
+{"number":188,"direction":"down","clue":"Boy: Keep M and S at the ends; reverse the middle letters ELI.","length":5,"r":17,"c":65},
+{"number":189,"direction":"across","clue":"Girl: Rearrange P E G I A. Starts with P.","length":5,"r":17,"c":79},
+{"number":190,"direction":"across","clue":"Girl: Keep P and A at the ends; reverse the middle letters LLICSIR.","length":9,"r":17,"c":85},
+{"number":190,"direction":"down","clue":"Boy: Read RTOIP backwards.","length":5,"r":17,"c":85},
+{"number":191,"direction":"across","clue":"Girl: Read AIAL backwards.","length":4,"r":17,"c":95},
+{"number":192,"direction":"across","clue":"Girl: Keep S and A at the ends; reverse the middle letters JNO.","length":5,"r":18,"c":13},
+{"number":193,"direction":"across","clue":"Girl: Rearrange R A I L E E V. Starts with V.","length":7,"r":18,"c":24},
+{"number":194,"direction":"across","clue":"Girl: Read LEBAM backwards.","length":5,"r":18,"c":34},
+{"number":195,"direction":"down","clue":"Boy: Read HAIASI backwards.","length":6,"r":18,"c":40},
+{"number":196,"direction":"across","clue":"Girl: Read AHTIBAT backwards.","length":7,"r":18,"c":45},
+{"number":197,"direction":"down","clue":"Boy: Rearrange R E B N D. Starts with B.","length":5,"r":18,"c":47},
+{"number":198,"direction":"down","clue":"Boy: Rearrange R D A B R E N T. Starts with B.","length":8,"r":18,"c":59},
+{"number":199,"direction":"across","clue":"Girl: Read YLICEC backwards.","length":6,"r":18,"c":73},
+{"number":200,"direction":"down","clue":"Boy: Rearrange Z N A O. Starts with O.","length":4,"r":18,"c":94},
+{"number":201,"direction":"across","clue":"Girl: Read HTUR backwards.","length":4,"r":19,"c":10},
+{"number":201,"direction":"down","clue":"Boy: Read IVAR backwards.","length":4,"r":19,"c":10},
+{"number":202,"direction":"across","clue":"Girl: Read EIHPOS backwards.","length":6,"r":19,"c":40},
+{"number":203,"direction":"down","clue":"Boy: Keep P and K at the ends; reverse the middle letters CIRTA.","length":7,"r":19,"c":42},
+{"number":204,"direction":"across","clue":"Girl: Read EYAG backwards.","length":4,"r":19,"c":56},
+{"number":205,"direction":"across","clue":"Girl: Rearrange K A M I A L. Starts with K.","length":6,"r":19,"c":61},
+{"number":206,"direction":"down","clue":"Boy: Rearrange O E G L. Starts with O.","length":4,"r":19,"c":79},
+{"number":207,"direction":"down","clue":"Boy: Read REDNAS backwards.","length":6,"r":19,"c":81},
+{"number":208,"direction":"across","clue":"Girl: Read ALRO backwards.","length":4,"r":19,"c":85},
+{"number":209,"direction":"down","clue":"Boy: Keep A and C at the ends; reverse the middle letters EL.","length":4,"r":19,"c":88},
+{"number":210,"direction":"down","clue":"Boy: Rearrange O L N S I R C U E. Starts with C.","length":9,"r":19,"c":99},
+{"number":211,"direction":"down","clue":"Boy: Read VOD backwards.","length":3,"r":20,"c":3},
+{"number":212,"direction":"across","clue":"Girl: Rearrange J V O T A I. Starts with J.","length":6,"r":20,"c":5},
+{"number":212,"direction":"down","clue":"Boy: Keep J and K at the ends; reverse the middle letters ENA.","length":5,"r":20,"c":5},
+{"number":213,"direction":"down","clue":"Boy: Rearrange S N H A. Starts with H.","length":4,"r":20,"c":15},
+{"number":214,"direction":"across","clue":"Girl: Read EMSE backwards.","length":4,"r":20,"c":25},
+{"number":215,"direction":"across","clue":"Girl: Keep S and D at the ends; reverse the middle letters IRGI.","length":6,"r":20,"c":30},
+{"number":216,"direction":"down","clue":"Boy: Read KINIMOD backwards.","length":7,"r":20,"c":35},
+{"number":217,"direction":"across","clue":"Girl: Keep R and A at the ends; reverse the middle letters YI.","length":4,"r":20,"c":37},
+{"number":218,"direction":"across","clue":"Girl: Keep O and A at the ends; reverse the middle letters SSED.","length":6,"r":20,"c":49},
+{"number":219,"direction":"across","clue":"Girl: Keep W and W at the ends; reverse the middle letters OLLI.","length":6,"r":20,"c":68},
+{"number":219,"direction":"down","clue":"Boy: Read MLEHLIW backwards.","length":7,"r":20,"c":68},
+{"number":220,"direction":"across","clue":"Girl: Keep J and A at the ends; reverse the middle letters ILU.","length":5,"r":20,"c":77},
+{"number":220,"direction":"down","clue":"Boy: Read NAIVOJ backwards.","length":6,"r":20,"c":77},
+{"number":221,"direction":"down","clue":"Boy: Rearrange I A M R. Starts with A.","length":4,"r":20,"c":83},
+{"number":222,"direction":"across","clue":"Girl: Read ANOIR backwards.","length":5,"r":21,"c":1},
+{"number":223,"direction":"across","clue":"Girl: Keep V and A at the ends; reverse the middle letters NERE.","length":6,"r":21,"c":10},
+{"number":224,"direction":"down","clue":"Boy: Read SJIHT backwards.","length":5,"r":21,"c":44},
+{"number":225,"direction":"down","clue":"Boy: Keep A and X at the ends; reverse the middle letters EL.","length":4,"r":21,"c":55},
+{"number":226,"direction":"across","clue":"Girl: Read ADLITAM backwards.","length":7,"r":21,"c":57},
+{"number":226,"direction":"down","clue":"Boy: Keep M and O at the ends; reverse the middle letters IZIRUA.","length":8,"r":21,"c":57},
+{"number":227,"direction":"down","clue":"Boy: Keep L and N at the ends; reverse the middle letters LOCNI.","length":7,"r":21,"c":61},
+{"number":228,"direction":"across","clue":"Girl: Keep M and A at the ends; reverse the middle letters RY.","length":4,"r":21,"c":83},
+{"number":229,"direction":"across","clue":"Girl: Read RONILE backwards.","length":6,"r":21,"c":91},
+{"number":230,"direction":"down","clue":"Boy: Keep R and N at the ends; reverse the middle letters AHO.","length":5,"r":21,"c":96},
+{"number":231,"direction":"down","clue":"Boy: Rearrange D M A A. Starts with A.","length":4,"r":22,"c":29},
+{"number":232,"direction":"down","clue":"Boy: Rearrange V E L E N T. Starts with L.","length":6,"r":22,"c":31},
+{"number":233,"direction":"down","clue":"Boy: Keep N and T at the ends; reverse the middle letters REBRO.","length":7,"r":22,"c":33},
+{"number":234,"direction":"across","clue":"Girl: Rearrange L L I B S A E A. Starts with I.","length":8,"r":22,"c":50},
+{"number":235,"direction":"down","clue":"Boy: Read OTINEB backwards.","length":6,"r":22,"c":53},
+{"number":236,"direction":"across","clue":"Girl: Rearrange I I A L L. Starts with L.","length":5,"r":22,"c":68},
+{"number":237,"direction":"down","clue":"Boy: Keep I and T at the ends; reverse the middle letters EMS.","length":5,"r":22,"c":75},
+{"number":238,"direction":"down","clue":"Boy: Keep R and N at the ends; reverse the middle letters AMO.","length":5,"r":23,"c":2},
+{"number":239,"direction":"down","clue":"Boy: Keep B and L at the ends; reverse the middle letters ISA.","length":5,"r":23,"c":9},
+{"number":240,"direction":"across","clue":"Girl: Keep C and E at the ends; reverse the middle letters TSELE.","length":7,"r":23,"c":11},
+{"number":241,"direction":"down","clue":"Boy: Rearrange N W E A. Starts with E.","length":4,"r":23,"c":12},
+{"number":242,"direction":"down","clue":"Boy: Keep V and R at the ends; reverse the middle letters OTCI.","length":6,"r":23,"c":23},
+{"number":243,"direction":"across","clue":"Girl: Keep A and E at the ends; reverse the middle letters NDAIR.","length":7,"r":23,"c":25},
+{"number":244,"direction":"down","clue":"Boy: Keep R and O at the ends; reverse the middle letters RIMA.","length":6,"r":23,"c":26},
+{"number":245,"direction":"across","clue":"Girl: Rearrange I E H D I. Starts with H.","length":5,"r":23,"c":40},
+{"number":246,"direction":"down","clue":"Boy: Read MISAB backwards.","length":5,"r":23,"c":48},
+{"number":247,"direction":"across","clue":"Girl: Read ANU backwards.","length":3,"r":23,"c":57},
+{"number":248,"direction":"down","clue":"Boy: Read DRAHCIR backwards.","length":7,"r":23,"c":65},
+{"number":249,"direction":"across","clue":"Girl: Keep C and A at the ends; reverse the middle letters ISSA.","length":6,"r":23,"c":73},
+{"number":249,"direction":"down","clue":"Boy: Keep C and D at the ends; reverse the middle letters ARNO.","length":6,"r":23,"c":73},
+{"number":250,"direction":"down","clue":"Boy: Rearrange K L A E B. Starts with B.","length":5,"r":23,"c":86},
+{"number":251,"direction":"down","clue":"Boy: Read HTES backwards.","length":4,"r":23,"c":91},
+{"number":252,"direction":"across","clue":"Girl: Rearrange O P H E. Starts with H.","length":4,"r":23,"c":96},
+{"number":253,"direction":"across","clue":"Girl: Rearrange A Z H E I K. Starts with K.","length":6,"r":24,"c":5},
+{"number":254,"direction":"down","clue":"Boy: Keep Z and D at the ends; reverse the middle letters AI.","length":4,"r":24,"c":7},
+{"number":255,"direction":"down","clue":"Boy: Rearrange L Y E S E W. Starts with W.","length":6,"r":24,"c":18},
+{"number":256,"direction":"down","clue":"Boy: Keep D and N at the ends; reverse the middle letters AE.","length":4,"r":24,"c":20},
+{"number":257,"direction":"across","clue":"Girl: Rearrange E R I O N A V C. Starts with V.","length":8,"r":24,"c":31},
+{"number":258,"direction":"down","clue":"Boy: Rearrange C L E Y D. Starts with C.","length":5,"r":24,"c":37},
+{"number":259,"direction":"across","clue":"Girl: Rearrange N A A. Starts with A.","length":3,"r":24,"c":46},
+{"number":259,"direction":"down","clue":"Boy: Read LEXA backwards.","length":4,"r":24,"c":46},
+{"number":260,"direction":"across","clue":"Girl: Rearrange C P O L L I A E. Starts with C.","length":8,"r":24,"c":61},
+{"number":261,"direction":"down","clue":"Boy: Rearrange L N E O E L. Starts with L.","length":6,"r":24,"c":63},
+{"number":262,"direction":"down","clue":"Boy: Read ERME backwards.","length":4,"r":24,"c":70},
+{"number":263,"direction":"across","clue":"Girl: Rearrange A A M R. Starts with M.","length":4,"r":24,"c":79},
+{"number":263,"direction":"down","clue":"Boy: Rearrange M L I A H K I. Starts with M.","length":7,"r":24,"c":79},
+{"number":264,"direction":"down","clue":"Boy: Keep A and C at the ends; reverse the middle letters IRDL.","length":6,"r":24,"c":82},
+{"number":265,"direction":"down","clue":"Boy: Keep A and S at the ends; reverse the middle letters AERDN.","length":7,"r":24,"c":84},
+{"number":266,"direction":"across","clue":"Girl: Keep B and H at the ends; reverse the middle letters TE.","length":4,"r":24,"c":90},
+{"number":267,"direction":"down","clue":"Boy: Rearrange H H O I S I R. Starts with H.","length":7,"r":24,"c":93},
+{"number":268,"direction":"down","clue":"Boy: Read REIVAX backwards.","length":6,"r":25,"c":4},
+{"number":269,"direction":"across","clue":"Girl: Keep J and A at the ends; reverse the middle letters NA.","length":4,"r":25,"c":11},
+{"number":270,"direction":"across","clue":"Girl: Keep F and A at the ends; reverse the middle letters CIREDE.","length":8,"r":25,"c":17},
+{"number":271,"direction":"down","clue":"Boy: Rearrange A I K Z. Starts with Z.","length":4,"r":25,"c":39},
+{"number":272,"direction":"across","clue":"Girl: Keep L and A at the ends; reverse the middle letters DNI.","length":5,"r":25,"c":82},
+{"number":273,"direction":"down","clue":"Boy: Rearrange N O H J A. Starts with J.","length":5,"r":25,"c":88},
+{"number":274,"direction":"across","clue":"Girl: Rearrange I A N M I. Starts with I.","length":5,"r":25,"c":93},
+{"number":275,"direction":"across","clue":"Girl: Read AISATSANA backwards.","length":9,"r":26,"c":2},
+{"number":276,"direction":"down","clue":"Boy: Read OTAYAH backwards.","length":6,"r":26,"c":15},
+{"number":277,"direction":"across","clue":"Girl: Keep V and A at the ends; reverse the middle letters DI.","length":4,"r":26,"c":25},
+{"number":278,"direction":"across","clue":"Girl: Read ENNA backwards.","length":4,"r":26,"c":30},
+{"number":279,"direction":"across","clue":"Girl: Rearrange A L A K Y. Starts with K.","length":5,"r":26,"c":35},
+{"number":280,"direction":"down","clue":"Boy: Read NROJB backwards.","length":5,"r":26,"c":43},
+{"number":281,"direction":"across","clue":"Girl: Rearrange E H L A S T E I B. Starts with E.","length":9,"r":26,"c":46},
+{"number":282,"direction":"down","clue":"Boy: Keep B and N at the ends; reverse the middle letters ODNAR.","length":7,"r":26,"c":51},
+{"number":283,"direction":"across","clue":"Girl: Read TERAGRAM backwards.","length":8,"r":26,"c":68},
+{"number":284,"direction":"across","clue":"Girl: Read ENILEDA backwards.","length":7,"r":27,"c":15},
+{"number":285,"direction":"down","clue":"Boy: Rearrange N O H E C. Starts with E.","length":5,"r":27,"c":21},
+{"number":286,"direction":"down","clue":"Boy: Read MLOCLAM backwards.","length":7,"r":27,"c":41},
+{"number":287,"direction":"across","clue":"Girl: Rearrange Y M A. Starts with A.","length":3,"r":27,"c":65},
+{"number":288,"direction":"down","clue":"Boy: Keep C and E at the ends; reverse the middle letters KOIH.","length":6,"r":27,"c":76},
+{"number":289,"direction":"across","clue":"Girl: Read ANAXOR backwards.","length":6,"r":27,"c":92},
+{"number":290,"direction":"down","clue":"Boy: Read ONIN backwards.","length":4,"r":27,"c":96},
+{"number":291,"direction":"across","clue":"Girl: Read ANIT backwards.","length":4,"r":28,"c":3},
+{"number":292,"direction":"across","clue":"Girl: Read YDNAM backwards.","length":5,"r":28,"c":11},
+{"number":292,"direction":"down","clue":"Boy: Read NITRAM backwards.","length":6,"r":28,"c":11},
+{"number":293,"direction":"across","clue":"Girl: Keep N and O at the ends; reverse the middle letters KIRO.","length":6,"r":28,"c":21},
+{"number":294,"direction":"down","clue":"Boy: Read ELYK backwards.","length":4,"r":28,"c":25},
+{"number":295,"direction":"down","clue":"Boy: Rearrange R J G O E. Starts with J.","length":5,"r":28,"c":29},
+{"number":296,"direction":"across","clue":"Girl: Rearrange E N A I N R. Starts with N.","length":6,"r":28,"c":36},
+{"number":297,"direction":"down","clue":"Boy: Rearrange L R U E I. Starts with U.","length":5,"r":28,"c":49},
+{"number":298,"direction":"across","clue":"Girl: Read ESIOLE backwards.","length":6,"r":28,"c":55},
+{"number":299,"direction":"down","clue":"Boy: Read MILES backwards.","length":5,"r":28,"c":59},
+{"number":300,"direction":"across","clue":"Girl: Read AHSAD backwards.","length":5,"r":28,"c":73},
+{"number":301,"direction":"down","clue":"Boy: Rearrange A T L A L. Starts with T.","length":5,"r":28,"c":90},
+{"number":302,"direction":"down","clue":"Boy: Read EPILEF backwards.","length":6,"r":29,"c":2},
+{"number":303,"direction":"down","clue":"Boy: Rearrange A A Y N R. Starts with R.","length":5,"r":29,"c":9},
+{"number":304,"direction":"down","clue":"Boy: Read OZNEROL backwards.","length":7,"r":29,"c":35},
+{"number":305,"direction":"across","clue":"Girl: Rearrange A A L R. Starts with L.","length":4,"r":29,"c":41},
+{"number":306,"direction":"down","clue":"Boy: Read AYLI backwards.","length":4,"r":29,"c":46},
+{"number":307,"direction":"across","clue":"Girl: Rearrange D A I L Y. Starts with L.","length":5,"r":29,"c":63},
+{"number":308,"direction":"down","clue":"Boy: Keep A and R at the ends; reverse the middle letters AM.","length":4,"r":29,"c":67},
+{"number":309,"direction":"across","clue":"Girl: Read AINOTNA backwards.","length":7,"r":29,"c":84},
+{"number":310,"direction":"across","clue":"Girl: Rearrange N I E N A. Starts with A.","length":5,"r":29,"c":95},
+{"number":311,"direction":"across","clue":"Girl: Keep G and A at the ends; reverse the middle letters IGROE.","length":7,"r":30,"c":1},
+{"number":312,"direction":"down","clue":"Boy: Read TREBLIG backwards.","length":7,"r":30,"c":5},
+{"number":313,"direction":"down","clue":"Boy: Keep M and I at the ends; reverse the middle letters AHCEDRO.","length":9,"r":30,"c":13},
+{"number":314,"direction":"down","clue":"Boy: Read LEIRBAG backwards.","length":7,"r":30,"c":17},
+{"number":315,"direction":"across","clue":"Girl: Keep M and A at the ends; reverse the middle letters LEAHCI.","length":8,"r":30,"c":19},
+{"number":315,"direction":"down","clue":"Boy: Rearrange S A I M M K. Starts with M.","length":6,"r":30,"c":19},
+{"number":316,"direction":"across","clue":"Girl: Rearrange A F E Y R. Starts with F.","length":5,"r":30,"c":28},
+{"number":317,"direction":"down","clue":"Boy: Rearrange T O R A E B L. Starts with A.","length":7,"r":30,"c":32},
+{"number":318,"direction":"across","clue":"Girl: Rearrange I D E R D M L. Starts with M.","length":7,"r":30,"c":48},
+{"number":319,"direction":"across","clue":"Girl: Read AROLE backwards.","length":5,"r":30,"c":58},
+{"number":320,"direction":"down","clue":"Boy: Keep B and N at the ends; reverse the middle letters IMAJNE.","length":8,"r":30,"c":70},
+{"number":321,"direction":"across","clue":"Girl: Keep A and N at the ends; reverse the middle letters OSIL.","length":6,"r":30,"c":72},
+{"number":322,"direction":"down","clue":"Boy: Rearrange R G I O. Starts with I.","length":4,"r":30,"c":74},
+{"number":323,"direction":"across","clue":"Girl: Keep L and A at the ends; reverse the middle letters IVI.","length":5,"r":30,"c":90},
+{"number":324,"direction":"down","clue":"Boy: Rearrange A B N R E. Starts with A.","length":5,"r":30,"c":94},
+{"number":325,"direction":"across","clue":"Girl: Read ARODOET backwards.","length":7,"r":31,"c":11},
+{"number":326,"direction":"down","clue":"Boy: Rearrange T I L O L E. Starts with E.","length":6,"r":31,"c":27},
+{"number":327,"direction":"across","clue":"Girl: Read NONNAIHR backwards.","length":8,"r":31,"c":35},
+{"number":328,"direction":"down","clue":"Boy: Rearrange I R A N. Starts with R.","length":4,"r":31,"c":56},
+{"number":329,"direction":"across","clue":"Girl: Read NEMRAC backwards.","length":6,"r":31,"c":66},
+{"number":330,"direction":"down","clue":"Boy: Read TSUGUA backwards.","length":6,"r":31,"c":86},
+{"number":331,"direction":"down","clue":"Boy: Read NADIA backwards.","length":5,"r":31,"c":97},
+{"number":332,"direction":"across","clue":"Girl: Rearrange E X I A L A. Starts with A.","length":6,"r":32,"c":4},
+{"number":333,"direction":"across","clue":"Girl: Keep M and E at the ends; reverse the middle letters NILEDA.","length":8,"r":32,"c":45},
+{"number":333,"direction":"down","clue":"Boy: Keep M and S at the ends; reverse the middle letters UNGA.","length":6,"r":32,"c":45},
+{"number":334,"direction":"down","clue":"Boy: Keep D and L at the ends; reverse the middle letters EZNE.","length":6,"r":32,"c":47},
+{"number":335,"direction":"down","clue":"Boy: Read DALE backwards.","length":4,"r":32,"c":52},
+{"number":336,"direction":"down","clue":"Boy: Keep A and I at the ends; reverse the middle letters L.","length":3,"r":32,"c":54},
+{"number":337,"direction":"down","clue":"Boy: Rearrange J O P H E S. Starts with J.","length":6,"r":32,"c":61},
+{"number":338,"direction":"across","clue":"Girl: Read NEGOMI backwards.","length":6,"r":32,"c":72},
+{"number":339,"direction":"down","clue":"Boy: Rearrange I T A K N I. Starts with N.","length":6,"r":32,"c":77},
+{"number":340,"direction":"across","clue":"Girl: Read ALUSRU backwards.","length":6,"r":32,"c":86},
+{"number":341,"direction":"down","clue":"Boy: Rearrange U O D. Starts with U.","length":3,"r":32,"c":89},
+{"number":342,"direction":"across","clue":"Girl: Rearrange G N D I I R. Starts with I.","length":6,"r":32,"c":93},
+{"number":343,"direction":"across","clue":"Girl: Read SEROLOD backwards.","length":7,"r":33,"c":13},
+{"number":344,"direction":"down","clue":"Boy: Read OIRAD backwards.","length":5,"r":33,"c":21},
+{"number":345,"direction":"across","clue":"Girl: Read ALEMAP backwards.","length":6,"r":33,"c":23},
+{"number":345,"direction":"down","clue":"Boy: Read RETEP backwards.","length":5,"r":33,"c":23},
+{"number":346,"direction":"across","clue":"Girl: Rearrange L I S E N. Starts with S.","length":5,"r":33,"c":31},
+{"number":347,"direction":"across","clue":"Girl: Read AMITAF backwards.","length":6,"r":33,"c":37},
+{"number":347,"direction":"down","clue":"Boy: Read KCIREDERF backwards.","length":9,"r":33,"c":37},
+{"number":348,"direction":"across","clue":"Girl: Keep L and A at the ends; reverse the middle letters NAILI.","length":7,"r":33,"c":52},
+{"number":349,"direction":"down","clue":"Boy: Keep A and N at the ends; reverse the middle letters OTN.","length":5,"r":33,"c":58},
+{"number":350,"direction":"down","clue":"Boy: Rearrange R Y C L I. Starts with C.","length":5,"r":33,"c":63},
+{"number":351,"direction":"down","clue":"Boy: Rearrange Y S F E U. Starts with Y.","length":5,"r":33,"c":65},
+{"number":352,"direction":"down","clue":"Boy: Keep A and N at the ends; reverse the middle letters OR.","length":4,"r":33,"c":81},
+{"number":353,"direction":"down","clue":"Boy: Read DEMAH backwards.","length":5,"r":33,"c":84},
+{"number":354,"direction":"across","clue":"Girl: Keep O and E at the ends; reverse the middle letters TTED.","length":6,"r":34,"c":0},
+{"number":354,"direction":"down","clue":"Boy: Read REVILO backwards.","length":6,"r":34,"c":0},
+{"number":355,"direction":"across","clue":"Girl: Read NAGEM backwards.","length":5,"r":34,"c":43},
+{"number":356,"direction":"across","clue":"Girl: Rearrange L A I L. Starts with L.","length":4,"r":34,"c":67},
+{"number":356,"direction":"down","clue":"Boy: Rearrange Y R R A L. Starts with L.","length":5,"r":34,"c":67},
+{"number":357,"direction":"across","clue":"Girl: Read ANIRETAK backwards.","length":8,"r":34,"c":77},
+{"number":358,"direction":"across","clue":"Girl: Rearrange O E Z. Starts with Z.","length":3,"r":34,"c":88},
+{"number":359,"direction":"across","clue":"Girl: Rearrange M S R I A A. Starts with M.","length":6,"r":34,"c":92},
+{"number":360,"direction":"down","clue":"Boy: Keep A and N at the ends; reverse the middle letters IMR.","length":5,"r":34,"c":93},
+{"number":361,"direction":"across","clue":"Girl: Keep C and E at the ends; reverse the middle letters CADNA.","length":7,"r":35,"c":8},
+{"number":362,"direction":"down","clue":"Boy: Rearrange A Z O L N O. Starts with A.","length":6,"r":35,"c":9},
+{"number":363,"direction":"across","clue":"Girl: Keep M and A at the ends; reverse the middle letters ZTIRA.","length":7,"r":35,"c":19},
+{"number":364,"direction":"down","clue":"Boy: Rearrange U R A T R. Starts with A.","length":5,"r":35,"c":25},
+{"number":365,"direction":"down","clue":"Boy: Read OEDIH backwards.","length":5,"r":35,"c":41},
+{"number":366,"direction":"across","clue":"Girl: Keep Z and A at the ends; reverse the middle letters YO.","length":4,"r":35,"c":47},
+{"number":367,"direction":"down","clue":"Boy: Keep L and M at the ends; reverse the middle letters AI.","length":4,"r":35,"c":72},
+{"number":368,"direction":"down","clue":"Boy: Read NARAB backwards.","length":5,"r":35,"c":91},
+{"number":369,"direction":"across","clue":"Girl: Read ITIS backwards.","length":4,"r":36,"c":3},
+{"number":369,"direction":"down","clue":"Boy: Read NEROS backwards.","length":5,"r":36,"c":3},
+{"number":370,"direction":"down","clue":"Boy: Rearrange A N M I R. Starts with I.","length":5,"r":36,"c":6},
+{"number":371,"direction":"down","clue":"Boy: Read ORIC backwards.","length":4,"r":36,"c":29},
+{"number":372,"direction":"across","clue":"Girl: Rearrange D A O R. Starts with D.","length":4,"r":36,"c":31},
+{"number":372,"direction":"down","clue":"Boy: Rearrange A E V I D D. Starts with D.","length":6,"r":36,"c":31},
+{"number":373,"direction":"down","clue":"Boy: Rearrange R L B E A T. Starts with A.","length":6,"r":36,"c":34},
+{"number":374,"direction":"across","clue":"Girl: Read ANIPSED backwards.","length":7,"r":36,"c":37},
+{"number":375,"direction":"across","clue":"Girl: Read ENIHPESOJ backwards.","length":9,"r":36,"c":57},
+{"number":376,"direction":"down","clue":"Boy: Keep A and S at the ends; reverse the middle letters REDN.","length":6,"r":36,"c":74},
+{"number":377,"direction":"across","clue":"Girl: Keep H and A at the ends; reverse the middle letters TTEIRNE.","length":9,"r":36,"c":79},
+{"number":377,"direction":"down","clue":"Boy: Read HGUH backwards.","length":4,"r":36,"c":79},
+{"number":378,"direction":"down","clue":"Boy: Rearrange A E D K R. Starts with R.","length":5,"r":36,"c":82},
+{"number":379,"direction":"down","clue":"Boy: Rearrange E N X R E A D A L. Starts with A.","length":9,"r":36,"c":87},
+{"number":380,"direction":"across","clue":"Girl: Keep M and A at the ends; reverse the middle letters NU.","length":4,"r":36,"c":93},
+{"number":381,"direction":"down","clue":"Boy: Rearrange L A H B D L A U. Starts with A.","length":8,"r":36,"c":96},
+{"number":382,"direction":"across","clue":"Girl: Rearrange N N O A M. Starts with M.","length":5,"r":37,"c":6},
+{"number":383,"direction":"across","clue":"Girl: Read ARIAS backwards.","length":5,"r":37,"c":12},
+{"number":384,"direction":"across","clue":"Girl: Rearrange I A L S. Starts with L.","length":4,"r":37,"c":28},
+{"number":385,"direction":"across","clue":"Girl: Read YELHSA backwards.","length":6,"r":37,"c":44},
+{"number":386,"direction":"across","clue":"Girl: Rearrange A F N A D E R N. Starts with F.","length":8,"r":37,"c":65},
+{"number":387,"direction":"across","clue":"Girl: Rearrange O A N R. Starts with N.","length":4,"r":37,"c":74},
+{"number":388,"direction":"down","clue":"Boy: Read VATSUG backwards.","length":6,"r":37,"c":98},
+{"number":389,"direction":"down","clue":"Boy: Read LEAJ backwards.","length":4,"r":38,"c":11},
+{"number":390,"direction":"down","clue":"Boy: Keep C and R at the ends; reverse the middle letters EHPOTSIRH.","length":11,"r":38,"c":19},
+{"number":391,"direction":"down","clue":"Boy: Read NAITSAB backwards.","length":7,"r":38,"c":22},
+{"number":392,"direction":"across","clue":"Girl: Read YCUL backwards.","length":4,"r":38,"c":24},
+{"number":393,"direction":"across","clue":"Girl: Keep F and S at the ends; reverse the middle letters ECNAR.","length":7,"r":38,"c":36},
+{"number":394,"direction":"down","clue":"Boy: Rearrange T C A O. Starts with C.","length":4,"r":38,"c":59},
+{"number":395,"direction":"across","clue":"Girl: Read ANNADA backwards.","length":6,"r":38,"c":89},
+{"number":395,"direction":"down","clue":"Boy: Rearrange E S E A L I K. Starts with A.","length":7,"r":38,"c":89},
+{"number":396,"direction":"across","clue":"Girl: Keep L and A at the ends; reverse the middle letters LYE.","length":5,"r":39,"c":2},
+{"number":397,"direction":"across","clue":"Girl: Read AIFOS backwards.","length":5,"r":39,"c":28},
+{"number":398,"direction":"down","clue":"Boy: Rearrange I N K A. Starts with K.","length":4,"r":39,"c":55},
+{"number":399,"direction":"down","clue":"Boy: Rearrange A P B O L. Starts with P.","length":5,"r":39,"c":57},
+{"number":400,"direction":"down","clue":"Boy: Keep A and L at the ends; reverse the middle letters EIR.","length":5,"r":39,"c":62},
+{"number":401,"direction":"across","clue":"Girl: Keep N and A at the ends; reverse the middle letters DE.","length":4,"r":39,"c":73},
+{"number":402,"direction":"across","clue":"Girl: Rearrange X B E A T I R. Starts with B.","length":7,"r":39,"c":81},
+{"number":403,"direction":"across","clue":"Girl: Rearrange I N O E L C. Starts with N.","length":6,"r":40,"c":6},
+{"number":404,"direction":"down","clue":"Boy: Rearrange A N H A C D R. Starts with C.","length":7,"r":40,"c":8},
+{"number":405,"direction":"down","clue":"Boy: Read MEC backwards.","length":3,"r":40,"c":14},
+{"number":406,"direction":"across","clue":"Girl: Rearrange M S R S I A A. Starts with M.","length":7,"r":40,"c":17},
+{"number":407,"direction":"across","clue":"Girl: Keep G and N at the ends; reverse the middle letters EHCTER.","length":8,"r":40,"c":33},
+{"number":408,"direction":"across","clue":"Girl: Read AYAROS backwards.","length":6,"r":40,"c":43},
+{"number":408,"direction":"down","clue":"Boy: Keep S and L at the ends; reverse the middle letters EUMA.","length":6,"r":40,"c":43},
+{"number":409,"direction":"down","clue":"Boy: Rearrange O R Y. Starts with R.","length":3,"r":40,"c":45},
+{"number":410,"direction":"down","clue":"Boy: Keep A and E at the ends; reverse the middle letters RDN.","length":5,"r":40,"c":48},
+{"number":411,"direction":"down","clue":"Boy: Keep S and O at the ends; reverse the middle letters IGRE.","length":6,"r":40,"c":50},
+{"number":412,"direction":"across","clue":"Girl: Rearrange A I R A S P. Starts with P.","length":6,"r":40,"c":52},
+{"number":412,"direction":"down","clue":"Boy: Read LACSAP backwards.","length":6,"r":40,"c":52},
+{"number":413,"direction":"across","clue":"Girl: Read ASEREHT backwards.","length":7,"r":40,"c":59},
+{"number":414,"direction":"down","clue":"Boy: Keep T and S at the ends; reverse the middle letters AIBO.","length":6,"r":40,"c":71},
+{"number":415,"direction":"down","clue":"Boy: Read HANOJ backwards.","length":5,"r":40,"c":80},
+{"number":416,"direction":"across","clue":"Girl: Rearrange S L I E. Starts with L.","length":4,"r":41,"c":11},
+{"number":417,"direction":"down","clue":"Boy: Keep I and O at the ends; reverse the middle letters GA.","length":4,"r":41,"c":12},
+{"number":418,"direction":"across","clue":"Girl: Keep A and E at the ends; reverse the middle letters ILEM.","length":6,"r":41,"c":26},
+{"number":419,"direction":"down","clue":"Boy: Keep M and A at the ends; reverse the middle letters SU.","length":4,"r":41,"c":27},
+{"number":420,"direction":"down","clue":"Boy: Keep S and N at the ends; reverse the middle letters AFET.","length":6,"r":41,"c":66},
+{"number":421,"direction":"down","clue":"Boy: Keep M and A at the ends; reverse the middle letters KI.","length":4,"r":41,"c":68},
+{"number":422,"direction":"across","clue":"Girl: Keep L and A at the ends; reverse the middle letters SIUO.","length":6,"r":41,"c":70},
+{"number":423,"direction":"down","clue":"Boy: Read REKLI backwards.","length":5,"r":41,"c":73},
+{"number":424,"direction":"across","clue":"Girl: Keep A and A at the ends; reverse the middle letters KINN.","length":6,"r":41,"c":85},
+{"number":425,"direction":"across","clue":"Girl: Rearrange T A A A I L N. Starts with N.","length":7,"r":41,"c":92},
+{"number":426,"direction":"across","clue":"Girl: Keep K and A at the ends; reverse the middle letters RA.","length":4,"r":42,"c":7},
+{"number":427,"direction":"across","clue":"Girl: Read AILISAV backwards.","length":7,"r":42,"c":17},
+{"number":428,"direction":"down","clue":"Boy: Keep E and Y at the ends; reverse the middle letters NEGV.","length":6,"r":42,"c":25},
+{"number":429,"direction":"down","clue":"Boy: Read OTOKAM backwards.","length":6,"r":42,"c":36},
+{"number":430,"direction":"down","clue":"Boy: Rearrange R U R A H T. Starts with A.","length":6,"r":42,"c":38},
+{"number":431,"direction":"across","clue":"Girl: Read AYAM backwards.","length":4,"r":42,"c":43},
+{"number":432,"direction":"across","clue":"Girl: Keep D and S at the ends; reverse the middle letters IRO.","length":5,"r":42,"c":48},
+{"number":433,"direction":"down","clue":"Boy: Read SAMOT backwards.","length":5,"r":42,"c":60},
+{"number":434,"direction":"across","clue":"Girl: Read EITTOD backwards.","length":6,"r":42,"c":64},
+{"number":435,"direction":"down","clue":"Boy: Rearrange A O I U D L C. Starts with C.","length":7,"r":42,"c":77},
+{"number":436,"direction":"across","clue":"Girl: Rearrange I N A N. Starts with N.","length":4,"r":42,"c":80},
+{"number":437,"direction":"across","clue":"Girl: Read ANSEV backwards.","length":5,"r":43,"c":25},
+{"number":438,"direction":"down","clue":"Boy: Read IOR backwards.","length":3,"r":43,"c":32},
+{"number":439,"direction":"across","clue":"Girl: Keep B and E at the ends; reverse the middle letters CIRTAE.","length":8,"r":43,"c":34},
+{"number":439,"direction":"down","clue":"Boy: Keep B and T at the ends; reverse the middle letters CIDENE.","length":8,"r":43,"c":34},
+{"number":440,"direction":"down","clue":"Boy: Read NOREMAC backwards.","length":7,"r":43,"c":40},
+{"number":441,"direction":"across","clue":"Girl: Read YLLOH backwards.","length":5,"r":43,"c":59},
+{"number":442,"direction":"across","clue":"Girl: Read ANILORAK backwards.","length":8,"r":43,"c":73},
+{"number":443,"direction":"across","clue":"Girl: Read LESEIL backwards.","length":6,"r":43,"c":85},
+{"number":444,"direction":"down","clue":"Boy: Read ESOJ backwards.","length":4,"r":43,"c":92},
+{"number":445,"direction":"down","clue":"Boy: Rearrange V L P E A. Starts with P.","length":5,"r":44,"c":1},
+{"number":446,"direction":"down","clue":"Boy: Rearrange K C E I D B R O R. Starts with B.","length":9,"r":44,"c":3},
+{"number":447,"direction":"across","clue":"Girl: Keep K and A at the ends; reverse the middle letters RDNE.","length":6,"r":44,"c":5},
+{"number":447,"direction":"down","clue":"Boy: Keep K and N at the ends; reverse the middle letters AREI.","length":6,"r":44,"c":5},
+{"number":448,"direction":"down","clue":"Boy: Rearrange R O A A L V. Starts with A.","length":6,"r":44,"c":10},
+{"number":449,"direction":"across","clue":"Girl: Rearrange D N G W N L Y O E. Starts with G.","length":9,"r":44,"c":14},
+{"number":449,"direction":"down","clue":"Boy: Keep G and O at the ends; reverse the middle letters LRACNAI.","length":9,"r":44,"c":14},
+{"number":450,"direction":"down","clue":"Boy: Read LAYE backwards.","length":4,"r":44,"c":16},
+{"number":451,"direction":"down","clue":"Boy: Read IRUY backwards.","length":4,"r":44,"c":21},
+{"number":452,"direction":"across","clue":"Girl: Read ENOID backwards.","length":5,"r":44,"c":30},
+{"number":453,"direction":"down","clue":"Boy: Rearrange E I L V. Starts with L.","length":4,"r":44,"c":45},
+{"number":454,"direction":"across","clue":"Girl: Read ANILEM backwards.","length":6,"r":44,"c":47},
+{"number":455,"direction":"down","clue":"Boy: Keep J and N at the ends; reverse the middle letters AVO.","length":5,"r":44,"c":56},
+{"number":456,"direction":"across","clue":"Girl: Rearrange V A A I F L. Starts with F.","length":6,"r":44,"c":66},
+{"number":457,"direction":"down","clue":"Boy: Keep D and E at the ends; reverse the middle letters TNA.","length":5,"r":44,"c":82},
+{"number":458,"direction":"down","clue":"Boy: Read SINNAY backwards.","length":6,"r":44,"c":95},
+{"number":459,"direction":"down","clue":"Boy: Keep A and I at the ends; reverse the middle letters R.","length":3,"r":45,"c":23},
+{"number":460,"direction":"across","clue":"Girl: Read EILLIM backwards.","length":6,"r":45,"c":40},
+{"number":461,"direction":"down","clue":"Boy: Read ACUL backwards.","length":4,"r":45,"c":42},
+{"number":462,"direction":"across","clue":"Girl: Rearrange N L A O I E. Starts with N.","length":6,"r":45,"c":55},
+{"number":463,"direction":"down","clue":"Boy: Keep A and O at the ends; reverse the middle letters ILERU.","length":7,"r":45,"c":63},
+{"number":464,"direction":"down","clue":"Boy: Keep E and S at the ends; reverse the middle letters AIL.","length":5,"r":45,"c":79},
+{"number":465,"direction":"down","clue":"Boy: Read SANOJ backwards.","length":5,"r":45,"c":84},
+{"number":466,"direction":"down","clue":"Boy: Keep C and N at the ends; reverse the middle letters ILO.","length":5,"r":45,"c":98},
+{"number":467,"direction":"across","clue":"Girl: Read TELOIV backwards.","length":6,"r":46,"c":1},
+{"number":468,"direction":"across","clue":"Girl: Rearrange V V A A I N I. Starts with V.","length":7,"r":46,"c":10},
+{"number":469,"direction":"across","clue":"Girl: Rearrange J A A M. Starts with M.","length":4,"r":46,"c":27},
+{"number":470,"direction":"down","clue":"Boy: Rearrange A O I J Q U N. Starts with J.","length":7,"r":46,"c":29},
+{"number":471,"direction":"across","clue":"Girl: Rearrange E G R D T R U E. Starts with G.","length":8,"r":46,"c":33},
+{"number":472,"direction":"down","clue":"Boy: Read ONAIZIT backwards.","length":7,"r":46,"c":48},
+{"number":473,"direction":"down","clue":"Boy: Read ORIHSOT backwards.","length":7,"r":46,"c":54},
+{"number":474,"direction":"across","clue":"Girl: Read NASUS backwards.","length":5,"r":46,"c":62},
+{"number":475,"direction":"down","clue":"Boy: Read SYHR backwards.","length":4,"r":46,"c":69},
+{"number":476,"direction":"across","clue":"Girl: Keep C and A at the ends; reverse the middle letters LEDNA.","length":7,"r":46,"c":74},
+{"number":477,"direction":"across","clue":"Girl: Keep M and A at the ends; reverse the middle letters I.","length":3,"r":46,"c":86},
+{"number":477,"direction":"down","clue":"Boy: Read OCRAM backwards.","length":5,"r":46,"c":86},
+{"number":478,"direction":"across","clue":"Girl: Read ANIGER backwards.","length":6,"r":46,"c":91},
+{"number":479,"direction":"across","clue":"Girl: Keep F and Y at the ends; reverse the middle letters TICILE.","length":8,"r":47,"c":18},
+{"number":480,"direction":"across","clue":"Girl: Read ARAIC backwards.","length":5,"r":47,"c":47},
+{"number":481,"direction":"across","clue":"Girl: Read EILAROC backwards.","length":7,"r":47,"c":53},
+{"number":482,"direction":"down","clue":"Boy: Keep E and O at the ends; reverse the middle letters CIRN.","length":6,"r":47,"c":59},
+{"number":483,"direction":"across","clue":"Girl: Keep T and A at the ends; reverse the middle letters INA.","length":5,"r":47,"c":82},
+{"number":484,"direction":"down","clue":"Boy: Rearrange R F D L C F I O. Starts with C.","length":8,"r":47,"c":89},
+{"number":485,"direction":"across","clue":"Girl: Read ANRIM backwards.","length":5,"r":48,"c":8},
+{"number":486,"direction":"down","clue":"Boy: Rearrange N S E A. Starts with S.","length":4,"r":48,"c":27},
+{"number":487,"direction":"down","clue":"Boy: Read DNANIDREF backwards.","length":9,"r":48,"c":46},
+{"number":488,"direction":"across","clue":"Girl: Rearrange A L L Y. Starts with L.","length":4,"r":48,"c":68},
+{"number":489,"direction":"down","clue":"Boy: Keep A and D at the ends; reverse the middle letters NAMR.","length":6,"r":48,"c":71},
+{"number":490,"direction":"across","clue":"Girl: Read ARORUA backwards.","length":6,"r":48,"c":74},
+{"number":491,"direction":"across","clue":"Girl: Keep E and A at the ends; reverse the middle letters ZIL.","length":5,"r":48,"c":88},
+{"number":492,"direction":"down","clue":"Boy: Read MIKA backwards.","length":4,"r":48,"c":92},
+{"number":493,"direction":"across","clue":"Girl: Keep T and A at the ends; reverse the middle letters NIR.","length":5,"r":49,"c":2},
+{"number":494,"direction":"across","clue":"Girl: Keep S and A at the ends; reverse the middle letters NIKA.","length":6,"r":49,"c":13},
+{"number":495,"direction":"down","clue":"Boy: Keep N and L at the ends; reverse the middle letters IE.","length":4,"r":49,"c":17},
+{"number":496,"direction":"across","clue":"Girl: Keep E and E at the ends; reverse the middle letters IDOL.","length":6,"r":49,"c":22},
+{"number":497,"direction":"down","clue":"Boy: Rearrange J E N D A. Starts with D.","length":5,"r":49,"c":25},
+{"number":498,"direction":"across","clue":"Girl: Rearrange E A N C I J Q U L E. Starts with J.","length":10,"r":49,"c":32},
+{"number":498,"direction":"down","clue":"Boy: Rearrange E E N J R I M A. Starts with J.","length":8,"r":49,"c":32},
+{"number":499,"direction":"down","clue":"Boy: Read LENOIL backwards.","length":6,"r":49,"c":38},
+{"number":500,"direction":"down","clue":"Boy: Keep E and E at the ends; reverse the middle letters NEGU.","length":6,"r":49,"c":41},
+{"number":501,"direction":"across","clue":"Girl: Keep E and H at the ends; reverse the middle letters TEBAZIL.","length":9,"r":49,"c":46},
+{"number":502,"direction":"down","clue":"Boy: Read YRRAB backwards.","length":5,"r":49,"c":51},
+{"number":503,"direction":"across","clue":"Girl: Rearrange N R L I O S D A. Starts with R.","length":8,"r":49,"c":59},
+{"number":504,"direction":"down","clue":"Boy: Read NAMIELUS backwards.","length":8,"r":49,"c":61},
+{"number":505,"direction":"down","clue":"Boy: Read NEEVAN backwards.","length":6,"r":49,"c":65},
+{"number":506,"direction":"across","clue":"Girl: Rearrange E I T K S N R. Starts with K.","length":7,"r":49,"c":92},
+{"number":507,"direction":"down","clue":"Boy: Read NABRU backwards.","length":5,"r":50,"c":9},
+{"number":508,"direction":"down","clue":"Boy: Rearrange S R C L A O. Starts with C.","length":6,"r":50,"c":44},
+{"number":509,"direction":"down","clue":"Boy: Keep M and E at the ends; reverse the middle letters CIRUA.","length":7,"r":50,"c":57},
+{"number":510,"direction":"across","clue":"Girl: Rearrange E N G W. Starts with G.","length":4,"r":50,"c":73},
+{"number":511,"direction":"down","clue":"Boy: Rearrange N A E T H. Starts with E.","length":5,"r":50,"c":75},
+{"number":512,"direction":"across","clue":"Girl: Rearrange A S F O J E. Starts with J.","length":6,"r":50,"c":85},
+{"number":512,"direction":"down","clue":"Boy: Read NAEJ backwards.","length":4,"r":50,"c":85},
+{"number":513,"direction":"down","clue":"Boy: Rearrange A M R I. Starts with R.","length":4,"r":51,"c":5},
+{"number":514,"direction":"across","clue":"Girl: Read ASSIRALC backwards.","length":8,"r":51,"c":13},
+{"number":515,"direction":"down","clue":"Boy: Keep S and H at the ends; reverse the middle letters TRAHDDI.","length":9,"r":51,"c":19},
+{"number":516,"direction":"across","clue":"Girl: Keep J and R at the ends; reverse the middle letters EFINNE.","length":8,"r":51,"c":25},
+{"number":517,"direction":"across","clue":"Girl: Keep G and E at the ends; reverse the middle letters NIDLARE.","length":9,"r":51,"c":41},
+{"number":518,"direction":"across","clue":"Girl: Read ATIR backwards.","length":4,"r":51,"c":54},
+{"number":519,"direction":"across","clue":"Girl: Keep V and A at the ends; reverse the middle letters IRELA.","length":7,"r":51,"c":65},
+{"number":520,"direction":"across","clue":"Girl: Read ALLEZ backwards.","length":5,"r":51,"c":77},
+{"number":520,"direction":"down","clue":"Boy: Read YRAHCAZ backwards.","length":7,"r":51,"c":77},
+{"number":521,"direction":"down","clue":"Boy: Read HSANIVA backwards.","length":7,"r":51,"c":81},
+{"number":522,"direction":"down","clue":"Boy: Read NAVY backwards.","length":4,"r":51,"c":83},
+{"number":523,"direction":"across","clue":"Girl: Keep M and A at the ends; reverse the middle letters LECRA.","length":7,"r":51,"c":92},
+{"number":524,"direction":"down","clue":"Boy: Read KNEC backwards.","length":4,"r":51,"c":95},
+{"number":525,"direction":"down","clue":"Boy: Rearrange D U B A L. Starts with A.","length":5,"r":51,"c":98},
+{"number":526,"direction":"down","clue":"Boy: Rearrange B O Z A. Starts with B.","length":4,"r":52,"c":0},
+{"number":527,"direction":"across","clue":"Girl: Read ANAIK backwards.","length":5,"r":52,"c":3},
+{"number":528,"direction":"down","clue":"Boy: Read LONAMI backwards.","length":6,"r":52,"c":21},
+{"number":529,"direction":"down","clue":"Boy: Rearrange G A H R A M. Starts with G.","length":6,"r":52,"c":23},
+{"number":530,"direction":"across","clue":"Girl: Rearrange D A I N M S O. Starts with M.","length":7,"r":52,"c":32},
+{"number":531,"direction":"down","clue":"Boy: Rearrange W D R A E N. Starts with A.","length":6,"r":52,"c":73},
+{"number":532,"direction":"across","clue":"Girl: Rearrange V N V I A I. Starts with V.","length":6,"r":52,"c":81},
+{"number":533,"direction":"across","clue":"Girl: Keep L and A at the ends; reverse the middle letters LO.","length":4,"r":52,"c":88},
+{"number":534,"direction":"down","clue":"Boy: Rearrange F R L A E D. Starts with A.","length":6,"r":52,"c":91},
+{"number":535,"direction":"down","clue":"Boy: Read NAITSABES backwards.","length":9,"r":53,"c":16},
+{"number":536,"direction":"across","clue":"Girl: Keep M and A at the ends; reverse the middle letters DNARI.","length":7,"r":53,"c":21},
+{"number":537,"direction":"down","clue":"Boy: Read NAHSRAD backwards.","length":7,"r":53,"c":26},
+{"number":538,"direction":"across","clue":"Girl: Read ENILEGNAVE backwards.","length":10,"r":53,"c":38},
+{"number":539,"direction":"across","clue":"Girl: Keep I and A at the ends; reverse the middle letters NYR.","length":5,"r":53,"c":49},
+{"number":540,"direction":"across","clue":"Girl: Keep E and E at the ends; reverse the middle letters SIL.","length":5,"r":53,"c":65},
+{"number":541,"direction":"down","clue":"Boy: Rearrange C P E N R E S. Starts with S.","length":7,"r":53,"c":68},
+{"number":542,"direction":"across","clue":"Girl: Keep D and A at the ends; reverse the middle letters NNO.","length":5,"r":53,"c":71},
+{"number":543,"direction":"across","clue":"Girl: Keep A and I at the ends; reverse the middle letters LAJN.","length":6,"r":54,"c":0},
+{"number":544,"direction":"across","clue":"Girl: Keep A and S at the ends; reverse the middle letters ENG.","length":5,"r":54,"c":7},
+{"number":544,"direction":"down","clue":"Boy: Read NAIRDA backwards.","length":6,"r":54,"c":7},
+{"number":545,"direction":"down","clue":"Boy: Read OGAITNAS backwards.","length":8,"r":54,"c":11},
+{"number":546,"direction":"across","clue":"Girl: Read ARDNAEL backwards.","length":7,"r":54,"c":15},
+{"number":547,"direction":"across","clue":"Girl: Rearrange R I E M A L. Starts with M.","length":6,"r":54,"c":31},
+{"number":548,"direction":"down","clue":"Boy: Read NIWRE backwards.","length":5,"r":54,"c":34},
+{"number":549,"direction":"down","clue":"Boy: Read ARIKA backwards.","length":5,"r":54,"c":36},
+{"number":550,"direction":"down","clue":"Boy: Rearrange R L C A. Starts with C.","length":4,"r":54,"c":48},
+{"number":551,"direction":"across","clue":"Girl: Keep S and L at the ends; reverse the middle letters IVE.","length":5,"r":54,"c":54},
+{"number":552,"direction":"down","clue":"Boy: Rearrange A N E M O. Starts with E.","length":5,"r":54,"c":55},
+{"number":553,"direction":"down","clue":"Boy: Rearrange I E N D L O. Starts with L.","length":6,"r":54,"c":63},
+{"number":554,"direction":"down","clue":"Boy: Keep C and B at the ends; reverse the middle letters ELA.","length":5,"r":54,"c":79},
+{"number":555,"direction":"down","clue":"Boy: Keep E and T at the ends; reverse the middle letters SENR.","length":6,"r":54,"c":87},
+{"number":556,"direction":"across","clue":"Girl: Rearrange I O U M F K. Starts with F.","length":6,"r":54,"c":91},
+{"number":557,"direction":"down","clue":"Boy: Keep M and S at the ends; reverse the middle letters UIRA.","length":6,"r":54,"c":93},
+{"number":558,"direction":"down","clue":"Boy: Read RENREW backwards.","length":6,"r":55,"c":29},
+{"number":559,"direction":"down","clue":"Boy: Keep B and N at the ends; reverse the middle letters E.","length":3,"r":55,"c":39},
+{"number":560,"direction":"across","clue":"Girl: Keep K and A at the ends; reverse the middle letters INES.","length":6,"r":55,"c":43},
+{"number":560,"direction":"down","clue":"Boy: Read LRAK backwards.","length":4,"r":55,"c":43},
+{"number":561,"direction":"across","clue":"Girl: Keep G and E at the ends; reverse the middle letters CAR.","length":5,"r":55,"c":59},
+{"number":562,"direction":"down","clue":"Boy: Keep J and L at the ends; reverse the middle letters AMA.","length":5,"r":55,"c":71},
+{"number":563,"direction":"across","clue":"Girl: Keep A and A at the ends; reverse the middle letters NAY.","length":5,"r":55,"c":77},
+{"number":564,"direction":"down","clue":"Boy: Read ENAZ backwards.","length":4,"r":56,"c":1},
+{"number":565,"direction":"down","clue":"Boy: Rearrange A R P E S J. Starts with J.","length":6,"r":56,"c":5},
+{"number":566,"direction":"across","clue":"Girl: Rearrange R A M A N O. Starts with R.","length":6,"r":56,"c":7},
+{"number":567,"direction":"across","clue":"Girl: Rearrange L A M O P A. Starts with P.","length":6,"r":56,"c":18},
+{"number":568,"direction":"across","clue":"Girl: Rearrange A E I E S L L B. Starts with I.","length":8,"r":56,"c":25},
+{"number":569,"direction":"across","clue":"Girl: Keep W and Y at the ends; reverse the middle letters ENTIH.","length":7,"r":56,"c":34},
+{"number":570,"direction":"across","clue":"Girl: Keep M and M at the ends; reverse the middle letters AIRA.","length":6,"r":56,"c":50},
+{"number":571,"direction":"across","clue":"Girl: Rearrange E A S H N. Starts with S.","length":5,"r":56,"c":67},
+{"number":572,"direction":"across","clue":"Girl: Read EINAHPETS backwards.","length":9,"r":56,"c":81},
+{"number":573,"direction":"down","clue":"Boy: Keep P and L at the ends; reverse the middle letters UA.","length":4,"r":56,"c":84},
+{"number":574,"direction":"down","clue":"Boy: Keep T and E at the ends; reverse the middle letters CNERE.","length":7,"r":56,"c":97},
+{"number":575,"direction":"across","clue":"Girl: Read YAK backwards.","length":3,"r":57,"c":0},
+{"number":576,"direction":"down","clue":"Boy: Rearrange E E L N. Starts with N.","length":4,"r":57,"c":13},
+{"number":577,"direction":"across","clue":"Girl: Rearrange C A A L R. Starts with C.","length":5,"r":57,"c":41},
+{"number":577,"direction":"down","clue":"Boy: Keep C and R at the ends; reverse the middle letters ONNO.","length":6,"r":57,"c":41},
+{"number":578,"direction":"down","clue":"Boy: Rearrange A N T G U I S. Starts with A.","length":7,"r":57,"c":45},
+{"number":579,"direction":"across","clue":"Girl: Read ATINA backwards.","length":5,"r":57,"c":62},
+{"number":580,"direction":"across","clue":"Girl: Rearrange D Y W N E. Starts with W.","length":5,"r":57,"c":73},
+{"number":581,"direction":"across","clue":"Girl: Keep I and L at the ends; reverse the middle letters EBAS.","length":6,"r":57,"c":93},
+{"number":582,"direction":"down","clue":"Boy: Rearrange A J C K. Starts with J.","length":4,"r":58,"c":3},
+{"number":583,"direction":"across","clue":"Girl: Keep G and A at the ends; reverse the middle letters NILA.","length":6,"r":58,"c":25},
+{"number":584,"direction":"across","clue":"Girl: Rearrange D A N E I S. Starts with S.","length":6,"r":58,"c":32},
+{"number":585,"direction":"across","clue":"Girl: Read NONNAHS backwards.","length":7,"r":58,"c":51},
+{"number":585,"direction":"down","clue":"Boy: Keep S and M at the ends; reverse the middle letters ELA.","length":5,"r":58,"c":51},
+{"number":586,"direction":"down","clue":"Boy: Rearrange O R G E G. Starts with G.","length":5,"r":58,"c":59},
+{"number":587,"direction":"across","clue":"Girl: Read ZUL backwards.","length":3,"r":58,"c":83},
+{"number":588,"direction":"across","clue":"Girl: Read ATIS backwards.","length":4,"r":58,"c":87},
+{"number":589,"direction":"across","clue":"Girl: Keep V and A at the ends; reverse the middle letters RE.","length":4,"r":59,"c":0},
+{"number":589,"direction":"down","clue":"Boy: Keep V and R at the ends; reverse the middle letters EKLO.","length":6,"r":59,"c":0},
+{"number":590,"direction":"across","clue":"Girl: Keep P and Y at the ends; reverse the middle letters NNE.","length":5,"r":59,"c":5},
+{"number":591,"direction":"across","clue":"Girl: Read AISSELA backwards.","length":7,"r":59,"c":11},
+{"number":592,"direction":"across","clue":"Girl: Read NELEH backwards.","length":5,"r":59,"c":19},
+{"number":593,"direction":"down","clue":"Boy: Keep E and O at the ends; reverse the middle letters DRAUD.","length":7,"r":59,"c":20},
+{"number":594,"direction":"down","clue":"Boy: Keep O and O at the ends; reverse the middle letters TT.","length":4,"r":59,"c":31},
+{"number":595,"direction":"down","clue":"Boy: Read SENNAHOJ backwards.","length":8,"r":59,"c":39},
+{"number":596,"direction":"across","clue":"Girl: Read ASIUL backwards.","length":5,"r":59,"c":44},
+{"number":597,"direction":"across","clue":"Girl: Rearrange N E L I D B A. Starts with B.","length":7,"r":59,"c":58},
+{"number":598,"direction":"across","clue":"Girl: Read ALLEIRA backwards.","length":7,"r":59,"c":67},
+{"number":599,"direction":"down","clue":"Boy: Read ZIZA backwards.","length":4,"r":59,"c":73},
+{"number":600,"direction":"down","clue":"Boy: Read ZSOTRAB backwards.","length":7,"r":59,"c":75},
+{"number":601,"direction":"down","clue":"Boy: Rearrange I Z A D. Starts with Z.","length":4,"r":59,"c":78},
+{"number":602,"direction":"down","clue":"Boy: Rearrange F R E E F J Y. Starts with J.","length":7,"r":59,"c":80},
+{"number":603,"direction":"down","clue":"Boy: Read OIBESUE backwards.","length":7,"r":59,"c":82},
+{"number":604,"direction":"across","clue":"Girl: Read ETTESOJ backwards.","length":7,"r":59,"c":91},
+{"number":605,"direction":"down","clue":"Boy: Read AMASO backwards.","length":5,"r":59,"c":92},
+{"number":606,"direction":"down","clue":"Boy: Rearrange A K M R. Starts with M.","length":4,"r":60,"c":18},
+{"number":607,"direction":"across","clue":"Girl: Read YNATTIRB backwards.","length":8,"r":60,"c":28},
+{"number":608,"direction":"across","clue":"Girl: Rearrange Y E N N O V. Starts with Y.","length":6,"r":60,"c":37},
+{"number":609,"direction":"across","clue":"Girl: Rearrange A W E. Starts with E.","length":3,"r":60,"c":53},
+{"number":610,"direction":"down","clue":"Boy: Keep W and E at the ends; reverse the middle letters NYA.","length":5,"r":60,"c":54},
+{"number":611,"direction":"down","clue":"Boy: Read IHSOTAS backwards.","length":7,"r":60,"c":57},
+{"number":612,"direction":"across","clue":"Girl: Keep J and E at the ends; reverse the middle letters NA.","length":4,"r":60,"c":77},
+{"number":613,"direction":"down","clue":"Boy: Rearrange W L M A I I L. Starts with W.","length":7,"r":60,"c":85},
+{"number":614,"direction":"down","clue":"Boy: Keep D and N at the ends; reverse the middle letters OI.","length":4,"r":60,"c":90},
+{"number":615,"direction":"down","clue":"Boy: Keep T and N at the ends; reverse the middle letters AKRA.","length":6,"r":60,"c":99},
+{"number":616,"direction":"across","clue":"Girl: Keep K and A at the ends; reverse the middle letters NIRA.","length":6,"r":61,"c":3},
+{"number":617,"direction":"down","clue":"Boy: Keep A and O at the ends; reverse the middle letters INOTN.","length":7,"r":61,"c":4},
+{"number":618,"direction":"down","clue":"Boy: Rearrange N O A F L O S. Starts with A.","length":7,"r":61,"c":8},
+{"number":619,"direction":"across","clue":"Girl: Rearrange A R A U N. Starts with A.","length":5,"r":61,"c":18},
+{"number":620,"direction":"down","clue":"Boy: Rearrange K R U T. Starts with K.","length":4,"r":61,"c":24},
+{"number":621,"direction":"across","clue":"Girl: Keep K and E at the ends; reverse the middle letters NIREHTA.","length":9,"r":61,"c":43},
+{"number":622,"direction":"across","clue":"Girl: Keep R and A at the ends; reverse the middle letters TANE.","length":6,"r":61,"c":59},
+{"number":623,"direction":"down","clue":"Boy: Rearrange R O H N A A. Starts with A.","length":6,"r":61,"c":62},
+{"number":624,"direction":"across","clue":"Girl: Read ARAIHC backwards.","length":6,"r":61,"c":71},
+{"number":625,"direction":"across","clue":"Girl: Keep S and A at the ends; reverse the middle letters INO.","length":5,"r":61,"c":82},
+{"number":626,"direction":"across","clue":"Girl: Keep K and A at the ends; reverse the middle letters RI.","length":4,"r":61,"c":89},
+{"number":627,"direction":"across","clue":"Girl: Keep A and A at the ends; reverse the middle letters ICAC.","length":6,"r":61,"c":94},
+{"number":628,"direction":"down","clue":"Boy: Rearrange M H I A C. Starts with C.","length":5,"r":61,"c":95},
+{"number":629,"direction":"down","clue":"Boy: Read INNAVOIG backwards.","length":8,"r":62,"c":26},
+{"number":630,"direction":"down","clue":"Boy: Rearrange L O N N E X. Starts with L.","length":6,"r":62,"c":33},
+{"number":631,"direction":"across","clue":"Girl: Keep E and A at the ends; reverse the middle letters NIM.","length":5,"r":62,"c":35},
+{"number":632,"direction":"down","clue":"Boy: Read NOLRAM backwards.","length":6,"r":62,"c":36},
+{"number":633,"direction":"across","clue":"Girl: Keep M and Y at the ends; reverse the middle letters RA.","length":4,"r":62,"c":51},
+{"number":634,"direction":"down","clue":"Boy: Read RAMU backwards.","length":4,"r":62,"c":67},
+{"number":635,"direction":"down","clue":"Boy: Rearrange E L N A R N T. Starts with L.","length":7,"r":62,"c":70},
+{"number":636,"direction":"across","clue":"Girl: Keep D and E at the ends; reverse the middle letters NFA.","length":5,"r":62,"c":78},
+{"number":637,"direction":"across","clue":"Girl: Keep K and A at the ends; reverse the middle letters ITA.","length":5,"r":63,"c":2},
+{"number":638,"direction":"across","clue":"Girl: Keep V and A at the ends; reverse the middle letters INIGRI.","length":8,"r":63,"c":22},
+{"number":638,"direction":"down","clue":"Boy: Read ELISAV backwards.","length":6,"r":63,"c":22},
+{"number":639,"direction":"down","clue":"Boy: Rearrange A A S N. Starts with A.","length":4,"r":63,"c":29},
+{"number":640,"direction":"across","clue":"Girl: Read ADNERB backwards.","length":6,"r":63,"c":42},
+{"number":641,"direction":"down","clue":"Boy: Keep R and L at the ends; reverse the middle letters LESSU.","length":7,"r":63,"c":43},
+{"number":642,"direction":"down","clue":"Boy: Read SUIRAD backwards.","length":6,"r":63,"c":46},
+{"number":643,"direction":"down","clue":"Boy: Rearrange E K N I J. Starts with K.","length":5,"r":63,"c":50},
+{"number":644,"direction":"across","clue":"Girl: Read IMEON backwards.","length":5,"r":63,"c":64},
+{"number":645,"direction":"across","clue":"Girl: Read AVE backwards.","length":3,"r":63,"c":70},
+{"number":646,"direction":"down","clue":"Boy: Keep R and D at the ends; reverse the middle letters NALO.","length":6,"r":63,"c":77},
+{"number":647,"direction":"across","clue":"Girl: Read LATNAHC backwards.","length":7,"r":63,"c":87},
+{"number":648,"direction":"down","clue":"Boy: Rearrange R E H N Y. Starts with H.","length":5,"r":63,"c":88},
+{"number":649,"direction":"across","clue":"Girl: Keep B and T at the ends; reverse the middle letters IGRI.","length":6,"r":64,"c":12},
+{"number":650,"direction":"down","clue":"Boy: Keep R and I at the ends; reverse the middle letters ME.","length":4,"r":64,"c":14},
+{"number":651,"direction":"down","clue":"Boy: Keep T and T at the ends; reverse the middle letters LUABIH.","length":8,"r":64,"c":17},
+{"number":652,"direction":"down","clue":"Boy: Read SELRAHC backwards.","length":7,"r":64,"c":31},
+{"number":653,"direction":"down","clue":"Boy: Read OZNE backwards.","length":4,"r":64,"c":48},
+{"number":654,"direction":"down","clue":"Boy: Rearrange I S M L A. Starts with S.","length":5,"r":64,"c":52},
+{"number":655,"direction":"across","clue":"Girl: Keep S and R at the ends; reverse the middle letters EMMU.","length":6,"r":64,"c":57},
+{"number":656,"direction":"down","clue":"Boy: Read SAIHTAM backwards.","length":7,"r":64,"c":59},
+{"number":657,"direction":"across","clue":"Girl: Read AILEHPO backwards.","length":7,"r":64,"c":77},
+{"number":658,"direction":"across","clue":"Girl: Read ADI backwards.","length":3,"r":64,"c":97},
+{"number":658,"direction":"down","clue":"Boy: Rearrange N A I H L. Starts with I.","length":5,"r":64,"c":97},
+{"number":659,"direction":"across","clue":"Girl: Rearrange N I E S. Starts with I.","length":4,"r":65,"c":3},
+{"number":660,"direction":"across","clue":"Girl: Keep N and A at the ends; reverse the middle letters KI.","length":4,"r":65,"c":8},
+{"number":661,"direction":"down","clue":"Boy: Keep K and D at the ends; reverse the middle letters ARNO.","length":6,"r":65,"c":10},
+{"number":662,"direction":"across","clue":"Girl: Read ESIOLEH backwards.","length":7,"r":65,"c":17},
+{"number":663,"direction":"across","clue":"Girl: Keep H and E at the ends; reverse the middle letters ROLENNA.","length":9,"r":65,"c":31},
+{"number":664,"direction":"across","clue":"Girl: Rearrange S A O R. Starts with R.","length":4,"r":65,"c":41},
+{"number":665,"direction":"across","clue":"Girl: Read ANNAN backwards.","length":5,"r":65,"c":48},
+{"number":666,"direction":"across","clue":"Girl: Read ANIGROEG backwards.","length":8,"r":65,"c":64},
+{"number":667,"direction":"down","clue":"Boy: Read RAZAELE backwards.","length":7,"r":65,"c":65},
+{"number":668,"direction":"across","clue":"Girl: Rearrange H L A Z E. Starts with H.","length":5,"r":65,"c":73},
+{"number":669,"direction":"down","clue":"Boy: Read NORAA backwards.","length":5,"r":65,"c":92},
+{"number":670,"direction":"across","clue":"Girl: Read LEME backwards.","length":4,"r":65,"c":94},
+{"number":671,"direction":"down","clue":"Boy: Keep J and B at the ends; reverse the middle letters OCA.","length":5,"r":66,"c":2},
+{"number":672,"direction":"across","clue":"Girl: Rearrange A S N A H T A. Starts with N.","length":7,"r":66,"c":25},
+{"number":673,"direction":"down","clue":"Boy: Read MAHARBA backwards.","length":7,"r":66,"c":28},
+{"number":674,"direction":"across","clue":"Girl: Keep C and A at the ends; reverse the middle letters TSILA.","length":7,"r":66,"c":54},
+{"number":674,"direction":"down","clue":"Boy: Rearrange E C L A R N C E. Starts with C.","length":8,"r":66,"c":54},
+{"number":675,"direction":"across","clue":"Girl: Read ARUAM backwards.","length":5,"r":66,"c":85},
+{"number":676,"direction":"across","clue":"Girl: Read KUONA backwards.","length":5,"r":67,"c":2},
+{"number":677,"direction":"across","clue":"Girl: Rearrange M I N A O. Starts with N.","length":5,"r":67,"c":10},
+{"number":678,"direction":"down","clue":"Boy: Read NAHOM backwards.","length":5,"r":67,"c":13},
+{"number":679,"direction":"down","clue":"Boy: Rearrange T E S P E H N. Starts with S.","length":7,"r":67,"c":20},
+{"number":680,"direction":"across","clue":"Girl: Read ENNAXOR backwards.","length":7,"r":67,"c":31},
+{"number":681,"direction":"across","clue":"Girl: Read ONUJ backwards.","length":4,"r":67,"c":45},
+{"number":682,"direction":"across","clue":"Girl: Keep T and A at the ends; reverse the middle letters EH.","length":4,"r":67,"c":63},
+{"number":683,"direction":"across","clue":"Girl: Keep E and A at the ends; reverse the middle letters KIR.","length":5,"r":67,"c":69},
+{"number":684,"direction":"down","clue":"Boy: Rearrange A I K. Starts with K.","length":3,"r":67,"c":72},
+{"number":685,"direction":"down","clue":"Boy: Rearrange I R G N F F I. Starts with G.","length":7,"r":67,"c":79},
+{"number":686,"direction":"down","clue":"Boy: Keep P and A at the ends; reverse the middle letters HSA.","length":5,"r":67,"c":83},
+{"number":687,"direction":"down","clue":"Boy: Rearrange A R G D A S P. Starts with G.","length":7,"r":67,"c":99},
+{"number":688,"direction":"down","clue":"Boy: Read NAHTAN backwards.","length":6,"r":68,"c":7},
+{"number":689,"direction":"across","clue":"Girl: Keep J and E at the ends; reverse the middle letters TTENAE.","length":8,"r":68,"c":15},
+{"number":689,"direction":"down","clue":"Boy: Keep J and L at the ends; reverse the middle letters EO.","length":4,"r":68,"c":15},
+{"number":690,"direction":"across","clue":"Girl: Read ARDNAS backwards.","length":6,"r":68,"c":24},
+{"number":691,"direction":"down","clue":"Boy: Keep M and O at the ends; reverse the middle letters ETTA.","length":6,"r":68,"c":40},
+{"number":692,"direction":"across","clue":"Girl: Keep E and A at the ends; reverse the middle letters MM.","length":4,"r":68,"c":51},
+{"number":693,"direction":"down","clue":"Boy: Keep F and N at the ends; reverse the middle letters NI.","length":4,"r":68,"c":56},
+{"number":694,"direction":"across","clue":"Girl: Read ALLIW backwards.","length":5,"r":68,"c":58},
+{"number":695,"direction":"down","clue":"Boy: Read SEMAJ backwards.","length":5,"r":68,"c":68},
+{"number":696,"direction":"across","clue":"Girl: Rearrange D R I N I A. Starts with I.","length":6,"r":68,"c":75},
+{"number":697,"direction":"down","clue":"Boy: Read ONRA backwards.","length":4,"r":68,"c":85},
+{"number":698,"direction":"down","clue":"Boy: Rearrange A H A T. Starts with T.","length":4,"r":68,"c":90},
+{"number":699,"direction":"across","clue":"Girl: Rearrange D A A N A M. Starts with A.","length":6,"r":68,"c":94},
+{"number":699,"direction":"down","clue":"Boy: Rearrange M B A A R. Starts with A.","length":5,"r":68,"c":94},
+{"number":700,"direction":"down","clue":"Boy: Rearrange A T N I U S. Starts with A.","length":6,"r":68,"c":96},
+{"number":701,"direction":"across","clue":"Girl: Read YOJ backwards.","length":3,"r":69,"c":1},
+{"number":702,"direction":"down","clue":"Boy: Rearrange A H A N K. Starts with H.","length":5,"r":69,"c":5},
+{"number":703,"direction":"down","clue":"Boy: Keep E and M at the ends; reverse the middle letters IARHP.","length":7,"r":69,"c":23},
+{"number":704,"direction":"down","clue":"Boy: Rearrange I A G N. Starts with G.","length":4,"r":69,"c":33},
+{"number":705,"direction":"down","clue":"Boy: Read TREBREH backwards.","length":7,"r":69,"c":35},
+{"number":706,"direction":"down","clue":"Boy: Rearrange L E D A I G R N. Starts with R.","length":8,"r":69,"c":37},
+{"number":707,"direction":"across","clue":"Girl: Read ELLIMAC backwards.","length":7,"r":69,"c":39},
+{"number":708,"direction":"across","clue":"Girl: Read ARAZ backwards.","length":4,"r":69,"c":65},
+{"number":709,"direction":"across","clue":"Girl: Keep S and H at the ends; reverse the middle letters ARA.","length":5,"r":69,"c":83},
+{"number":710,"direction":"down","clue":"Boy: Rearrange L H A I L. Starts with H.","length":5,"r":69,"c":87},
+{"number":711,"direction":"across","clue":"Girl: Keep Z and B at the ends; reverse the middle letters ANIA.","length":6,"r":69,"c":89},
+{"number":712,"direction":"across","clue":"Girl: Read DIRTSA backwards.","length":6,"r":70,"c":5},
+{"number":713,"direction":"down","clue":"Boy: Keep I and L at the ends; reverse the middle letters EAMS.","length":6,"r":70,"c":9},
+{"number":714,"direction":"across","clue":"Girl: Read ELLENAJ backwards.","length":7,"r":70,"c":12},
+{"number":715,"direction":"across","clue":"Girl: Rearrange O Y P P P. Starts with P.","length":5,"r":70,"c":20},
+{"number":716,"direction":"across","clue":"Girl: Keep C and E at the ends; reverse the middle letters NITSIRH.","length":9,"r":70,"c":27},
+{"number":717,"direction":"across","clue":"Girl: Rearrange E V N V E I N I. Starts with V.","length":8,"r":70,"c":50},
+{"number":717,"direction":"down","clue":"Boy: Rearrange V I G O G. Starts with V.","length":5,"r":70,"c":50},
+{"number":718,"direction":"down","clue":"Boy: Read SAKIV backwards.","length":5,"r":70,"c":52},
+{"number":719,"direction":"across","clue":"Girl: Keep S and A at the ends; reverse the middle letters NNASU.","length":7,"r":70,"c":59},
+{"number":720,"direction":"down","clue":"Boy: Keep S and V at the ends; reverse the middle letters IH.","length":4,"r":70,"c":61},
+{"number":721,"direction":"across","clue":"Girl: Read ALIM backwards.","length":4,"r":70,"c":68},
+{"number":722,"direction":"down","clue":"Boy: Read NABLA backwards.","length":5,"r":70,"c":75},
+{"number":723,"direction":"across","clue":"Girl: Read HARAF backwards.","length":5,"r":70,"c":79},
+{"number":724,"direction":"down","clue":"Boy: Rearrange O N N J A H. Starts with J.","length":6,"r":71,"c":45},
+{"number":725,"direction":"down","clue":"Boy: Rearrange L J I M A. Starts with J.","length":5,"r":71,"c":48},
+{"number":726,"direction":"down","clue":"Boy: Rearrange A L I S V I. Starts with V.","length":6,"r":71,"c":77},
+{"number":727,"direction":"across","clue":"Girl: Read AMUL backwards.","length":4,"r":71,"c":87},
+{"number":728,"direction":"down","clue":"Boy: Read LLEHCTIM backwards.","length":8,"r":71,"c":89},
+{"number":729,"direction":"across","clue":"Girl: Keep M and A at the ends; reverse the middle letters NITRA.","length":7,"r":71,"c":93},
+{"number":730,"direction":"across","clue":"Girl: Rearrange C A H Y A. Starts with C.","length":5,"r":72,"c":3},
+{"number":730,"direction":"down","clue":"Boy: Read ONAITSIRC backwards.","length":9,"r":72,"c":3},
+{"number":731,"direction":"across","clue":"Girl: Read AIAM backwards.","length":4,"r":72,"c":9},
+{"number":732,"direction":"down","clue":"Boy: Rearrange L A R U. Starts with R.","length":4,"r":72,"c":18},
+{"number":733,"direction":"down","clue":"Boy: Rearrange H A I S. Starts with S.","length":4,"r":72,"c":26},
+{"number":734,"direction":"across","clue":"Girl: Keep B and T at the ends; reverse the middle letters EGDIR.","length":7,"r":72,"c":35},
+{"number":735,"direction":"across","clue":"Girl: Rearrange L A G O. Starts with O.","length":4,"r":72,"c":45},
+{"number":736,"direction":"across","clue":"Girl: Keep G and A at the ends; reverse the middle letters IA.","length":4,"r":72,"c":59},
+{"number":737,"direction":"across","clue":"Girl: Rearrange L I I G N S A. Starts with A.","length":7,"r":72,"c":66},
+{"number":738,"direction":"down","clue":"Boy: Read ROIL backwards.","length":4,"r":72,"c":69},
+{"number":739,"direction":"down","clue":"Boy: Keep G and R at the ends; reverse the middle letters OGIR.","length":6,"r":72,"c":72},
+{"number":740,"direction":"down","clue":"Boy: Keep G and N at the ends; reverse the middle letters IVA.","length":5,"r":72,"c":82},
+{"number":741,"direction":"across","clue":"Girl: Rearrange M S A A L. Starts with S.","length":5,"r":73,"c":14},
+{"number":742,"direction":"across","clue":"Girl: Read ARAN backwards.","length":4,"r":73,"c":20},
+{"number":743,"direction":"down","clue":"Boy: Keep C and N at the ends; reverse the middle letters AIPSA.","length":7,"r":73,"c":30},
+{"number":744,"direction":"down","clue":"Boy: Rearrange A I A D M N. Starts with D.","length":6,"r":73,"c":43},
+{"number":745,"direction":"across","clue":"Girl: Keep M and A at the ends; reverse the middle letters NELADGA.","length":9,"r":73,"c":48},
+{"number":746,"direction":"down","clue":"Boy: Keep A and M at the ends; reverse the middle letters IS.","length":4,"r":73,"c":56},
+{"number":747,"direction":"across","clue":"Girl: Rearrange A G I. Starts with G.","length":3,"r":73,"c":63},
+{"number":747,"direction":"down","clue":"Boy: Read ACULNAIG backwards.","length":8,"r":73,"c":63},
+{"number":748,"direction":"across","clue":"Girl: Keep C and A at the ends; reverse the middle letters RDNASSA.","length":9,"r":73,"c":74},
+{"number":749,"direction":"across","clue":"Girl: Keep C and A at the ends; reverse the middle letters TTOLRA.","length":8,"r":73,"c":84},
+{"number":750,"direction":"down","clue":"Boy: Rearrange A R N Y. Starts with R.","length":4,"r":73,"c":86},
+{"number":751,"direction":"across","clue":"Girl: Keep I and A at the ends; reverse the middle letters N.","length":3,"r":73,"c":95},
+{"number":752,"direction":"down","clue":"Boy: Rearrange I T E N A. Starts with E.","length":5,"r":74,"c":12},
+{"number":753,"direction":"across","clue":"Girl: Rearrange S I L A. Starts with I.","length":4,"r":74,"c":23},
+{"number":754,"direction":"across","clue":"Girl: Read AJDAN backwards.","length":5,"r":74,"c":29},
+{"number":755,"direction":"down","clue":"Boy: Read NAYAJ backwards.","length":5,"r":74,"c":32},
+{"number":756,"direction":"down","clue":"Boy: Read LIBAN backwards.","length":5,"r":74,"c":39},
+{"number":757,"direction":"across","clue":"Girl: Read EINNOB backwards.","length":6,"r":74,"c":68},
+{"number":758,"direction":"down","clue":"Boy: Rearrange O D L A. Starts with A.","length":4,"r":74,"c":92},
+{"number":759,"direction":"down","clue":"Boy: Rearrange A O I T E N N. Starts with A.","length":7,"r":74,"c":94},
+{"number":760,"direction":"across","clue":"Girl: Read ANITSUJ backwards.","length":7,"r":75,"c":1},
+{"number":761,"direction":"across","clue":"Girl: Keep L and A at the ends; reverse the middle letters IZITE.","length":7,"r":75,"c":9},
+{"number":762,"direction":"down","clue":"Boy: Keep I and N at the ends; reverse the middle letters AHS.","length":5,"r":75,"c":14},
+{"number":763,"direction":"across","clue":"Girl: Keep K and A at the ends; reverse the middle letters RAL.","length":5,"r":75,"c":17},
+{"number":764,"direction":"down","clue":"Boy: Keep A and D at the ends; reverse the middle letters AMH.","length":5,"r":75,"c":19},
+{"number":765,"direction":"across","clue":"Girl: Keep T and A at the ends; reverse the middle letters ILA.","length":5,"r":75,"c":35},
+{"number":766,"direction":"down","clue":"Boy: Read NATAN backwards.","length":5,"r":75,"c":41},
+{"number":767,"direction":"across","clue":"Girl: Rearrange U A M A E N L. Starts with M.","length":7,"r":75,"c":43},
+{"number":768,"direction":"down","clue":"Boy: Keep A and N at the ends; reverse the middle letters AND.","length":5,"r":75,"c":49},
+{"number":769,"direction":"across","clue":"Girl: Keep M and E at the ends; reverse the middle letters LLEIRA.","length":8,"r":75,"c":53},
+{"number":770,"direction":"down","clue":"Boy: Rearrange A C L I U N. Starts with L.","length":6,"r":75,"c":58},
+{"number":771,"direction":"down","clue":"Boy: Rearrange E N M U D D. Starts with E.","length":6,"r":75,"c":60},
+{"number":772,"direction":"across","clue":"Girl: Read AINIVAL backwards.","length":7,"r":75,"c":77},
+{"number":773,"direction":"across","clue":"Girl: Rearrange E L R N H A C E. Starts with C.","length":8,"r":75,"c":88},
+{"number":774,"direction":"down","clue":"Boy: Rearrange E U N T N Q I. Starts with Q.","length":7,"r":75,"c":98},
+{"number":775,"direction":"down","clue":"Boy: Keep L and F at the ends; reverse the middle letters IE.","length":4,"r":76,"c":27},
+{"number":776,"direction":"down","clue":"Boy: Rearrange R E O E. Starts with E.","length":4,"r":76,"c":51},
+{"number":777,"direction":"across","clue":"Girl: Read ANNAED backwards.","length":6,"r":76,"c":60},
+{"number":778,"direction":"down","clue":"Boy: Read SIRA backwards.","length":4,"r":76,"c":65},
+{"number":779,"direction":"down","clue":"Boy: Rearrange S A J I N N. Starts with J.","length":6,"r":76,"c":75},
+{"number":780,"direction":"across","clue":"Girl: Keep A and A at the ends; reverse the middle letters NN.","length":4,"r":76,"c":84},
+{"number":781,"direction":"down","clue":"Boy: Rearrange J E E S S. Starts with J.","length":5,"r":77,"c":0},
+{"number":782,"direction":"across","clue":"Girl: Rearrange A A L M. Starts with A.","length":4,"r":77,"c":17},
+{"number":783,"direction":"across","clue":"Girl: Read ANITNELAV backwards.","length":9,"r":77,"c":24},
+{"number":783,"direction":"down","clue":"Boy: Read DADEV backwards.","length":5,"r":77,"c":24},
+{"number":784,"direction":"down","clue":"Boy: Read DIAS backwards.","length":4,"r":77,"c":36},
+{"number":785,"direction":"across","clue":"Girl: Keep C and A at the ends; reverse the middle letters ITNI.","length":6,"r":77,"c":38},
+{"number":786,"direction":"down","clue":"Boy: Keep A and I at the ends; reverse the middle letters EXEL.","length":6,"r":77,"c":46},
+{"number":787,"direction":"across","clue":"Girl: Rearrange E A N T E T N. Starts with A.","length":7,"r":77,"c":48},
+{"number":788,"direction":"down","clue":"Boy: Keep E and N at the ends; reverse the middle letters AIL.","length":5,"r":77,"c":54},
+{"number":789,"direction":"across","clue":"Girl: Read ANIR backwards.","length":4,"r":77,"c":72},
+{"number":790,"direction":"down","clue":"Boy: Keep M and O at the ends; reverse the middle letters RI.","length":4,"r":77,"c":96},
+{"number":791,"direction":"across","clue":"Girl: Keep M and L at the ends; reverse the middle letters OSIRA.","length":7,"r":78,"c":2},
+{"number":792,"direction":"down","clue":"Boy: Read REKI backwards.","length":4,"r":78,"c":5},
+{"number":793,"direction":"down","clue":"Boy: Keep L and O at the ends; reverse the middle letters LZSA.","length":6,"r":78,"c":8},
+{"number":794,"direction":"across","clue":"Girl: Read AJNAT backwards.","length":5,"r":78,"c":10},
+{"number":794,"direction":"down","clue":"Boy: Read RUMIT backwards.","length":5,"r":78,"c":10},
+{"number":795,"direction":"down","clue":"Boy: Keep M and D at the ends; reverse the middle letters ERFNA.","length":7,"r":78,"c":21},
+{"number":796,"direction":"across","clue":"Girl: Keep N and A at the ends; reverse the middle letters HSI.","length":5,"r":78,"c":32},
+{"number":797,"direction":"down","clue":"Boy: Rearrange E T H P A N S. Starts with S.","length":7,"r":78,"c":34},
+{"number":798,"direction":"across","clue":"Girl: Keep N and L at the ends; reverse the middle letters LE.","length":4,"r":78,"c":43},
+{"number":799,"direction":"across","clue":"Girl: Keep L and A at the ends; reverse the middle letters ICU.","length":5,"r":78,"c":62},
+{"number":800,"direction":"across","clue":"Girl: Keep N and H at the ends; reverse the middle letters ARO.","length":5,"r":78,"c":75},
+{"number":801,"direction":"down","clue":"Boy: Keep A and H at the ends; reverse the middle letters SAK.","length":5,"r":78,"c":78},
+{"number":802,"direction":"across","clue":"Girl: Keep D and K at the ends; reverse the middle letters ELI.","length":5,"r":78,"c":87},
+{"number":803,"direction":"across","clue":"Girl: Keep L and N at the ends; reverse the middle letters AILI.","length":6,"r":78,"c":93},
+{"number":804,"direction":"across","clue":"Girl: Rearrange A I L I D. Starts with L.","length":5,"r":79,"c":17},
+{"number":804,"direction":"down","clue":"Boy: Keep L and E at the ends; reverse the middle letters CNERWA.","length":8,"r":79,"c":17},
+{"number":805,"direction":"across","clue":"Girl: Read ANIAF backwards.","length":5,"r":79,"c":27},
+{"number":806,"direction":"across","clue":"Girl: Rearrange A I N D. Starts with D.","length":4,"r":79,"c":53},
+{"number":807,"direction":"across","clue":"Girl: Rearrange N N A. Starts with A.","length":3,"r":79,"c":58},
+{"number":808,"direction":"across","clue":"Girl: Read NILE backwards.","length":4,"r":79,"c":72},
+{"number":809,"direction":"down","clue":"Boy: Keep K and I at the ends; reverse the middle letters FO.","length":4,"r":79,"c":80},
+{"number":810,"direction":"across","clue":"Girl: Keep J and E at the ends; reverse the middle letters NU.","length":4,"r":79,"c":82},
+{"number":810,"direction":"down","clue":"Boy: Read EDUJ backwards.","length":4,"r":79,"c":82},
+{"number":811,"direction":"across","clue":"Girl: Rearrange O M S E I N. Starts with S.","length":6,"r":80,"c":0},
+{"number":812,"direction":"down","clue":"Boy: Rearrange C R A M U S. Starts with M.","length":6,"r":80,"c":2},
+{"number":813,"direction":"across","clue":"Girl: Read EAM backwards.","length":3,"r":80,"c":10},
+{"number":814,"direction":"down","clue":"Boy: Read ROTKIV backwards.","length":6,"r":80,"c":40},
+{"number":815,"direction":"down","clue":"Boy: Read TUMU backwards.","length":4,"r":80,"c":52},
+{"number":816,"direction":"across","clue":"Girl: Read ANAD backwards.","length":4,"r":80,"c":60},
+{"number":817,"direction":"down","clue":"Boy: Rearrange E G U R J N. Starts with J.","length":6,"r":80,"c":69},
+{"number":818,"direction":"down","clue":"Boy: Keep G and O at the ends; reverse the middle letters IGROI.","length":7,"r":80,"c":71},
+{"number":819,"direction":"across","clue":"Girl: Keep I and A at the ends; reverse the middle letters NO.","length":4,"r":80,"c":75},
+{"number":820,"direction":"across","clue":"Girl: Keep A and E at the ends; reverse the middle letters LLEIRBU.","length":9,"r":80,"c":86},
+{"number":821,"direction":"down","clue":"Boy: Read ECNERUAL backwards.","length":8,"r":80,"c":93},
+{"number":822,"direction":"across","clue":"Girl: Keep W and D at the ends; reverse the middle letters ERFINI.","length":8,"r":81,"c":17},
+{"number":823,"direction":"down","clue":"Boy: Keep C and T at the ends; reverse the middle letters NEMEL.","length":7,"r":81,"c":28},
+{"number":824,"direction":"down","clue":"Boy: Keep A and I at the ends; reverse the middle letters ERDN.","length":6,"r":81,"c":32},
+{"number":825,"direction":"across","clue":"Girl: Keep J and A at the ends; reverse the middle letters MIME.","length":6,"r":81,"c":37},
+{"number":826,"direction":"across","clue":"Girl: Read ELEDA backwards.","length":5,"r":81,"c":44},
+{"number":827,"direction":"across","clue":"Girl: Keep R and A at the ends; reverse the middle letters NIMO.","length":6,"r":81,"c":50},
+{"number":828,"direction":"down","clue":"Boy: Keep G and N at the ends; reverse the middle letters EL.","length":4,"r":81,"c":59},
+{"number":829,"direction":"across","clue":"Girl: Read AIDUALC backwards.","length":7,"r":81,"c":66},
+{"number":830,"direction":"down","clue":"Boy: Keep B and R at the ends; reverse the middle letters ASAHTLA.","length":9,"r":82,"c":6},
+{"number":831,"direction":"across","clue":"Girl: Read ENIARROL backwards.","length":8,"r":82,"c":8},
+{"number":832,"direction":"down","clue":"Boy: Read TREBOR backwards.","length":6,"r":82,"c":11},
+{"number":833,"direction":"down","clue":"Boy: Read RAGDE backwards.","length":5,"r":82,"c":15},
+{"number":834,"direction":"across","clue":"Girl: Keep L and N at the ends; reverse the middle letters AILLI.","length":7,"r":82,"c":26},
+{"number":834,"direction":"down","clue":"Boy: Read ECNAL backwards.","length":5,"r":82,"c":26},
+{"number":835,"direction":"down","clue":"Boy: Keep A and N at the ends; reverse the middle letters AMR.","length":5,"r":82,"c":43},
+{"number":836,"direction":"down","clue":"Boy: Keep L and E at the ends; reverse the middle letters KU.","length":4,"r":82,"c":56},
+{"number":837,"direction":"down","clue":"Boy: Keep R and L at the ends; reverse the middle letters EAFA.","length":6,"r":82,"c":62},
+{"number":838,"direction":"down","clue":"Boy: Read SSOR backwards.","length":4,"r":82,"c":76},
+{"number":839,"direction":"across","clue":"Girl: Rearrange H A Y E I L. Starts with H.","length":6,"r":82,"c":78},
+{"number":840,"direction":"across","clue":"Girl: Keep M and T at the ends; reverse the middle letters OGRA.","length":6,"r":82,"c":85},
+{"number":841,"direction":"down","clue":"Boy: Rearrange E W N O. Starts with O.","length":4,"r":82,"c":89},
+{"number":842,"direction":"down","clue":"Boy: Rearrange N V L I E M. Starts with M.","length":6,"r":82,"c":97},
+{"number":843,"direction":"down","clue":"Boy: Read RAMO backwards.","length":4,"r":82,"c":99},
+{"number":844,"direction":"across","clue":"Girl: Read AILEC backwards.","length":5,"r":83,"c":2},
+{"number":845,"direction":"across","clue":"Girl: Rearrange A N L E A I. Starts with E.","length":6,"r":83,"c":21},
+{"number":846,"direction":"across","clue":"Girl: Rearrange R E H T H E A. Starts with H.","length":7,"r":83,"c":37},
+{"number":847,"direction":"down","clue":"Boy: Rearrange R O N U B. Starts with B.","length":5,"r":83,"c":45},
+{"number":848,"direction":"across","clue":"Girl: Read AITERCUL backwards.","length":8,"r":83,"c":55},
+{"number":849,"direction":"down","clue":"Boy: Rearrange S O I B R. Starts with B.","length":5,"r":83,"c":64},
+{"number":850,"direction":"down","clue":"Boy: Keep S and H at the ends; reverse the middle letters IME.","length":5,"r":83,"c":66},
+{"number":851,"direction":"down","clue":"Boy: Rearrange R A M K I. Starts with K.","length":5,"r":83,"c":84},
+{"number":852,"direction":"across","clue":"Girl: Keep E and N at the ends; reverse the middle letters IR.","length":4,"r":83,"c":92},
+{"number":853,"direction":"across","clue":"Girl: Read AINEGUE backwards.","length":7,"r":84,"c":13},
+{"number":854,"direction":"across","clue":"Girl: Rearrange I A N A R. Starts with R.","length":5,"r":84,"c":32},
+{"number":855,"direction":"across","clue":"Girl: Keep P and L at the ends; reverse the middle letters RAE.","length":5,"r":84,"c":47},
+{"number":855,"direction":"down","clue":"Boy: Rearrange D O E R P. Starts with P.","length":5,"r":84,"c":47},
+{"number":856,"direction":"across","clue":"Girl: Read ECNEROLF backwards.","length":8,"r":84,"c":62},
+{"number":857,"direction":"across","clue":"Girl: Read ACISSEJ backwards.","length":7,"r":84,"c":74},
+{"number":857,"direction":"down","clue":"Boy: Keep J and H at the ends; reverse the middle letters AISO.","length":6,"r":84,"c":74},
+{"number":858,"direction":"down","clue":"Boy: Read REPSAC backwards.","length":6,"r":84,"c":79},
+{"number":859,"direction":"across","clue":"Girl: Rearrange H A E L. Starts with L.","length":4,"r":84,"c":82},
+{"number":860,"direction":"across","clue":"Girl: Keep A and A at the ends; reverse the middle letters BL.","length":4,"r":84,"c":96},
+{"number":861,"direction":"across","clue":"Girl: Keep P and A at the ends; reverse the middle letters YTE.","length":5,"r":85,"c":4},
+{"number":862,"direction":"across","clue":"Girl: Rearrange A E K E I N Z M C. Starts with M.","length":9,"r":85,"c":24},
+{"number":863,"direction":"across","clue":"Girl: Keep A and A at the ends; reverse the middle letters RIM.","length":5,"r":85,"c":37},
+{"number":864,"direction":"down","clue":"Boy: Read LECRAM backwards.","length":6,"r":85,"c":38},
+{"number":865,"direction":"across","clue":"Girl: Keep S and N at the ends; reverse the middle letters EEBA.","length":6,"r":85,"c":53},
+{"number":865,"direction":"down","clue":"Boy: Keep S and S at the ends; reverse the middle letters ALI.","length":5,"r":85,"c":53},
+{"number":866,"direction":"down","clue":"Boy: Keep B and N at the ends; reverse the middle letters ADGO.","length":6,"r":85,"c":55},
+{"number":867,"direction":"across","clue":"Girl: Rearrange N W D A. Starts with D.","length":4,"r":85,"c":86},
+{"number":868,"direction":"down","clue":"Boy: Keep W and R at the ends; reverse the middle letters OTKI.","length":6,"r":85,"c":88},
+{"number":869,"direction":"down","clue":"Boy: Read SESOM backwards.","length":5,"r":85,"c":95},
+{"number":870,"direction":"down","clue":"Boy: Rearrange H I U L C R. Starts with U.","length":6,"r":86,"c":0},
+{"number":871,"direction":"across","clue":"Girl: Read ATTEIRAM backwards.","length":8,"r":86,"c":13},
+{"number":872,"direction":"down","clue":"Boy: Rearrange A R O A D L S N S E. Starts with A.","length":10,"r":86,"c":20},
+{"number":873,"direction":"down","clue":"Boy: Read KRALC backwards.","length":5,"r":86,"c":36},
+{"number":874,"direction":"across","clue":"Girl: Read AIDAN backwards.","length":5,"r":86,"c":45},
+{"number":875,"direction":"across","clue":"Girl: Read AILICEC backwards.","length":7,"r":86,"c":61},
+{"number":876,"direction":"across","clue":"Girl: Keep L and E at the ends; reverse the middle letters SIUO.","length":6,"r":86,"c":70},
+{"number":877,"direction":"across","clue":"Girl: Keep A and A at the ends; reverse the middle letters HS.","length":4,"r":86,"c":78},
+{"number":878,"direction":"across","clue":"Girl: Rearrange A R V T I I C O. Starts with V.","length":8,"r":86,"c":91},
+{"number":879,"direction":"across","clue":"Girl: Read ATAEB backwards.","length":5,"r":87,"c":4},
+{"number":880,"direction":"down","clue":"Boy: Read NOMAR backwards.","length":5,"r":87,"c":23},
+{"number":881,"direction":"across","clue":"Girl: Read ARAT backwards.","length":4,"r":87,"c":28},
+{"number":882,"direction":"across","clue":"Girl: Rearrange A L R A E. Starts with E.","length":5,"r":87,"c":35},
+{"number":883,"direction":"down","clue":"Boy: Keep E and R at the ends; reverse the middle letters EDNAV.","length":7,"r":87,"c":51},
+{"number":884,"direction":"down","clue":"Boy: Read KNARF backwards.","length":5,"r":87,"c":57},
+{"number":885,"direction":"down","clue":"Boy: Read DILAW backwards.","length":5,"r":87,"c":77},
+{"number":886,"direction":"down","clue":"Boy: Read KAHZTIY backwards.","length":7,"r":87,"c":82},
+{"number":887,"direction":"across","clue":"Girl: Read AKIRAM backwards.","length":6,"r":87,"c":84},
+{"number":888,"direction":"down","clue":"Boy: Rearrange E S J N. Starts with J.","length":4,"r":88,"c":2},
+{"number":889,"direction":"across","clue":"Girl: Rearrange V A A. Starts with A.","length":3,"r":88,"c":12},
+{"number":890,"direction":"down","clue":"Boy: Read ETNECIV backwards.","length":7,"r":88,"c":13},
+{"number":891,"direction":"across","clue":"Girl: Rearrange D L I A E. Starts with D.","length":5,"r":88,"c":19},
+{"number":892,"direction":"down","clue":"Boy: Read NALON backwards.","length":5,"r":88,"c":25},
+{"number":893,"direction":"down","clue":"Boy: Read NABETSE backwards.","length":7,"r":88,"c":27},
+{"number":894,"direction":"down","clue":"Boy: Rearrange A A S C I. Starts with I.","length":5,"r":88,"c":33},
+{"number":895,"direction":"across","clue":"Girl: Keep O and A at the ends; reverse the middle letters IVATC.","length":7,"r":88,"c":47},
+{"number":896,"direction":"across","clue":"Girl: Keep D and A at the ends; reverse the middle letters IRA.","length":5,"r":88,"c":55},
+{"number":897,"direction":"down","clue":"Boy: Read HAJILE backwards.","length":6,"r":88,"c":65},
+{"number":898,"direction":"down","clue":"Boy: Keep R and S at the ends; reverse the middle letters UME.","length":5,"r":88,"c":69},
+{"number":899,"direction":"across","clue":"Girl: Keep A and A at the ends; reverse the middle letters DI.","length":4,"r":88,"c":74},
+{"number":900,"direction":"down","clue":"Boy: Rearrange S E A R C. Starts with C.","length":5,"r":88,"c":90},
+{"number":901,"direction":"down","clue":"Boy: Read NAAK backwards.","length":4,"r":88,"c":92},
+{"number":902,"direction":"across","clue":"Girl: Keep I and E at the ends; reverse the middle letters NER.","length":5,"r":89,"c":0},
+{"number":903,"direction":"down","clue":"Boy: Keep E and L at the ends; reverse the middle letters EUNAMM.","length":8,"r":89,"c":4},
+{"number":904,"direction":"down","clue":"Boy: Keep K and N at the ends; reverse the middle letters ARMA.","length":6,"r":89,"c":8},
+{"number":905,"direction":"down","clue":"Boy: Rearrange O R E T O D. Starts with T.","length":6,"r":89,"c":11},
+{"number":906,"direction":"down","clue":"Boy: Keep G and L at the ends; reverse the middle letters EA.","length":4,"r":89,"c":16},
+{"number":907,"direction":"down","clue":"Boy: Read YELNATS backwards.","length":7,"r":89,"c":30},
+{"number":908,"direction":"across","clue":"Girl: Keep S and T at the ends; reverse the middle letters TELRAC.","length":8,"r":89,"c":33},
+{"number":909,"direction":"across","clue":"Girl: Read HALILED backwards.","length":7,"r":89,"c":68},
+{"number":910,"direction":"down","clue":"Boy: Rearrange N O E L. Starts with L.","length":4,"r":89,"c":72},
+{"number":911,"direction":"across","clue":"Girl: Read ATTEROL backwards.","length":7,"r":89,"c":77},
+{"number":912,"direction":"down","clue":"Boy: Keep E and O at the ends; reverse the middle letters ILIM.","length":6,"r":89,"c":80},
+{"number":913,"direction":"across","clue":"Girl: Keep F and A at the ends; reverse the middle letters NEMOLI.","length":8,"r":89,"c":85},
+{"number":913,"direction":"down","clue":"Boy: Rearrange S U E R G F. Starts with F.","length":6,"r":89,"c":85},
+{"number":914,"direction":"across","clue":"Girl: Rearrange A A R S. Starts with S.","length":4,"r":89,"c":95},
+{"number":915,"direction":"across","clue":"Girl: Read ENNAIRAM backwards.","length":8,"r":90,"c":4},
+{"number":916,"direction":"across","clue":"Girl: Read ASSIRAL backwards.","length":7,"r":90,"c":15},
+{"number":917,"direction":"across","clue":"Girl: Keep T and A at the ends; reverse the middle letters VO.","length":4,"r":90,"c":30},
+{"number":918,"direction":"across","clue":"Girl: Rearrange C Y N A N. Starts with N.","length":5,"r":90,"c":55},
+{"number":919,"direction":"across","clue":"Girl: Read AIRALI backwards.","length":6,"r":90,"c":61},
+{"number":920,"direction":"down","clue":"Boy: Rearrange A H N S T S I A O A. Starts with A.","length":10,"r":90,"c":63},
+{"number":921,"direction":"down","clue":"Boy: Read HAON backwards.","length":4,"r":90,"c":75},
+{"number":922,"direction":"down","clue":"Boy: Rearrange O N L A C R. Starts with L.","length":6,"r":90,"c":94},
+{"number":923,"direction":"across","clue":"Girl: Keep A and L at the ends; reverse the middle letters EBANN.","length":7,"r":91,"c":22},
+{"number":924,"direction":"down","clue":"Boy: Read KIRAT backwards.","length":5,"r":91,"c":35},
+{"number":925,"direction":"down","clue":"Boy: Rearrange E N O I M O R J. Starts with J.","length":8,"r":91,"c":39},
+{"number":926,"direction":"across","clue":"Girl: Rearrange A R A S I O D. Starts with I.","length":7,"r":91,"c":48},
+{"number":927,"direction":"down","clue":"Boy: Keep A and N at the ends; reverse the middle letters UJR.","length":5,"r":91,"c":54},
+{"number":928,"direction":"down","clue":"Boy: Keep C and N at the ends; reverse the middle letters IMSO.","length":6,"r":91,"c":67},
+{"number":929,"direction":"across","clue":"Girl: Read ARAC backwards.","length":4,"r":91,"c":96},
+{"number":930,"direction":"down","clue":"Boy: Read HPLAR backwards.","length":5,"r":91,"c":98},
+{"number":931,"direction":"across","clue":"Girl: Read ELLEINAD backwards.","length":8,"r":92,"c":11},
+{"number":932,"direction":"down","clue":"Boy: Keep E and N at the ends; reverse the middle letters AV.","length":4,"r":92,"c":18},
+{"number":933,"direction":"across","clue":"Girl: Rearrange A C E R I C L. Starts with C.","length":7,"r":92,"c":33},
+{"number":934,"direction":"down","clue":"Boy: Keep M and T at the ends; reverse the middle letters EMHE.","length":6,"r":92,"c":41},
+{"number":935,"direction":"down","clue":"Boy: Keep J and S at the ends; reverse the middle letters IRO.","length":5,"r":92,"c":46},
+{"number":936,"direction":"down","clue":"Boy: Keep L and N at the ends; reverse the middle letters ALHCA.","length":7,"r":92,"c":59},
+{"number":937,"direction":"down","clue":"Boy: Keep M and O at the ends; reverse the middle letters LI.","length":4,"r":92,"c":61},
+{"number":938,"direction":"across","clue":"Girl: Keep N and A at the ends; reverse the middle letters HE.","length":4,"r":92,"c":72},
+{"number":939,"direction":"across","clue":"Girl: Keep A and L at the ends; reverse the middle letters IAGIB.","length":7,"r":92,"c":82},
+{"number":940,"direction":"across","clue":"Girl: Rearrange S A N A S V E. Starts with V.","length":7,"r":93,"c":2},
+{"number":941,"direction":"down","clue":"Boy: Rearrange M R E I. Starts with E.","length":4,"r":93,"c":23},
+{"number":942,"direction":"across","clue":"Girl: Rearrange E N T A L I A. Starts with N.","length":7,"r":93,"c":26},
+{"number":943,"direction":"down","clue":"Boy: Rearrange I A C S A N S. Starts with C.","length":7,"r":93,"c":43},
+{"number":944,"direction":"across","clue":"Girl: Rearrange E A Y O S R M R. Starts with R.","length":8,"r":93,"c":45},
+{"number":945,"direction":"down","clue":"Boy: Read UASE backwards.","length":4,"r":93,"c":48},
+{"number":946,"direction":"down","clue":"Boy: Read NEDLA backwards.","length":5,"r":93,"c":50},
+{"number":947,"direction":"down","clue":"Boy: Read DNOMYAR backwards.","length":7,"r":93,"c":57},
+{"number":948,"direction":"down","clue":"Boy: Keep K and L at the ends; reverse the middle letters IRI.","length":5,"r":93,"c":71},
+{"number":949,"direction":"down","clue":"Boy: Read CINIMOD backwards.","length":7,"r":93,"c":92},
+{"number":950,"direction":"across","clue":"Girl: Read LAROC backwards.","length":5,"r":93,"c":94},
+{"number":951,"direction":"across","clue":"Girl: Read ARZA backwards.","length":4,"r":94,"c":18},
+{"number":952,"direction":"down","clue":"Boy: Rearrange N A A F W. Starts with N.","length":5,"r":94,"c":33},
+{"number":953,"direction":"across","clue":"Girl: Read AIHPOS backwards.","length":6,"r":94,"c":38},
+{"number":954,"direction":"across","clue":"Girl: Keep M and A at the ends; reverse the middle letters NILECRA.","length":9,"r":94,"c":56},
+{"number":955,"direction":"across","clue":"Girl: Rearrange L L E R I M I E. Starts with M.","length":8,"r":94,"c":67},
+{"number":956,"direction":"down","clue":"Boy: Keep E and N at the ends; reverse the middle letters ER.","length":4,"r":94,"c":74},
+{"number":957,"direction":"across","clue":"Girl: Read EOLHC backwards.","length":5,"r":94,"c":77},
+{"number":958,"direction":"down","clue":"Boy: Keep C and C at the ends; reverse the middle letters IRDE.","length":6,"r":94,"c":83},
+{"number":959,"direction":"across","clue":"Girl: Keep S and E at the ends; reverse the middle letters ISU.","length":5,"r":94,"c":85},
+{"number":960,"direction":"down","clue":"Boy: Keep E and M at the ends; reverse the middle letters EDR.","length":5,"r":94,"c":89},
+{"number":961,"direction":"across","clue":"Girl: Read ASSET backwards.","length":5,"r":95,"c":3},
+{"number":962,"direction":"down","clue":"Boy: Keep A and N at the ends; reverse the middle letters AL.","length":4,"r":95,"c":7},
+{"number":963,"direction":"across","clue":"Girl: Read NELEB backwards.","length":5,"r":95,"c":14},
+{"number":963,"direction":"down","clue":"Boy: Read ECURB backwards.","length":5,"r":95,"c":14},
+{"number":964,"direction":"down","clue":"Boy: Keep K and L at the ends; reverse the middle letters IMA.","length":5,"r":95,"c":25},
+{"number":965,"direction":"across","clue":"Girl: Rearrange Y S A A L S. Starts with A.","length":6,"r":95,"c":28},
+{"number":966,"direction":"down","clue":"Boy: Keep L and O at the ends; reverse the middle letters E.","length":3,"r":95,"c":29},
+{"number":967,"direction":"down","clue":"Boy: Keep T and D at the ends; reverse the middle letters DO.","length":4,"r":95,"c":37},
+{"number":968,"direction":"across","clue":"Girl: Keep S and A at the ends; reverse the middle letters RIMA.","length":6,"r":95,"c":43},
+{"number":969,"direction":"across","clue":"Girl: Keep A and A at the ends; reverse the middle letters NIM.","length":5,"r":95,"c":91},
+{"number":970,"direction":"across","clue":"Girl: Keep L and A at the ends; reverse the middle letters LIA.","length":5,"r":96,"c":7},
+{"number":971,"direction":"across","clue":"Girl: Read ANAIRDA backwards.","length":7,"r":96,"c":21},
+{"number":971,"direction":"down","clue":"Boy: Rearrange A E B L. Starts with A.","length":4,"r":96,"c":21},
+{"number":972,"direction":"down","clue":"Boy: Rearrange D N Y A. Starts with A.","length":4,"r":96,"c":27},
+{"number":973,"direction":"down","clue":"Boy: Keep T and Y at the ends; reverse the middle letters OR.","length":4,"r":96,"c":52},
+{"number":974,"direction":"across","clue":"Girl: Keep J and A at the ends; reverse the middle letters LIMA.","length":6,"r":96,"c":55},
+{"number":975,"direction":"across","clue":"Girl: Keep S and A at the ends; reverse the middle letters NOMI.","length":6,"r":96,"c":63},
+{"number":976,"direction":"across","clue":"Girl: Keep E and H at the ends; reverse the middle letters TEPSL.","length":7,"r":96,"c":74},
+{"number":977,"direction":"down","clue":"Boy: Read ARZE backwards.","length":4,"r":96,"c":78},
+{"number":978,"direction":"down","clue":"Boy: Rearrange O T S I. Starts with O.","length":4,"r":96,"c":87},
+{"number":979,"direction":"across","clue":"Girl: Read HTIDUJ backwards.","length":6,"r":97,"c":13},
+{"number":980,"direction":"across","clue":"Girl: Read ROON backwards.","length":4,"r":97,"c":27},
+{"number":981,"direction":"across","clue":"Girl: Keep D and A at the ends; reverse the middle letters IRTEME.","length":8,"r":97,"c":37},
+{"number":982,"direction":"across","clue":"Girl: Read AERDNA backwards.","length":6,"r":97,"c":49},
+{"number":983,"direction":"across","clue":"Girl: Rearrange E E N A I L. Starts with A.","length":6,"r":97,"c":69},
+{"number":984,"direction":"across","clue":"Girl: Keep K and E at the ends; reverse the middle letters ITA.","length":5,"r":97,"c":85},
+{"number":985,"direction":"across","clue":"Girl: Keep N and A at the ends; reverse the middle letters LIA.","length":5,"r":98,"c":7},
+{"number":986,"direction":"across","clue":"Girl: Keep R and A at the ends; reverse the middle letters EH.","length":4,"r":98,"c":19},
+{"number":987,"direction":"across","clue":"Girl: Read AIFOZ backwards.","length":5,"r":98,"c":31},
+{"number":988,"direction":"across","clue":"Girl: Rearrange T R E A R O B. Starts with R.","length":7,"r":98,"c":62},
+{"number":989,"direction":"across","clue":"Girl: Rearrange A L M K A I. Starts with M.","length":6,"r":98,"c":89},
+{"number":990,"direction":"across","clue":"Girl: Read ANELEH backwards.","length":6,"r":99,"c":13},
+{"number":991,"direction":"across","clue":"Girl: Read HAYILAA backwards.","length":7,"r":99,"c":23},
+{"number":992,"direction":"across","clue":"Girl: Read ANALA backwards.","length":5,"r":99,"c":40},
+{"number":993,"direction":"across","clue":"Girl: Read ADNALOY backwards.","length":7,"r":99,"c":52},
+{"number":994,"direction":"across","clue":"Girl: Keep F and H at the ends; reverse the middle letters TIA.","length":5,"r":99,"c":77},
+{"number":995,"direction":"across","clue":"Girl: Rearrange E S R I E C. Starts with C.","length":6,"r":99,"c":83}
+];
+const solutionRows = [
+"M#########BOJANA#J#####H##ARIA#JADA####ZINA#########O############JADE###JESSA####JULIET#FIONA#####J#",
+"E#FRANCESCA#A###PATRICIA##N####A###S#T#A####E####CASSIDY###I###T#O###AKUA########O########S####H##U#",
+"N#E#R###I#RENEE##C###E#R##A##R#K##KATHRYN###R#T##U##M######VIOLETA#B####D######K#S#RACHEL#C###TUANA#",
+"S#D#D###N#T##L##FERN#CHRISTINA#O###L#I#N##PRIYA##R##A#JOANNA#N#O#C#I##GLORIA##NEFELI###M##A##V#G##N#",
+"ALEJANDRA##IRIS#E####I#Y##O##FABIOLA#A##O#H#K#KAITLYN####I#N#U##CHELSEA#N##R###N#F#C#D#MAIRA#ILONA#B",
+"H#R#####N#####E#RAFAELA#G#L##F#####H#G##L#I###A##I#O##MOLLY##R###I#A##R##S#CARINA#SABINE#####N##O##R",
+"#SILVIA###DEBORAH##N####O#Y#PILAR####ORNELLA##S##SUHANA##S#####EMMELINE##A#H###E#B#R#M#T#####A#MARIA",
+"##C###D#K#A###G#A#ETTA##R#####A###########I#V#H#G##A##C#R#############T##M#I###T#E#D#I#TIFFANY##M##N",
+"##O#OLIVE#N##BERTA#H##Z#A#E#D#R##A#E##A##OPAL#I#A##NADINE###BROOKE#CATHERINE##CHARLOTTE##A#N#######I",
+"######L#I#I#######COLLEEN#D#YASMIN#DAHLIA###A###R#P###E#N##L####A####O###########N###R###B#SORINA##S",
+"########T#E#Y##R###N##V##JILL####I#W##V##H##DAISY#I###JOELLE##DARINA#B######SIOBHAN##IVY#I#E###A###L",
+"#####MICHELLE#JOCELYN#####N#ANABELLA#DIANA###S####E########O##O#A##M#Y#W#H#######R##M#L#SALLY##T#E#A",
+"#####A######H##G##U#########N##R###R##N##SAFIA#MARTA###ATHENA#U#M##O###O#ROSALIE#DANICA##N#####H#LIV",
+"###G#T#####DULCE##I#####LANA#ALICE#D#E#N#S#A###U##R###R##E#A##G####S#T#L#I###O##Z###G#D########A#M##",
+"#S#AYSE#C###D##R#TSUKIKO##I####A#####ANIKA#I#C#R#MONICA##CARMELA#####O#F#S###G##O#D#U#I######LINNEA#",
+"#A#I##R#HANIA####U##U#H###CLEMENTINE#R#K#N#ZAHRA######J##T#D##A#####BRIGITTE#ADELAIDE#MINA##M##I#R##",
+"#LAUREN#R####DAPHNE#N#A###H##A####N##L#O#####E#D#P###K#I#O#O##S######B#A#O#R#N##T#E#L#I###N#I##E####",
+"#V#S##EVIE###A###C##A#L#I#O##H##ADA###E##MELIS###E#TILDA#R#####H#MAUREEN###I###PAIGE#PRISCILLA#LAIA#",
+"#A####S#S####SONJA##L#E#VALERIE###MABEL#I####TABITHA#A#N###B###A#I###N#G#CECILY#N#O##I####E#A#O#####",
+"#T####T#T#RUTH###Y####D#O#A##R####D###L#SOPHIE#E#R#D#U##GAYE#KAMILA############O#S###ORLA#L#N#Z####C",
+"#O#D#JOVITA##I#H#########ESME#SIGRID#RIYA#A##R#R#ODESSA####R###Z#E##WILLOW###JULIA#A#T##L#S###A####O",
+"#RIONA##A#VERENA###################O##S#I#T#T##N#S#U###A#MATILDA#S##I########O#E#N#MYRA#E##ELINOR##R",
+"#E#V#N##N#I##L#N#############A#L#N#M####A#R#H##D##ISABELLA#R#I######LILIA##I#V#G#D#I####C#######O##N",
+"##R##E###B#CELESTE#####V#ARIADNE#O#I####HEIDI###B##Z#E#E#UNA#N###R##H####CASSIA##E#R##B####S####HOPE",
+"##O##KEZIAH#W#####W#D##I##A##A#VERONICA###C#J#ANA####N#X#R#N#CALLIOPE#E##O#M#A#MARA#A#L###BETH##A##L",
+"##M#X##I#S#JANA##FEDERICA#M##M#E#B#I#L#Z##K#S#X#S####I###I#D#O#E#C##L#M##N#E#N#I##LINDA#J##T#IMANI#I",
+"##ANASTASIA#N##H##S#A##T#VIDA#ANNE#KAYLA###B##ELISABETH##Z###L#O#H##MARGARET###K##D#D#K#O##H#R#####U",
+"##N#V##D#L#####ADELINE#O##R####T#R###D#K#M#J##L#M##R#O###I###N#N#AMY##E##A##C##H##R#R#E#H###ROXANA#S",
+"###TINA####MANDY##E##NORIKO##J###T##NERINA#O#####U#A###ELOISE##E#R#######DASHA#A##I#E###A#T##S##I###",
+"##F#E####R#A###A##Y##O###Y###O#####L#####LARA#I##R#N#######E###LYDIA########I##I##C#ANTONIA##H#ANNIE",
+"#GEORGIA#A#R#M#T#G#MICHAELA#FREYA##O#####C#N##L#MILDRED###ELORA####M##B#ALISON#L####S#####LIVIA#O###",
+"##L##I###Y#TEODORA#A#H###E#E#G##L##RHIANNON###Y##E#O####R##I######CARMEN##G#K#########A###A###B##A##",
+"##I#ALEXIA#I#R###B#K#######L#E##B##E#####L###MADELINE#A#I##M#J#####R##N#IMOGEN########URSULA#INGRID#",
+"##P##B###N#N#DOLORES#D#PAMELA##SELIN#FATIMA##A#E####LILIANA##O#C#Y####J###R##I###A##H#G##D####E##D##",
+"ODETTE#######E###I#I#A#E###I####R##Z#R#####MEGAN####A#I#N#N##S#Y#U#LILA######KATERINA#U#ZOE#MARISA##",
+"L####R##CANDACE##E#MARITZA#O####T##O#E###H###N#ZOYA#D#####T##E#R#S#A##M#L####I###O##M#S####B#R###N##",
+"I##SITI##L###H###L###I#E#R#T#C#DORA##DESPINA#U#E#########JOSEPHINE#R##I#I#A##T#HENRIETTA###A#MUNA###",
+"V##O##MANON#SAIRA####O#R#T##LISA##L##E###D##ASHLEY########N##H#L#FERNANDA#NORA#U##A#D##L###R#I##B#G#",
+"E##R##R##N#J#I#####C##B#LUCY#R#V##B#FRANCES################C#######Y####M#D####G##D####E#ADANNA#D#U#",
+"R#LEYLA##Z#A#######H##A##R##SOFIA#E##I###O#############K#P#A##A##########NEDA##H#BEATRIX#L#N####U#S#",
+"###N##NICOLE##C##MARISSA#######D#GRETCHEN##SORAYA#S#PARISA#THERESA#####T##R#####J#K####A#E######L#T#",
+"########H##LISE####I##T###AMELIE##T##K#####A#O##N#E#A##A#B#O##I###S#M#LOUISA####O####ANNIKA#NATALIA#",
+"#######KARA#A#M##VASILIA#E#U########M#A####MAYA#DORIS##N#L##T#E#DOTTIE#B#L###C##NINA###D#S######A#V#",
+"########N###G######T##A##VESNA##R#BEATRICE#U####R#G#C####O#HOLLY##E#K##I#KAROLINA####LIESEL#J###H###",
+"#P#B#KENDRA#O#GWENDOLYN##G#A##DIONE#K#T#A##E#L#MELINA###J###M#####FLAVIA#E###A##H#D####R#I##O##Y####",
+"#A#R#I##R#L###I#Y##P#U#A#E######I#N#O#H#MILLIE####O#L##NOELIA##A##A####S#R###U#E##A#J#######S##A##C#",
+"#VIOLET#A#VIVIANA##H#R#R#N#MAJA##GERTRUDE#U##V##T#####T#V###S#SUSAN##R####CANDELA#N#O#MIA##REGINA#O#",
+"#E#D#R####A###N#L#FELICITY###O####D#O#R#R#C##I#CIARA#CORALIE###R#####H#######I#I##TANIA##C#####N##L#",
+"#L#E#A##MIRNA#C####R#######S#A####I#####O#A###F#Z#####S#N##N###E####LYLA##AURORA##E#A#R#ELIZA##I##I#",
+"##TRINA###O##SAKINA###ELODIE#Q##JACQUELINE####ELIZABETH####ROSALIND##S#R#######S####S#C##I##KIRSTEN#",
+"###I#####U####R##E#######E#A#U##E#T###I##U##C#R#A##A##I##M#I#U#I#A#####M#GWEN########JOSEFA#I#######",
+"###C#R###R###CLARISSA####JENNIFER#####O##GERALDINE#R##RITA#C#L#O#VALERIA###T#ZELLA#Y#E###F##MARCELA#",
+"B##KIANA#B####O##L#I#I#G#A###N##MADISON##E##R#I#O##R##O##U#O#E###E#####N#A#H#A###VIVIAN#LOLA###E##B#",
+"O####M###A######S##D#MIRANDA####A#####EVANGELINE#IRYNA###R###I###ELISE#DONNA#C###I#A#N###R#L###N##D#",
+"ANJALI#AGNES###LEANDRA#A##A####MIRELA#L##E##O#A#C#####SEVIL##M#L#N##P####D#N#H#C#N#N###E#D#FUMIKO#U#",
+"Z######D###A####B##H#N#H##R##W##N#R#K##B###KSENIA######A#C#GRACE####E##J#R###AYANA#####R###R#A####L#",
+"#Z###J#RAMONA###A#PALOMA#ISABELLE#WHITNEY##A##D#R#MARIAM#E###N#O###SNEHA#E###R#L#STEPHANIE#E#R###T##",
+"KAY##A#I###T#N##S##R#L#M##H##R####I#R##N#CARLA##L######O######ANITA#C##M#WENDY#E#H##A##E###D#ISABEL#",
+"#N#J#S#A###I#E##T##T#####GALINA#SINEAD###O#L#G#####SHANNON#G###I####E##A#######B###LUZ#SITA##U###R##",
+"VERA#PENNY#ALESSIA#HELEN##N##E#O#######J#N##LUISA##A######BELINDA##ARIELLA#B##Z#J#E#L##T###JOSETTE##",
+"O##C#E#####G#L##A#M#D#######BRITTANY#YVONNE##S#####L#EWA#S#O#############Z#A#JANE#U##W####D#S####N#T",
+"L##KARINA##O####N#ARUNA#K######T#######H#O#KATHERINE##A##A#RENATA######CHIARA#I#F#SONIA##KIRA#ACACIA",
+"K###N###L#########R#A###U#G####O#L#EMINA#R###I#####MARY##T#G##H####U##L##Z#T##DAFNE##L####O#M##H#E#R",
+"E#KATIA#F#########K#R#VIRGINIA###E##A##N##BRENDA##K###N##O####A#NOEMI#EVA##O#R##R#B##L#CHANTAL#A###K",
+"R###O###O###BIRGIT##D#A#T#O##N#C#N##R##N###U##A#E#E#S#E##SUMMER####A##N####S#OPHELIA#I##E######I#IDA",
+"###INES#NIKA##E##HELOISE##V##A#HANNELORE#ROSA#R#NANNA####H#A##O#GEORGINA#HAZEL##Y#O##A##N###A#EMEL#N",
+"##J#I###S#O###M##I####I##NATASHA#O##O##S###S##I#Z#J#L#CALISTA#N##L####A######A#######MAURA##A####H##",
+"##ANOUK#O#NAOMI##B##S#L###N#B##ROXANNE#####E#JUNO#I#I#L####H###THEA##ERIKA###N#G###P####Y###R####A#G",
+"##C####N##R##O#JEANETTE#SANDRA#L########M##L##S####EMMA#F#WILLA##A##J#T#A##INDIRA##A#A####T#O#AMANDA",
+"#JOY#H#A##A##H#O#U##E##E##I#A##E#G#H#R#CAMILLE########R#I##A#####ZARA###I######I###SARAH#ZAINAB#U##S",
+"##B##ASTRID#JANELLE#POPPY##CHRISTINE#E##T#########VIVIENNE#SUSANNA##MILA###A###FARAH#N#A##H###R#S##P",
+"#####K#H#S###N#L#T##H##H####A####A#R#G##T####J##J#I#I#N#N####H###R##E######L#V#F###A#O#LUMA##MARTINA",
+"###CHAYA#MAIA#####R#E##R##S#M####N#BRIDGET###OLGA#G#K#C####GAIA###AISLING##B#A#I##G####I#I####M#I##R",
+"###R#N#N#A####SALMA#NARA##H###C####E#N##O##D#H##MAGDALENA####V#GIA###I##R#CASSANDRA#CARLOTTA###INA#D",
+"###I#####E##E#####U####ISLA##NADJA#R#A#N###A#A##I#O#S###S######I####BONNIE#N#I####V###Y##C##A#A#####",
+"#JUSTINA#LETIZIA#KLARA#M##I###S#A##TALIA#N#MANUELA###MARIELLE##A#####R##G####LAVINIA##A#CHARLENE##Q#",
+"###T########T#S####H#######L##P#Y####D#B#A#I#N###D#E####M#U#DEANNA######O##J#I####N#ANNA#E##D#T###U#",
+"J##I########A#H##ALMA###VALENTINA###S#CINTIA##A#ANNETTE###C#M##L#R######RINA#############L##O#O#M#E#",
+"E#MARISOL#TANJA####A#M##E##I##A#NISHA##L#A#NELL##A#R##L###I#U#LUCIA########NORAH#######DILEK#LILIAN#",
+"S##N#K##A#I###N##LIDIA##D##FAINA##T#I####N####E##N#O#DINA#ANN##C#S######ELIN##K#K#JUNE########N#R#T#",
+"SIMONE##S#MAE####A###N##A#########E#D###V#####X#####U#A###N#DANA#####J#G###IONA#O#U###AUBRIELLE#O#I#",
+"E#A##R##Z#U######WINIFRED###C###A#P##JEMIMA#ADELE#ROMINA###G######CLAUDIA##S##S#F#D##########A####N#",
+"##R###B#LORRAINE#R###R####LILLIAN#H#####K##A##I#####U###L##L##R######R#O####R#HAILEY#MARGOT##U###M#O",
+"##CELIA#O##O###D#E###ELAINA#E###D#A##HEATHER#B######T##LUCRETIA#B#S##G#R####O#######K####W##ERIN#E#M",
+"##U###L####B#EUGENIA#D####N#M###RANIA###O##M#R#PEARL####K##N##FLORENCE#G##JESSICA#LEAH###E###E##ALBA",
+"##S#PETYA##E###A#C######MACKENZIE####AMIRA#A#U#E#####SABEEN###A#R#M##N#I##O#S##A####R#DAWN###N#M#V#R",
+"U#####H####R#MARIETTA#####E#N###I###C#A####N#NADIA###I#O#####CECILIA##LOUISE##ASHA##I###I##VICTORIA#",
+"L###BEATA##T########L##R####TARA###ELARA#####O#R###E#L#G#F####L#S#H#######I##W#P##Y#MARIKA###E#S#N##",
+"R#J###S#####AVA####DELIA#N#E#####I##A#C########OCTAVIA#DARIA#####E###R####AIDA#E##I#####T#C#K##E####",
+"IRENE#A#K##T#I##G###S##M#O#S##S##SCARLETT##########A#S#A#A#######L##DELILAH##LORETTA#FILOMENA##SARA#",
+"C#N#MARIANNE#C#LARISSA#O#L#T##TOVA##K#L############N###NANCY#ILARIA##M##E##N#I##M#Z##E##R#S#A#L#####",
+"H#S#M###M##O#E##E###A#ANNABEL#A##A#T###J########ISADORA##K#####T#J#C#U##O##O#D##I#H##R####A#N#O#CARA",
+"####A###R##DANIELLE#N####N#B##N##CLARICE#M####J####E##R####L#M#H#A#O#S##NEHA####L#ABIGAIL#R###R###A#",
+"##VANESSA##O#T####V#D##E##NATALIE##R###R#E#C#ROSEMARY#J##R#A#I#A#H#S###K###H####I#K##U######D#CORAL#",
+"####U###N##R#E####AZRA#M###N##E##N#I##SOPHIA##R#S#L###U#MARCELINA##MIREILLE##CHLOE#C#SUSIE##O#A###P#",
+"###TESSA######BELEN#O##I#K##ALYSSA#K#T#N#M#SAMIRA#D###N##Y#H#O#A###I###R##R########E#####R#AMINA##H#",
+"####L##LAILA##R######ADRIANA#E###W###O#I#E#S##S#U#E#T##JAMILA##SIMONA##I##ELSPETH##D###O#D##I#######",
+"#######A#####JUDITH##B###M#NOOR##A###DEMETRIA####ANDREA##O#A###I#####AILEEN###Z####R#KATIE##N#######",
+"#######NAILA##C####RHEA##I#D###ZOFIA#D#O###A########O####N#N##ROBERTA#########R####I###I#MALIKA#####",
+"#############HELENA##L#AALIYAH##########ALANA#######YOLANDA####S#############FAITH#CERISE###C#######"
+];
+const byId = id => document.getElementById(id);
+const grid = byId('grid'), playWindow = byId('playWindow'), cluePane = byId('cluePane');
+const progress = byId('progress'), statusLine = byId('status'), saveNotice = byId('saveNotice');
+const section = byId('solutionSection'), solutionGrid = byId('solutionGrid');
+const solutionWindow = byId('solutionWindow'), toggle = byId('solutionToggle'), hide = byId('hideSolution');
+const W = solutionRows[0].length, H = solutionRows.length, key = (r,c) => r*W+c;
+const pattern = solutionRows.map(s => s.replace(/[A-Z]/g,'_'));
+const storageKey = 'lonewolf-crossword-episode-008-100x100-childrens-names-v1';
+const cells = [], inputs = [], numbers = [], members = [], words = new Map();
+const saved = Object.create(null);
+let selected = null, current = -1, filled = 0, total = 0, built = false, last = null;
+let storageOK = true;
+function storageError() {
+  storageOK = false;
+  saveNotice.hidden = true;
+  statusLine.classList.add('problem');
+  statusLine.textContent = 'This browser could not save progress. Keep this page open to continue playing.';
+}
+try {
+  const stored = JSON.parse(localStorage.getItem(storageKey) || 'null');
+  if(stored && stored.letters && typeof stored.letters === 'object'){
+    for(const [pos,letter] of Object.entries(stored.letters)){
+      if(/^(0|[1-9]\d{0,3})$/.test(pos) && typeof letter === 'string' && /^[A-Z]$/.test(letter)
+        && pattern[Math.floor(pos/W)]?.[pos%W]==='_') saved[pos] = letter;
+    }
+    last = stored.place;
+  }
+} catch(err) { storageError(); }
+
+for(const e of entries){
+  e.id = e.direction+e.number;
+  e.cells = Array.from({length:e.length},(_,n)=>key(e.r+(e.direction==='down'?n:0),e.c+(e.direction==='across'?n:0)));
+  numbers[e.cells[0]]=e.number;
+  words.set(e.id,e);
+  for(const k of e.cells) (members[k] ||= []).push(e);
+}
+
+function makeGrid(solved){
+  const fragment=document.createDocumentFragment();
+  for(let r=0;r<H;r++){
+    for(let c=0;c<W;c++){
+      const k=key(r,c), div=document.createElement('div');
+      div.className='cell';
+      if(pattern[r][c]==='#'){
+        div.classList.add('block');
+        div.setAttribute('aria-hidden','true');
+      }else{
+        if(numbers[k]){
+          const num=document.createElement('span');
+          num.className='num';
+          num.textContent=numbers[k];
+          num.setAttribute('aria-hidden','true');
+          div.appendChild(num);
+        }
+        if(solved){
+          div.appendChild(document.createTextNode(solutionRows[r][c]));
+        }else{
+          const inp=document.createElement('input');
+          inp.type='text';
+          inp.maxLength=1;
+          inp.autocomplete='off';
+          inp.autocapitalize='characters';
+          inp.setAttribute('autocorrect','off');
+          inp.spellcheck=false;
+          inp.tabIndex=-1;
+          inp.setAttribute('aria-label','Row '+(r+1)+' column '+(c+1));
+          inp.dataset.pos=k;
+          inp.value=saved[k]||'';
+          if(inp.value) filled++;
+          total++;
+          inputs[k]=inp;
+          cells[k]=div;
+          div.appendChild(inp);
+        }
+      }
+      fragment.appendChild(div);
+    }
+  }
+  (solved?solutionGrid:grid).appendChild(fragment);
+}
+
+function updateProgress(){
+  progress.textContent=filled.toLocaleString('en-CA')+' of '+total.toLocaleString('en-CA')+' letters entered';
+}
+function persist(clear=false){
+  updateProgress();
+  try{
+    if(clear) localStorage.removeItem(storageKey);
+    else localStorage.setItem(storageKey,JSON.stringify({letters:saved,place:{id:selected.id,pos:current}}));
+    storageOK=true;
+    saveNotice.hidden=false;
+    statusLine.classList.remove('problem');
+    const message=clear?'Your answers have been cleared.':'Progress saved on this device.';
+    if(statusLine.textContent!==message) statusLine.textContent=message;
+  }catch(err){storageError();}
+}
+
+function showClue(e){
+  const b=e.button, group=b.parentElement.parentElement;
+  const top=group.offsetTop + b.offsetTop, stick=group.firstElementChild.offsetHeight;
+  const usable=cluePane.clientHeight;
+  if(top-cluePane.scrollTop<stick || top+b.offsetHeight>cluePane.scrollTop+usable){
+    cluePane.scrollTop=(b===b.parentElement.firstElementChild)?group.offsetTop:
+      top-stick-Math.max(0,(usable-stick-b.offsetHeight)/2);
+  }
+}
+function positionGrid(container,e,k,centre){
+  const step=cells[k].offsetWidth+1;
+  function offset(axis,sub,extent){
+    const low=sub(e.cells[0])*step+1, high=(sub(e.cells.at(-1))+1)*step;
+    const p=sub(k)*step+1, q=p+step-1;
+    const fits=high-low+8<=extent;
+    const left=fits?low:p, right=fits?high:q;
+    if(centre || left<axis+2 || right>axis+extent-2){
+      return Math.max(0,Math.round((left+right-extent)/2));
+    }
+    return axis;
+  }
+  const x=offset(container.scrollLeft,n=>n%W,container.clientWidth);
+  const y=offset(container.scrollTop,n=>Math.floor(n/W),container.clientHeight);
+  if(x!==container.scrollLeft) container.scrollLeft=x;
+  if(y!==container.scrollTop) container.scrollTop=y;
+}
+function showField(){
+  const view=window.visualViewport;
+  const top=view?.offsetTop||0, h=view?.height||window.innerHeight;
+  const box=cells[current].getBoundingClientRect();
+  if(box.top<top+3 || box.bottom>top+h-3){
+    window.scrollBy(0,box.top+box.height/2-top-h/2);
+  }
+}
+function choose(e,k,focus=true,centre=false){
+  if(!e || !e.cells.includes(k))return;
+  const changed=selected!==e;
+  if(current!==k && current>=0){
+    cells[current].classList.remove('selected');
+    inputs[current].tabIndex=-1;
+    inputs[current].removeAttribute('aria-describedby');
+  }
+  if(changed){
+    if(selected){
+      selected.button.classList.remove('active');
+      selected.button.removeAttribute('aria-current');
+      for(const x of selected.cells) cells[x].classList.remove('active');
+    }
+    selected=e;
+    e.button.classList.add('active');
+    e.button.setAttribute('aria-current','true');
+    for(const x of e.cells) cells[x].classList.add('active');
+  }
+  current=k;
+  const inp=inputs[k];
+  inp.tabIndex=0;
+  inp.setAttribute('aria-describedby',e.button.id);
+  if(focus || document.activeElement===inp)cells[k].classList.add('selected');
+  if(changed || centre) showClue(e);
+  positionGrid(playWindow,e,k,centre);
+  if(focus){
+    if(document.activeElement!==inp)inp.focus({preventScroll:true});
+    inp.select();
+    showField();
+  }
+}
+function selectEntry(e){
+  const k=e.cells.find(p=>!saved[p])??e.cells[0];
+  choose(e,k,true,true);
+}
+function selectCell(k,preferred){
+  const opts=members[k];
+  if(!opts)return;
+  const next=opts.includes(selected)?selected:opts.find(e=>e.direction===preferred)||
+    opts.find(e=>e.direction==='across')||opts[0];
+  choose(next,k);
+}
+function toggleDirection(){
+  const k=members[current].length===2?current:selected.cells.find(p=>members[p].length===2);
+  if(k===undefined)return;
+  const other=members[k].find(e=>e!==selected);
+  if(other) choose(other,k,true,true);
+}
+function advance(delta){
+  const next=selected.cells[selected.cells.indexOf(current)+delta];
+  if(next!==undefined) choose(selected,next);
+}
+function setLetter(k,ch){
+  const old=saved[k]||'';
+  inputs[k].value=ch;
+  if(old===ch) return;
+  filled+=Number(!!ch)-Number(!!old);
+  if(ch) saved[k]=ch;
+  else delete saved[k];
+}
+function writeLetters(text){
+  const chars=String(text).toUpperCase().replace(/[^A-Z]/g,'');
+  if(!chars){inputs[current].value=saved[current]||'';return;}
+  let i=selected.cells.indexOf(current);
+  for(const ch of chars){
+    if(i>=selected.length)break;
+    setLetter(selected.cells[i++],ch);
+  }
+  choose(selected,selected.cells[Math.min(i,selected.length-1)]);
+  persist();
+}
+
+makeGrid(false);
+for(const dir of ['across','down']){
+  const fragment=document.createDocumentFragment();
+  for(const e of entries){
+    if(e.direction!==dir)continue;
+    const b=document.createElement('button'), num=document.createElement('strong');
+    b.type='button';
+    b.id='clue-'+e.id;
+    b.dataset.id=e.id;
+    b.setAttribute('aria-label',e.number+' '+(dir==='across'?'Across':'Down')+'. '+e.clue+' ('+e.length+')');
+    num.textContent=e.number+'. ';
+    b.append(num,document.createTextNode(e.clue+' ('+e.length+')'));
+    b.addEventListener('click',()=>selectEntry(e));
+    e.button=b;
+    fragment.appendChild(b);
+  }
+  byId(dir).appendChild(fragment);
+}
+for(const jump of document.querySelectorAll('.jump')){
+  jump.addEventListener('click',()=>{
+    const target=byId(jump.dataset.go);
+    cluePane.scrollTop=target.parentElement.offsetTop;
+    target.firstElementChild.focus({preventScroll:true});
+  });
+}
+
+grid.addEventListener('focusin',event=>{
+  const k=Number(event.target.dataset.pos);
+  if(!inputs[k])return;
+  if(current!==k)selectCell(k);
+  else{
+    cells[k].classList.add('selected');
+    showClue(selected);
+    event.target.select();
+  }
+});
+grid.addEventListener('click',event=>{
+  const k=Number(event.target.dataset.pos);
+  if(!inputs[k])return;
+  if(current!==k)selectCell(k);
+  else{
+    event.target.select();
+    showClue(selected);
+  }
+});
+grid.addEventListener('keydown',event=>{
+  if(event.ctrlKey || event.altKey || event.metaKey || event.isComposing)return;
+  const letter=event.key;
+  if(/^[A-Za-z]$/.test(letter)){
+    event.preventDefault();
+    writeLetters(letter);
+  }else if(letter==='Backspace'||letter==='Delete'){
+    event.preventDefault();
+    if(letter==='Backspace'&&!saved[current])advance(-1);
+    setLetter(current,'');
+    persist();
+  }else if(letter===' '||letter==='Enter'){
+    event.preventDefault();
+    toggleDirection();
+  }else if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(letter)){
+    event.preventDefault();
+    let r=Math.floor(current/W), c=current%W;
+    const dr=letter==='ArrowUp'?-1:letter==='ArrowDown'?1:0;
+    const dc=letter==='ArrowLeft'?-1:letter==='ArrowRight'?1:0;
+    while(true){
+      r+=dr; c+=dc;
+      if(r<0||r>=H||c<0||c>=W)break;
+      if(inputs[key(r,c)]){selectCell(key(r,c),dr?'down':'across');break;}
+    }
+  }
+});
+grid.addEventListener('paste',event=>{
+  if(!event.clipboardData)return;
+  event.preventDefault();
+  writeLetters(event.clipboardData.getData('text/plain'));
+});
+grid.addEventListener('beforeinput',event=>{
+  if(!event.cancelable||event.isComposing)return;
+  if((event.inputType==='insertText'||event.inputType==='insertReplacementText')&&event.data){
+    event.preventDefault();
+    writeLetters(event.data);
+  }else if(event.inputType==='deleteContentBackward'||event.inputType==='deleteContentForward'){
+    event.preventDefault();
+    if(event.inputType==='deleteContentBackward'&&!saved[current])advance(-1);
+    setLetter(current,'');
+    persist();
+  }
+});
+grid.addEventListener('input',event=>{
+  if(event.isComposing)return;
+  const val=event.target.value,k=Number(event.target.dataset.pos);
+  if(k!==current)selectCell(k);
+  if(!val){setLetter(k,'');persist();}
+  else writeLetters(val);
+});
+byId('toggle').addEventListener('click',toggleDirection);
+byId('clear').addEventListener('click',()=>{
+  if(!window.confirm('Clear all your entered letters?'))return;
+  for(const k of Object.keys(saved))setLetter(Number(k),'');
+  cells[current].classList.remove('selected');
+  choose(entries[0],entries[0].cells[0],false,true);
+  persist(true);
+});
+
+function setSolutionVisible(visible){
+  solutionGrid.classList.remove('revealing');
+  if(visible&&!built){makeGrid(true);built=true;}
+  section.hidden=!visible;
+  toggle.textContent=visible?'Hide solved puzzle':'Show solved puzzle';
+  toggle.setAttribute('aria-expanded',String(visible));
+  const behavior=matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth';
+  if(visible){
+    positionGrid(solutionWindow,selected,current,true);
+    void solutionGrid.offsetWidth;
+    solutionGrid.classList.add('revealing');
+    solutionWindow.focus({preventScroll:true});
+    section.scrollIntoView({behavior,block:'start'});
+  }else{
+    toggle.focus({preventScroll:true});
+    playWindow.scrollIntoView({behavior,block:'center'});
+  }
+}
+toggle.addEventListener('click',()=>setSolutionVisible(section.hidden));
+hide.addEventListener('click',()=>setSolutionVisible(false));
+
+const startWord=words.get(last?.id)||entries[0];
+const startPos=startWord.cells.includes(last?.pos)?last.pos:startWord.cells[0];
+choose(startWord,startPos,false,true);
+updateProgress();
+if(last && filled && storageOK)statusLine.textContent='Progress restored on this device.';
+let resizeFrame;
+function alignPuzzle(){
+  cancelAnimationFrame(resizeFrame);
+  resizeFrame=requestAnimationFrame(()=>{
+    positionGrid(playWindow,selected,current,false);
+    showClue(selected);
+    if(!section.hidden)positionGrid(solutionWindow,selected,current,false);
+    if(document.activeElement===inputs[current])showField();
+  });
+}
+window.addEventListener('resize',alignPuzzle);
+if(window.visualViewport)window.visualViewport.addEventListener('resize',alignPuzzle);
+
+</script>
+</body>
+</html>
